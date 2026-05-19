@@ -1,0 +1,2174 @@
+# ============================================================
+# FEDERATED XGBOOST IDS
+# FINAL HIGH ACCURACY VERSION
+# CICIDS2017
+# MALWARE REMOVED
+# T4 GPU OPTIMIZED
+# ============================================================
+
+# ============================================================
+# INSTALLS
+# ============================================================
+
+!pip install -q xgboost
+!pip install -q shap
+!pip install -q imbalanced-learn
+!pip install -q joblib
+# ============================================================
+# COMPLETE CORRECTED VISUALIZATION + EDA PIPELINE
+# CICIDS2017
+# FULLY FIXED VERSION
+# ============================================================
+
+# ============================================================
+# IMPORTS
+# ============================================================
+
+import warnings
+warnings.filterwarnings("ignore")
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.preprocessing import LabelEncoder
+from sklearn.manifold import TSNE
+from sklearn.decomposition import PCA
+
+from xgboost import XGBClassifier
+
+import shap
+
+# ============================================================
+# LOAD DATASET
+# ============================================================
+
+DATA_PATH = "/kaggle/input/datasets/ericanacletoribeiro/cicids2017-cleaned-and-preprocessed/cicids2017_cleaned.csv"
+
+print("Loading Dataset...\n")
+
+df = pd.read_csv(DATA_PATH)
+
+print("Dataset Shape:", df.shape)
+
+# ============================================================
+# CLEAN COLUMN NAMES
+# ============================================================
+
+df.columns = [
+
+    col.strip()
+    .replace(" ", "_")
+    .replace("/", "_")
+    .replace("-", "_")
+
+    for col in df.columns
+]
+
+print("\nColumns:\n")
+
+print(df.columns.tolist())
+
+# ============================================================
+# AUTO DETECT TARGET COLUMN
+# ============================================================
+
+TARGET_COLUMN = None
+
+possible_targets = [
+
+    "Attack_Type",
+    "AttackType",
+    "Attack Type",
+    "Label",
+    "label",
+    "target",
+    "Target"
+]
+
+for col in df.columns:
+
+    if col in possible_targets:
+
+        TARGET_COLUMN = col
+
+        break
+
+# fallback search
+if TARGET_COLUMN is None:
+
+    for col in df.columns:
+
+        lower = col.lower()
+
+        if "attack" in lower or "label" in lower:
+
+            TARGET_COLUMN = col
+
+            break
+
+print("\nDetected Target Column:", TARGET_COLUMN)
+
+if TARGET_COLUMN is None:
+
+    raise ValueError(
+        "Target column not found."
+    )
+
+# ============================================================
+# LABEL MAPPING
+# ============================================================
+
+def canonical_label(label):
+
+    text = str(label).strip().lower()
+
+    if any(x in text for x in [
+
+        "dos",
+        "ddos",
+        "hulk",
+        "goldeneye",
+        "slowloris",
+        "slowhttptest"
+
+    ]):
+
+        return "DoS"
+
+    elif any(x in text for x in [
+
+        "probe",
+        "scan",
+        "portscan",
+        "recon"
+
+    ]):
+
+        return "Probe"
+
+    elif any(x in text for x in [
+
+        "bot",
+        "xss",
+        "sql injection",
+        "web attack",
+        "infiltration",
+        "bruteforce"
+
+    ]):
+
+        return "Malware"
+
+    else:
+
+        return "Unauthorized_Access"
+
+# ============================================================
+# CREATE TARGET
+# ============================================================
+
+df["target"] = df[TARGET_COLUMN].apply(
+    canonical_label
+)
+
+# ============================================================
+# REMOVE MALWARE
+# ============================================================
+
+df = df[
+    df["target"] != "Malware"
+].copy()
+
+# ============================================================
+# DROP ORIGINAL TARGET
+# ============================================================
+
+if TARGET_COLUMN != "target":
+
+    df.drop(
+        columns=[TARGET_COLUMN],
+        inplace=True
+    )
+
+# ============================================================
+# BASIC INFORMATION
+# ============================================================
+
+print("\n===================================")
+print("DATASET INFORMATION")
+print("===================================")
+
+print("\nFirst 5 Rows:\n")
+
+print(df.head())
+
+print("\nDataset Info:\n")
+
+print(df.info())
+
+# ============================================================
+# MISSING VALUES
+# ============================================================
+
+print("\n===================================")
+print("MISSING VALUES")
+print("===================================")
+
+missing = df.isnull().sum()
+
+print(
+    missing[missing > 0]
+)
+
+# ============================================================
+# CLASS DISTRIBUTION
+# ============================================================
+
+print("\n===================================")
+print("CLASS DISTRIBUTION")
+print("===================================")
+
+print(
+    df["target"].value_counts()
+)
+
+# ============================================================
+# CLASS BARPLOT
+# ============================================================
+
+plt.figure(figsize=(8,6))
+
+df["target"].value_counts().plot(
+    kind="bar"
+)
+
+plt.title("Class Distribution")
+
+plt.xlabel("Class")
+
+plt.ylabel("Count")
+
+plt.show()
+
+# ============================================================
+# PIE CHART
+# ============================================================
+
+plt.figure(figsize=(8,8))
+
+df["target"].value_counts().plot(
+
+    kind="pie",
+
+    autopct="%1.1f%%"
+)
+
+plt.title("Traffic Distribution")
+
+plt.ylabel("")
+
+plt.show()
+
+# ============================================================
+# FEATURES
+# ============================================================
+
+X = df.drop(
+    columns=["target"]
+)
+
+# ============================================================
+# CLEAN FEATURES
+# ============================================================
+
+for col in X.columns:
+
+    X[col] = pd.to_numeric(
+
+        X[col],
+
+        errors="coerce"
+    )
+
+    X[col] = X[col].replace(
+
+        [np.inf, -np.inf],
+
+        np.nan
+    )
+
+    X[col] = X[col].fillna(
+
+        X[col].median()
+    )
+
+# ============================================================
+# STATISTICAL SUMMARY
+# ============================================================
+
+print("\n===================================")
+print("STATISTICAL SUMMARY")
+print("===================================")
+
+print(
+    X.describe()
+)
+
+# ============================================================
+# HISTOGRAMS
+# ============================================================
+
+print("\nGenerating Histograms...\n")
+
+sample_features = X.columns[:9]
+
+plt.figure(figsize=(18,12))
+
+for i, feature in enumerate(sample_features):
+
+    plt.subplot(3,3,i+1)
+
+    plt.hist(
+
+        X[feature],
+
+        bins=50
+    )
+
+    plt.title(feature)
+
+plt.tight_layout()
+
+plt.show()
+
+# ============================================================
+# BOXPLOTS
+# ============================================================
+
+print("\nGenerating Boxplots...\n")
+
+plt.figure(figsize=(20,10))
+
+X.boxplot(rot=90)
+
+plt.title("Feature Boxplots")
+
+plt.show()
+
+# ============================================================
+# CORRELATION MATRIX
+# ============================================================
+
+print("\nGenerating Correlation Matrix...\n")
+
+corr = X.corr()
+
+plt.figure(figsize=(18,15))
+
+plt.imshow(
+
+    corr,
+
+    cmap="coolwarm"
+)
+
+plt.colorbar()
+
+plt.xticks(
+
+    range(len(corr.columns)),
+
+    corr.columns,
+
+    rotation=90
+)
+
+plt.yticks(
+
+    range(len(corr.columns)),
+
+    corr.columns
+)
+
+plt.title("Correlation Matrix")
+
+plt.tight_layout()
+
+plt.show()
+
+# ============================================================
+# HIGHLY CORRELATED FEATURES
+# ============================================================
+
+print("\n===================================")
+print("HIGHLY CORRELATED FEATURES")
+print("===================================")
+
+upper = corr.where(
+
+    np.triu(
+        np.ones(corr.shape),
+        k=1
+    ).astype(bool)
+)
+
+high_corr = []
+
+for column in upper.columns:
+
+    for row in upper.index:
+
+        value = upper.loc[row, column]
+
+        if abs(value) > 0.95:
+
+            high_corr.append(
+
+                (row, column, value)
+            )
+
+for item in high_corr[:30]:
+
+    print(item)
+
+# ============================================================
+# LABEL ENCODING
+# ============================================================
+
+label_encoder = LabelEncoder()
+
+y_encoded = label_encoder.fit_transform(
+    df["target"]
+)
+
+# ============================================================
+# TEMPORARY XGBOOST
+# ============================================================
+
+print("\nTraining Temporary XGBoost...\n")
+
+xgb = XGBClassifier(
+
+    n_estimators=100,
+
+    max_depth=6,
+
+    learning_rate=0.1,
+
+    tree_method="hist",
+
+    device="cuda",
+
+    eval_metric="mlogloss"
+)
+
+xgb.fit(
+    X,
+    y_encoded
+)
+
+# ============================================================
+# FEATURE IMPORTANCE
+# ============================================================
+
+importance_df = pd.DataFrame({
+
+    "Feature": X.columns,
+
+    "Importance":
+    xgb.feature_importances_
+})
+
+importance_df = importance_df.sort_values(
+
+    by="Importance",
+
+    ascending=False
+)
+
+print("\n===================================")
+print("FEATURE IMPORTANCE")
+print("===================================")
+
+print(
+    importance_df.head(20)
+)
+
+# ============================================================
+# FEATURE IMPORTANCE PLOT
+# ============================================================
+
+plt.figure(figsize=(12,8))
+
+top_features = importance_df.head(20)
+
+plt.barh(
+
+    top_features["Feature"],
+
+    top_features["Importance"]
+)
+
+plt.gca().invert_yaxis()
+
+plt.title("Top Feature Importance")
+
+plt.show()
+
+# ============================================================
+# PCA VISUALIZATION
+# ============================================================
+
+print("\nGenerating PCA...\n")
+
+sample_idx = np.random.choice(
+
+    len(X),
+
+    5000,
+
+    replace=False
+)
+
+X_sample = X.iloc[sample_idx]
+
+y_sample = y_encoded[sample_idx]
+
+pca = PCA(
+    n_components=2
+)
+
+X_pca = pca.fit_transform(
+    X_sample
+)
+
+plt.figure(figsize=(10,8))
+
+scatter = plt.scatter(
+
+    X_pca[:,0],
+
+    X_pca[:,1],
+
+    c=y_sample,
+
+    cmap="tab10",
+
+    s=10
+)
+
+handles, _ = scatter.legend_elements()
+
+plt.legend(
+
+    handles,
+
+    list(label_encoder.classes_)
+)
+
+plt.title("PCA Visualization")
+
+plt.xlabel("PC1")
+
+plt.ylabel("PC2")
+
+plt.show()
+
+# ============================================================
+# t-SNE VISUALIZATION
+# ============================================================
+
+print("\nGenerating t-SNE...\n")
+
+tsne = TSNE(
+
+    n_components=2,
+
+    perplexity=30,
+
+    random_state=42
+)
+
+X_tsne = tsne.fit_transform(
+    X_sample
+)
+
+plt.figure(figsize=(10,8))
+
+scatter = plt.scatter(
+
+    X_tsne[:,0],
+
+    X_tsne[:,1],
+
+    c=y_sample,
+
+    cmap="tab10",
+
+    s=10
+)
+
+handles, _ = scatter.legend_elements()
+
+plt.legend(
+
+    handles,
+
+    list(label_encoder.classes_)
+)
+
+plt.title("t-SNE Visualization")
+
+plt.xlabel("t-SNE 1")
+
+plt.ylabel("t-SNE 2")
+
+plt.show()
+
+# ============================================================
+# CLASS-WISE DISTRIBUTION
+# ============================================================
+
+important_features = [
+
+    "Flow_IAT_Max",
+
+    "Flow_Bytes_s",
+
+    "Flow_Packets_s",
+
+    "Packet_Length_Mean"
+]
+
+existing_features = []
+
+for feature in important_features:
+
+    if feature in X.columns:
+
+        existing_features.append(
+            feature
+        )
+
+for feature in existing_features:
+
+    plt.figure(figsize=(10,6))
+
+    for cls in df["target"].unique():
+
+        subset = df[
+            df["target"] == cls
+        ][feature]
+
+        plt.hist(
+
+            subset,
+
+            bins=50,
+
+            alpha=0.5,
+
+            label=cls
+        )
+
+    plt.title(
+        f"{feature} Distribution"
+    )
+
+    plt.xlabel(feature)
+
+    plt.ylabel("Frequency")
+
+    plt.legend()
+
+    plt.show()
+
+# ============================================================
+# OUTLIER ANALYSIS
+# ============================================================
+
+print("\n===================================")
+print("OUTLIER ANALYSIS")
+print("===================================")
+
+for feature in existing_features:
+
+    q1 = X[feature].quantile(0.25)
+
+    q3 = X[feature].quantile(0.75)
+
+    iqr = q3 - q1
+
+    lower = q1 - 1.5 * iqr
+
+    upper_val = q3 + 1.5 * iqr
+
+    outliers = X[
+
+        (X[feature] < lower) |
+
+        (X[feature] > upper_val)
+    ]
+
+    print(
+
+        feature,
+
+        "->",
+
+        len(outliers),
+
+        "outliers"
+    )
+
+# ============================================================
+# SKEWNESS
+# ============================================================
+
+print("\n===================================")
+print("SKEWNESS")
+print("===================================")
+
+skewness = X.skew()
+
+skew_df = pd.DataFrame({
+
+    "Feature": skewness.index,
+
+    "Skewness": skewness.values
+})
+
+skew_df = skew_df.sort_values(
+
+    by="Skewness",
+
+    ascending=False
+)
+
+print(
+    skew_df.head(20)
+)
+
+# ============================================================
+# LOW VARIANCE FEATURES
+# ============================================================
+
+print("\n===================================")
+print("LOW VARIANCE FEATURES")
+print("===================================")
+
+variance = X.var()
+
+low_variance = variance[
+    variance < 0.01
+]
+
+print(low_variance)
+
+# ============================================================
+# CLASS SEPARABILITY
+# ============================================================
+
+print("\n===================================")
+print("CLASS SEPARABILITY")
+print("===================================")
+
+for feature in existing_features:
+
+    print(f"\nFeature: {feature}")
+
+    print(
+
+        df.groupby("target")[feature]
+        .mean()
+    )
+
+# ============================================================
+# SHAP EXPLAINABILITY
+# ============================================================
+
+print("\nGenerating SHAP...\n")
+
+explainer = shap.TreeExplainer(
+    xgb
+)
+
+sample_data = X_sample.iloc[:200]
+
+shap_values = explainer.shap_values(
+    sample_data
+)
+
+if isinstance(shap_values, list):
+
+    shap.summary_plot(
+
+        shap_values[0],
+
+        sample_data,
+
+        feature_names=X.columns
+    )
+
+else:
+
+    shap.summary_plot(
+
+        shap_values[:,:,0],
+
+        sample_data,
+
+        feature_names=X.columns
+    )
+
+# ============================================================
+# FINAL SUMMARY
+# ============================================================
+
+print("\n===================================")
+print("EDA COMPLETED")
+print("===================================")
+
+print("""
+
+1. Dataset loaded
+2. Target detected automatically
+3. Missing values analyzed
+4. Class imbalance visualized
+5. Correlation matrix generated
+6. Feature importance extracted
+7. PCA visualization completed
+8. t-SNE visualization completed
+9. Outliers analyzed
+10. SHAP explanations generated
+
+Dataset is ready for:
+- Federated Learning
+- XGBoost IDS
+- Explainable AI
+- Feature Engineering
+- Attack Classification
+
+""")
+
+
+# ============================================================
+# FEDERATED XGBOOST IDS
+# FINAL HIGH ACCURACY VERSION
+# CICIDS2017
+# MALWARE REMOVED
+# T4 GPU OPTIMIZED
+# ============================================================
+
+
+# ============================================================
+# IMPORTS
+# ============================================================
+
+import warnings
+warnings.filterwarnings("ignore")
+
+import os
+import gc
+import random
+import joblib
+import shap
+
+import numpy as np
+import pandas as pd
+
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+
+from sklearn.preprocessing import LabelEncoder
+
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score
+)
+
+from imblearn.under_sampling import RandomUnderSampler
+from imblearn.over_sampling import RandomOverSampler
+
+from xgboost import XGBClassifier
+
+# ============================================================
+# SETTINGS
+# ============================================================
+
+SEED = 42
+
+NUM_CLIENTS = 8
+
+random.seed(SEED)
+
+np.random.seed(SEED)
+
+gc.collect()
+
+# ============================================================
+# LOAD DATASET
+# ============================================================
+
+DATA_PATH = "/kaggle/input/datasets/ericanacletoribeiro/cicids2017-cleaned-and-preprocessed/cicids2017_cleaned.csv"
+
+print("Loading Dataset...\n")
+
+df = pd.read_csv(DATA_PATH)
+
+print("Dataset Shape:", df.shape)
+
+# ============================================================
+# CLEAN COLUMN NAMES
+# ============================================================
+
+df.columns = [
+
+    col.strip()
+    .replace(" ", "_")
+    .replace("/", "_")
+    .replace("-", "_")
+
+    for col in df.columns
+]
+
+print("\nColumns:\n")
+print(df.columns.tolist())
+
+# ============================================================
+# TARGET COLUMN
+# ============================================================
+
+TARGET_COLUMN = "Attack_Type"
+
+# ============================================================
+# LABEL MAPPING
+# ============================================================
+
+def canonical_label(label):
+
+    text = str(label).strip().lower()
+
+    if any(x in text for x in [
+
+        "dos",
+        "ddos",
+        "hulk",
+        "goldeneye",
+        "slowloris",
+        "slowhttptest"
+
+    ]):
+
+        return "DoS"
+
+    elif any(x in text for x in [
+
+        "probe",
+        "scan",
+        "portscan",
+        "recon"
+
+    ]):
+
+        return "Probe"
+
+    elif any(x in text for x in [
+
+        "bot",
+        "xss",
+        "sql injection",
+        "web attack",
+        "infiltration",
+        "bruteforce",
+        "brute force"
+
+    ]):
+
+        return "Malware"
+
+    else:
+
+        return "Unauthorized_Access"
+
+df["target"] = df[TARGET_COLUMN].apply(
+    canonical_label
+)
+
+# ============================================================
+# REMOVE MALWARE
+# ============================================================
+
+print("\nRemoving Malware Class...\n")
+
+df = df[df["target"] != "Malware"].copy()
+
+# ============================================================
+# CLASS DISTRIBUTION
+# ============================================================
+
+print("Class Distribution:\n")
+
+print(df["target"].value_counts())
+
+# ============================================================
+# DROP ORIGINAL TARGET
+# ============================================================
+
+df.drop(columns=[TARGET_COLUMN], inplace=True)
+
+# ============================================================
+# DROP CORRELATED FEATURES
+# ============================================================
+
+DROP_FEATURES = [
+
+    'Fwd_Packet_Length_Std',
+    'Bwd_Packet_Length_Mean',
+    'Bwd_Packet_Length_Std',
+    'Fwd_IAT_Total',
+    'Fwd_IAT_Max',
+    'Fwd_Packets_s',
+    'Packet_Length_Std',
+    'Average_Packet_Size',
+    'Subflow_Fwd_Bytes',
+    'Idle_Mean',
+    'Idle_Max',
+    'Idle_Min'
+]
+
+existing_drop = []
+
+for col in DROP_FEATURES:
+
+    if col in df.columns:
+
+        existing_drop.append(col)
+
+df.drop(columns=existing_drop, inplace=True)
+
+print("\nDropped Correlated Features:")
+print(existing_drop)
+
+# ============================================================
+# KEEP ONLY IMPORTANT FEATURES
+# ============================================================
+
+TOP_FEATURES = [
+
+    "Flow_IAT_Max",
+    "Bwd_Packet_Length_Min",
+    "Active_Min",
+    "Init_Win_bytes_backward",
+    "Bwd_Packets_s",
+    "Packet_Length_Mean",
+    "Fwd_Header_Length",
+    "Fwd_IAT_Min",
+    "Flow_Bytes_s",
+    "Bwd_IAT_Total",
+    "Max_Packet_Length",
+    "Min_Packet_Length",
+    "Flow_Packets_s",
+    "Total_Fwd_Packets",
+    "PSH_Flag_Count"
+]
+
+existing_features = []
+
+for col in TOP_FEATURES:
+
+    if col in df.columns:
+
+        existing_features.append(col)
+
+# ============================================================
+# FEATURES + LABELS
+# ============================================================
+
+X = df[existing_features].copy()
+
+y = df["target"].copy()
+
+# ============================================================
+# CLEAN FEATURES
+# ============================================================
+
+for col in X.columns:
+
+    X[col] = pd.to_numeric(
+        X[col],
+        errors="coerce"
+    )
+
+    X[col] = X[col].replace(
+        [np.inf, -np.inf],
+        np.nan
+    )
+
+    X[col] = X[col].fillna(
+        X[col].median()
+    )
+
+# ============================================================
+# LABEL ENCODING
+# ============================================================
+
+label_encoder = LabelEncoder()
+
+y_encoded = label_encoder.fit_transform(y)
+
+print("\nLabel Mapping:\n")
+
+for i, cls in enumerate(label_encoder.classes_):
+
+    print(i, "->", cls)
+
+# ============================================================
+# TRAIN TEST SPLIT
+# ============================================================
+
+X_train, X_test, y_train, y_test = train_test_split(
+
+    X,
+    y_encoded,
+
+    test_size=0.2,
+
+    stratify=y_encoded,
+
+    random_state=SEED
+)
+
+X_train = X_train.reset_index(drop=True)
+X_test = X_test.reset_index(drop=True)
+
+print("\nTrain Shape:", X_train.shape)
+print("Test Shape:", X_test.shape)
+
+# ============================================================
+# CLASS IDS
+# ============================================================
+
+dos_id = int(
+    label_encoder.transform(["DoS"])[0]
+)
+
+probe_id = int(
+    label_encoder.transform(["Probe"])[0]
+)
+
+unauth_id = int(
+    label_encoder.transform(
+        ["Unauthorized_Access"]
+    )[0]
+)
+
+# ============================================================
+# RESAMPLING
+# ============================================================
+
+print("\nBalancing Dataset...\n")
+
+rus = RandomUnderSampler(
+
+    sampling_strategy={
+        unauth_id: 500000
+    },
+
+    random_state=SEED
+)
+
+X_train_bal, y_train_bal = rus.fit_resample(
+
+    X_train,
+    y_train
+)
+
+ros = RandomOverSampler(
+
+    sampling_strategy={
+
+        dos_id: 350000,
+
+        probe_id: 250000
+    },
+
+    random_state=SEED
+)
+
+X_train_bal, y_train_bal = ros.fit_resample(
+
+    X_train_bal,
+    y_train_bal
+)
+
+print("\nBalanced Distribution:\n")
+
+unique, counts = np.unique(
+    y_train_bal,
+    return_counts=True
+)
+
+for u, c in zip(unique, counts):
+
+    print(
+        label_encoder.inverse_transform([u])[0],
+        ":",
+        c
+    )
+
+# ============================================================
+# CREATE FEDERATED CLIENTS
+# ============================================================
+
+def create_clients(
+
+    X_df,
+    y_arr,
+    num_clients=8
+):
+
+    clients = {}
+
+    indices = np.arange(len(X_df))
+
+    np.random.shuffle(indices)
+
+    split = np.array_split(
+        indices,
+        num_clients
+    )
+
+    for i in range(num_clients):
+
+        idx = split[i]
+
+        clients[f"client_{i}"] = (
+
+            X_df.iloc[idx].reset_index(drop=True),
+
+            y_arr[idx]
+        )
+
+    return clients
+
+client_data = create_clients(
+
+    X_train_bal,
+    y_train_bal,
+    NUM_CLIENTS
+)
+
+# ============================================================
+# XGBOOST MODEL
+# ============================================================
+
+def create_xgb():
+
+    return XGBClassifier(
+
+        objective="multi:softprob",
+
+        num_class=len(
+            label_encoder.classes_
+        ),
+
+        n_estimators=300,
+
+        max_depth=8,
+
+        learning_rate=0.08,
+
+        subsample=0.8,
+
+        colsample_bytree=0.8,
+
+        tree_method="hist",
+
+        device="cuda",
+
+        eval_metric="mlogloss",
+
+        random_state=SEED,
+
+        n_jobs=-1
+    )
+
+# ============================================================
+# FEDERATED TRAINING
+# ============================================================
+
+client_models = []
+
+client_scores = []
+
+client_sizes = []
+
+print("\nStarting Federated Training...\n")
+
+for client_name in client_data:
+
+    print(f"\nTraining {client_name}")
+
+    X_client, y_client = client_data[client_name]
+
+    X_c_train, X_c_val, y_c_train, y_c_val = train_test_split(
+
+        X_client,
+        y_client,
+
+        test_size=0.1,
+
+        stratify=y_client,
+
+        random_state=SEED
+    )
+
+    model = create_xgb()
+
+    model.fit(
+
+        X_c_train,
+        y_c_train,
+
+        eval_set=[(X_c_val, y_c_val)],
+
+        verbose=False
+    )
+
+    val_pred = model.predict(X_c_val)
+
+    val_f1 = f1_score(
+
+        y_c_val,
+        val_pred,
+
+        average="weighted"
+    )
+
+    print("Weighted F1:", val_f1)
+
+    client_models.append(model)
+
+    client_scores.append(val_f1)
+
+    client_sizes.append(len(y_client))
+
+# ============================================================
+# AGGREGATION WEIGHTS
+# ============================================================
+
+client_scores = np.array(
+    client_scores
+)
+
+client_sizes = np.array(
+    client_sizes
+)
+
+agg_weights = (
+
+    client_scores * client_sizes
+)
+
+agg_weights = (
+
+    agg_weights /
+    agg_weights.sum()
+)
+
+print("\nAggregation Weights:\n")
+
+print(agg_weights)
+
+# ============================================================
+# FEDERATED PREDICTION
+# ============================================================
+
+def federated_predict_proba(
+
+    models,
+    weights,
+    X_input
+):
+
+    total = None
+
+    for model, weight in zip(
+        models,
+        weights
+    ):
+
+        probs = model.predict_proba(
+            X_input
+        )
+
+        if total is None:
+
+            total = weight * probs
+
+        else:
+
+            total += weight * probs
+
+    return total
+
+# ============================================================
+# TEST PREDICTIONS
+# ============================================================
+
+print("\nGenerating Predictions...\n")
+
+test_probs = federated_predict_proba(
+
+    client_models,
+    agg_weights,
+    X_test
+)
+
+y_pred = np.argmax(
+    test_probs,
+    axis=1
+)
+
+# ============================================================
+# METRICS
+# ============================================================
+
+accuracy = accuracy_score(
+    y_test,
+    y_pred
+)
+
+macro_f1 = f1_score(
+
+    y_test,
+    y_pred,
+
+    average="macro"
+)
+
+weighted_f1 = f1_score(
+
+    y_test,
+    y_pred,
+
+    average="weighted"
+)
+
+print("\n====================================")
+print("FINAL PERFORMANCE")
+print("====================================")
+
+print("\nAccuracy:", accuracy)
+
+print("Macro F1:", macro_f1)
+
+print("Weighted F1:", weighted_f1)
+
+# ============================================================
+# REPORT
+# ============================================================
+
+print("\nClassification Report:\n")
+
+print(
+
+    classification_report(
+
+        y_test,
+        y_pred,
+
+        target_names=
+        label_encoder.classes_
+    )
+)
+
+# ============================================================
+# CONFUSION MATRIX
+# ============================================================
+
+cm = confusion_matrix(
+    y_test,
+    y_pred
+)
+
+plt.figure(figsize=(8,6))
+
+plt.imshow(cm)
+
+plt.title("Confusion Matrix")
+
+plt.colorbar()
+
+plt.xticks(
+
+    range(len(label_encoder.classes_)),
+
+    label_encoder.classes_,
+
+    rotation=45
+)
+
+plt.yticks(
+
+    range(len(label_encoder.classes_)),
+
+    label_encoder.classes_
+)
+
+plt.xlabel("Predicted")
+
+plt.ylabel("Actual")
+
+plt.show()
+
+# ============================================================
+# FEATURE IMPORTANCE
+# ============================================================
+
+importance = np.mean(
+
+    [
+
+        model.feature_importances_
+
+        for model in client_models
+
+    ],
+
+    axis=0
+)
+
+importance_df = pd.DataFrame({
+
+    "Feature": X.columns,
+
+    "Importance": importance
+})
+
+importance_df = importance_df.sort_values(
+
+    by="Importance",
+
+    ascending=False
+)
+
+print("\nTop Features:\n")
+
+print(importance_df)
+
+# ============================================================
+# FEATURE IMPORTANCE PLOT
+# ============================================================
+
+top_features = importance_df.head(15)
+
+plt.figure(figsize=(10,7))
+
+plt.barh(
+
+    top_features["Feature"],
+
+    top_features["Importance"]
+)
+
+plt.gca().invert_yaxis()
+
+plt.title("Feature Importance")
+
+plt.show()
+
+# ============================================================
+# SHAP EXPLAINABILITY
+# ============================================================
+
+print("\nGenerating SHAP Explanations...\n")
+
+best_model_idx = np.argmax(
+    client_scores
+)
+
+best_model = client_models[
+    best_model_idx
+]
+
+sample_data = X_test.sample(
+    200,
+    random_state=SEED
+)
+
+explainer = shap.TreeExplainer(
+    best_model
+)
+
+shap_values = explainer.shap_values(
+    sample_data
+)
+
+if isinstance(shap_values, list):
+
+    shap.summary_plot(
+
+        shap_values[0],
+
+        sample_data,
+
+        feature_names=X.columns
+    )
+
+else:
+
+    shap.summary_plot(
+
+        shap_values,
+
+        sample_data,
+
+        feature_names=X.columns
+    )
+
+# ============================================================
+# HUMAN READABLE INTERPRETATION
+# ============================================================
+
+def explain_attack(sample_row):
+
+    reasons = []
+
+    if sample_row["Flow_IAT_Max"] > 10000:
+
+        reasons.append(
+            "Long packet inactivity intervals"
+        )
+
+    if sample_row["Flow_Bytes_s"] > 100000:
+
+        reasons.append(
+            "Extremely high traffic rate"
+        )
+
+    if sample_row["Flow_Packets_s"] > 5000:
+
+        reasons.append(
+            "Abnormally high packet frequency"
+        )
+
+    if sample_row["Packet_Length_Mean"] > 1000:
+
+        reasons.append(
+            "Large packet payload behavior"
+        )
+
+    if sample_row["Bwd_Packets_s"] > 1000:
+
+        reasons.append(
+            "High backward traffic intensity"
+        )
+
+    if sample_row["PSH_Flag_Count"] > 5:
+
+        reasons.append(
+            "Suspicious push flag activity"
+        )
+
+    if len(reasons) == 0:
+
+        reasons.append(
+            "Traffic appears relatively normal"
+        )
+
+    return reasons
+
+# ============================================================
+# SAMPLE INTERPRETATION
+# ============================================================
+
+sample_idx = 0
+
+sample_row = X_test.iloc[
+    sample_idx
+]
+
+sample_pred = y_pred[
+    sample_idx
+]
+
+pred_label = label_encoder.inverse_transform(
+    [sample_pred]
+)[0]
+
+true_label = label_encoder.inverse_transform(
+    [y_test[sample_idx]]
+)[0]
+
+confidence = np.max(
+    test_probs[sample_idx]
+)
+
+print("\n====================================")
+print("SAMPLE INTERPRETATION")
+print("====================================")
+
+print("\nActual Label:", true_label)
+
+print("Predicted Label:", pred_label)
+
+print("Confidence:", confidence)
+
+print("\nReasons:\n")
+
+reasons = explain_attack(
+    sample_row
+)
+
+for r in reasons:
+
+    print("-", r)
+
+# ============================================================
+# t-SNE VISUALIZATION
+# ============================================================
+
+from sklearn.manifold import TSNE
+
+print("\nGenerating t-SNE...\n")
+
+sample_idx = np.random.choice(
+
+    len(X_train_bal),
+
+    5000,
+
+    replace=False
+)
+
+X_sample = X_train_bal.iloc[
+    sample_idx
+]
+
+y_sample = y_train_bal[
+    sample_idx
+]
+
+tsne = TSNE(
+
+    n_components=2,
+
+    perplexity=30,
+
+    random_state=SEED
+)
+
+X_tsne = tsne.fit_transform(
+    X_sample
+)
+
+plt.figure(figsize=(10,8))
+
+scatter = plt.scatter(
+
+    X_tsne[:,0],
+
+    X_tsne[:,1],
+
+    c=y_sample,
+
+    cmap="tab10",
+
+    s=5
+)
+
+handles, _ = scatter.legend_elements()
+
+plt.legend(
+
+    handles,
+
+    list(label_encoder.classes_)
+)
+
+plt.title("t-SNE Class Distribution")
+
+plt.show()
+
+# ============================================================
+# SAVE MODELS
+# ============================================================
+
+print("\nSaving Models...\n")
+
+for i, model in enumerate(client_models):
+
+    joblib.dump(
+
+        model,
+
+        f"federated_xgb_client_{i}.joblib"
+    )
+
+joblib.dump(
+
+    label_encoder,
+
+    "label_encoder.joblib"
+)
+
+joblib.dump(
+
+    agg_weights,
+
+    "aggregation_weights.joblib"
+)
+
+joblib.dump(
+
+    existing_features,
+
+    "feature_columns.joblib"
+)
+
+print("\nModels Saved Successfully!")
+
+# ============================================================
+# INFERENCE FUNCTION
+# ============================================================
+
+def predict_single(sample_df):
+
+    probs = federated_predict_proba(
+
+        client_models,
+        agg_weights,
+        sample_df
+    )
+
+    pred_idx = np.argmax(
+        probs,
+        axis=1
+    )[0]
+
+    pred_label = label_encoder.inverse_transform(
+        [pred_idx]
+    )[0]
+
+    confidence = np.max(
+        probs
+    )
+
+    return pred_label, confidence
+
+# ============================================================
+# EXAMPLE
+# ============================================================
+
+pred_label, confidence = predict_single(
+
+    X_test.iloc[[0]]
+)
+
+print("\nExample Prediction:")
+print("Prediction:", pred_label)
+print("Confidence:", confidence)
+
+# ============================================================
+# FIXED SHAP WATERFALL PLOT
+# MULTI-CLASS XGBOOST
+# ============================================================
+
+sample_idx = 0
+
+sample_row = X_test.iloc[[sample_idx]]
+
+# prediction
+sample_pred = y_pred[sample_idx]
+
+pred_label = label_encoder.inverse_transform(
+    [sample_pred]
+)[0]
+
+print("\nPrediction:", pred_label)
+
+# ============================================================
+# CREATE EXPLAINER
+# ============================================================
+
+explainer = shap.Explainer(best_model)
+
+# ============================================================
+# GET SHAP VALUES
+# ============================================================
+
+shap_values = explainer(sample_row)
+
+# ============================================================
+# IMPORTANT:
+# Multi-class shape becomes:
+#
+# (samples, features, classes)
+#
+# Your shape:
+# (1, 15, 3)
+#
+# Need:
+# shap_values[0, :, class_index]
+# ============================================================
+
+class_index = sample_pred
+
+# ============================================================
+# CREATE SINGLE-CLASS EXPLANATION
+# ============================================================
+
+single_explanation = shap.Explanation(
+
+    values=shap_values.values[
+        0, :, class_index
+    ],
+
+    base_values=shap_values.base_values[
+        0, class_index
+    ],
+
+    data=sample_row.values[0],
+
+    feature_names=sample_row.columns.tolist()
+)
+
+# ============================================================
+# WATERFALL PLOT
+# ============================================================
+
+plt.figure(figsize=(12,8))
+
+shap.plots.waterfall(
+
+    single_explanation,
+
+    max_display=15,
+
+    show=True
+)
+
+# ============================================================
+# FIXED SECURITY REPORT GENERATOR
+# MULTI-CLASS SHAP SUPPORT
+# ============================================================
+
+sample_idx = 0
+
+sample_row = X_test.iloc[sample_idx]
+
+pred_class_idx = y_pred[sample_idx]
+
+pred_label = label_encoder.inverse_transform(
+    [pred_class_idx]
+)[0]
+
+confidence = np.max(
+    test_probs[sample_idx]
+)
+
+print("\n===================================")
+print("SECURITY INCIDENT REPORT")
+print("===================================")
+
+print(f"\nPredicted Traffic Type : {pred_label}")
+
+print(f"Confidence Level       : {confidence:.4f}")
+
+# ============================================================
+# HUMAN READABLE REASONS
+# ============================================================
+
+print("\nKey Behavioral Indicators:")
+
+reasons = explain_attack(
+    sample_row
+)
+
+for r in reasons:
+
+    print("-", r)
+
+# ============================================================
+# SHAP TECHNICAL FEATURES
+# ============================================================
+
+print("\nTop Technical Features:")
+
+sample_input = X_test.iloc[[sample_idx]]
+
+# ============================================================
+# GET SHAP VALUES
+# ============================================================
+
+sample_shap = explainer.shap_values(
+    sample_input
+)
+
+# ============================================================
+# MULTI-CLASS HANDLING
+# ============================================================
+
+if isinstance(sample_shap, list):
+
+    shap_vector = sample_shap[
+        pred_class_idx
+    ][0]
+
+else:
+
+    # newer SHAP versions return:
+    # (samples, features, classes)
+
+    shap_vector = sample_shap[
+        0, :, pred_class_idx
+    ]
+
+# ============================================================
+# TOP FEATURES
+# ============================================================
+
+indices = np.argsort(
+
+    np.abs(shap_vector)
+
+)[::-1][:5]
+
+for idx in indices:
+
+    contribution = float(
+        shap_vector[idx]
+    )
+
+    feature_name = X.columns[idx]
+
+    feature_value = sample_row.iloc[idx]
+
+    direction = (
+        "increased"
+        if contribution > 0
+        else "decreased"
+    )
+
+    print(
+
+        f"- {feature_name}"
+
+        f" | value = {feature_value:.4f}"
+
+        f" | contribution = {contribution:.6f}"
+
+        f" | {direction} attack confidence"
+    )
+
+
+    # ============================================================
+# CLIENT FEATURE IMPORTANCE
+# ============================================================
+
+for i, model in enumerate(client_models):
+
+    importance = model.feature_importances_
+
+    imp_df = pd.DataFrame({
+        "Feature": X.columns,
+        "Importance": importance
+    })
+
+    imp_df = imp_df.sort_values(
+        by="Importance",
+        ascending=False
+    )
+
+    print("\n===================================")
+    print(f"CLIENT {i}")
+    print("===================================")
+
+    print(imp_df.head(10))
+
+    # ============================================================
+# FIXED CLASS-WISE SHAP FEATURE IMPORTANCE
+# ============================================================
+
+for cls_idx, cls_name in enumerate(
+    label_encoder.classes_
+):
+
+    print("\n===================================")
+    print(f"CLASS: {cls_name}")
+    print("===================================")
+
+    # ========================================================
+    # FILTER CLASS DATA
+    # ========================================================
+
+    class_mask = (
+        y_test == cls_idx
+    )
+
+    class_data = X_test[class_mask]
+
+    if len(class_data) < 10:
+
+        print("Not enough samples")
+
+        continue
+
+    # ========================================================
+    # LIMIT SAMPLES
+    # ========================================================
+
+    class_subset = class_data.iloc[:100]
+
+    # ========================================================
+    # COMPUTE SHAP VALUES
+    # ========================================================
+
+    class_shap = explainer.shap_values(
+        class_subset
+    )
+
+    # ========================================================
+    # OLD SHAP FORMAT
+    # list[class]
+    # ========================================================
+
+    if isinstance(class_shap, list):
+
+        shap_matrix = class_shap[
+            cls_idx
+        ]
+
+    # ========================================================
+    # NEW SHAP FORMAT
+    # (samples, features, classes)
+    # ========================================================
+
+    else:
+
+        shap_matrix = class_shap[
+            :, :, cls_idx
+        ]
+
+    # ========================================================
+    # SHAP SUMMARY PLOT
+    # ========================================================
+
+    plt.figure(figsize=(10,6))
+
+    shap.summary_plot(
+
+        shap_matrix,
+
+        class_subset,
+
+        feature_names=X.columns,
+
+        show=True
+    )
