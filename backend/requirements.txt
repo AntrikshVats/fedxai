@@ -12,3 +12,4 @@ tqdm==4.67.3
 fastapi
 uvicorn
 python-multipart
+scapy

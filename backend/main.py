@@ -29,6 +29,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
+from monitoring_manager import monitoring_manager
 
 # ============================================================
 # APP SETUP
@@ -295,6 +296,20 @@ class VisualizationInfo(BaseModel):
     category: str
     filename: str
 
+class ClientModelInfo(BaseModel):
+    client_id: int
+    loaded: bool
+    weight: float
+
+class ModelStatusResponse(BaseModel):
+    global_status: str
+    num_clients: int
+    models: List[ClientModelInfo]
+
+class UpdateWeightsRequest(BaseModel):
+    weights: List[float]
+    save_to_disk: bool = False
+
 # ============================================================
 # VISUALIZATION METADATA
 # ============================================================
@@ -435,6 +450,60 @@ async def startup_event():
 # ============================================================
 # ENDPOINTS
 # ============================================================
+
+# ============================================================
+# MODEL MANAGEMENT ENDPOINTS
+# ============================================================
+
+@app.get("/api/models/status", response_model=ModelStatusResponse)
+async def get_models_status():
+    global client_models, agg_weights, NUM_CLIENTS
+    
+    models_info = []
+    for i in range(len(client_models)):
+        weight = float(agg_weights[i]) if agg_weights is not None and i < len(agg_weights) else 0.0
+        models_info.append(ClientModelInfo(
+            client_id=i,
+            loaded=True,
+            weight=weight
+        ))
+        
+    global_status = "healthy" if len(client_models) > 0 else "error: no models loaded"
+    
+    return ModelStatusResponse(
+        global_status=global_status,
+        num_clients=len(client_models),
+        models=models_info
+    )
+
+@app.post("/api/models/reload")
+async def reload_models():
+    success = load_models()
+    if success:
+        return {"status": "success", "message": f"Models reloaded successfully. Loaded {len(client_models)} models."}
+    else:
+        raise HTTPException(status_code=500, detail="Failed to reload models.")
+
+@app.post("/api/models/weights")
+async def update_weights(req: UpdateWeightsRequest):
+    global agg_weights, client_models
+    
+    if len(req.weights) != len(client_models):
+        raise HTTPException(
+            status_code=400, 
+            detail=f"Expected {len(client_models)} weights, got {len(req.weights)}"
+        )
+        
+    agg_weights = np.array(req.weights)
+    
+    if req.save_to_disk:
+        weights_path = os.path.join(MODELS_DIR, "aggregation_weights.joblib")
+        try:
+            joblib.dump(agg_weights, weights_path)
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"Failed to save weights to disk: {str(e)}")
+            
+    return {"status": "success", "message": "Weights updated successfully."}
 
 @app.get("/api/health")
 async def health_check():
@@ -584,6 +653,198 @@ async def predict_from_file(file: UploadFile = File(...)):
 
     sample_df = pd.DataFrame([values], columns=feature_columns)
     return _do_prediction(sample_df)
+
+# ============================================================
+# MONITORING ENDPOINTS
+# ============================================================
+
+@app.get("/api/monitoring/interfaces")
+async def get_network_interfaces():
+    """Get list of available network interfaces"""
+    try:
+        interfaces = []
+        
+        # Try scapy first
+        try:
+            from scapy.arch import get_if_list
+            interfaces = get_if_list()
+        except Exception as e:
+            print(f"Scapy interface detection failed: {e}")
+        
+        # Fallback: Try Windows ipconfig or other methods
+        if not interfaces:
+            import subprocess
+            import sys
+            
+            try:
+                if sys.platform == "win32":
+                    # On Windows, try to get interfaces from ipconfig
+                    result = subprocess.run(
+                        ["ipconfig"],
+                        capture_output=True,
+                        text=True,
+                        timeout=5
+                    )
+                    output = result.stdout
+                    interfaces = []
+                    for line in output.split('\n'):
+                        if "adapter" in line.lower():
+                            adapter_name = line.split(':')[0].strip()
+                            if adapter_name:
+                                interfaces.append(adapter_name)
+                else:
+                    # On Linux/Mac
+                    result = subprocess.run(
+                        ["ip", "link", "show"],
+                        capture_output=True,
+                        text=True,
+                        timeout=5
+                    )
+                    for line in result.stdout.split('\n'):
+                        if ':' in line and not line.strip().startswith('link'):
+                            parts = line.strip().split(':')
+                            if parts and parts[0].strip():
+                                interfaces.append(parts[0].strip())
+            except Exception as e:
+                print(f"Fallback interface detection failed: {e}")
+        
+        if not interfaces:
+            return {
+                "interfaces": [],
+                "error": "No interfaces detected",
+                "message": "Could not retrieve network interfaces. Try running with Administrator privileges."
+            }
+        
+        return {
+            "interfaces": list(set(interfaces)),  # Remove duplicates
+            "count": len(set(interfaces))
+        }
+    except Exception as e:
+        return {
+            "interfaces": [],
+            "error": str(e),
+            "message": "Could not retrieve interfaces. Make sure Npcap is installed on Windows."
+        }
+
+@app.post("/api/monitoring/start")
+async def start_monitoring(interface: str):
+    """Start monitoring on a specific network interface"""
+    try:
+        from scapy.arch import get_if_list
+        available_interfaces = get_if_list()
+        
+        if interface not in available_interfaces:
+            raise HTTPException(status_code=400, detail=f"Interface '{interface}' not found. Available: {available_interfaces}")
+        
+        session = monitoring_manager.create_session(interface)
+        session.start()
+        
+        return {
+            "status": "started",
+            "session_id": session.session_id,
+            "interface": interface,
+            "message": f"Monitoring started on {interface}"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/monitoring/stop")
+async def stop_monitoring(session_id: str = None):
+    """Stop monitoring session"""
+    try:
+        if session_id:
+            success = monitoring_manager.stop_session(session_id)
+            if not success:
+                raise HTTPException(status_code=404, detail=f"Session '{session_id}' not found")
+        else:
+            # Stop the active session
+            active = monitoring_manager.get_active_session()
+            if active:
+                monitoring_manager.stop_session(active.session_id)
+                session_id = active.session_id
+            else:
+                raise HTTPException(status_code=404, detail="No active monitoring session")
+        
+        return {
+            "status": "stopped",
+            "session_id": session_id,
+            "message": "Monitoring stopped"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/monitoring/status")
+async def get_monitoring_status(session_id: str = None):
+    """Get status of monitoring session"""
+    try:
+        if session_id:
+            status = monitoring_manager.get_session_status(session_id)
+            if not status:
+                raise HTTPException(status_code=404, detail=f"Session '{session_id}' not found")
+            return status
+        else:
+            # Return all sessions
+            sessions = monitoring_manager.get_all_sessions()
+            active = monitoring_manager.get_active_session()
+            return {
+                "sessions": sessions,
+                "active_session": active.session_id if active else None,
+                "total_sessions": len(sessions)
+            }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/monitoring/flows")
+async def get_monitoring_flows(session_id: str = None):
+    """Get flows detected in a monitoring session"""
+    try:
+        session = None
+        if session_id:
+            session = monitoring_manager.get_session(session_id)
+            if not session:
+                raise HTTPException(status_code=404, detail=f"Session '{session_id}' not found")
+        else:
+            session = monitoring_manager.get_active_session()
+            if not session:
+                raise HTTPException(status_code=404, detail="No active monitoring session")
+        
+        flows = session.get_flows()
+        return {
+            "session_id": session.session_id,
+            "interface": session.interface,
+            "flows": flows,
+            "flow_count": len(flows)
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/monitoring/predictions")
+async def get_monitoring_predictions(session_id: str = None, limit: int = 20):
+    """Get recent predictions from a monitoring session"""
+    try:
+        session = None
+        if session_id:
+            session = monitoring_manager.get_session(session_id)
+            if not session:
+                raise HTTPException(status_code=404, detail=f"Session '{session_id}' not found")
+        else:
+            session = monitoring_manager.get_active_session()
+            if not session:
+                raise HTTPException(status_code=404, detail="No active monitoring session")
+        
+        predictions = session.get_predictions(limit)
+        return {
+            "session_id": session.session_id,
+            "interface": session.interface,
+            "predictions": predictions,
+            "prediction_count": len(predictions)
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 # ============================================================
 # RUN

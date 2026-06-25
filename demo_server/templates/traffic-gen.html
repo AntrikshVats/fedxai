@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Generator - FedXAI-IDS Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        nav a {
+            padding: 8px 15px;
+            border-radius: 6px;
+            background: #f0f4ff;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #e0e8ff;
+        }
+
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .traffic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .traffic-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.2s;
+            background: #f9fafb;
+        }
+
+        .traffic-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .traffic-card h3 {
+            color: #1f2937;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .traffic-card p {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        label {
+            font-size: 12px;
+            color: #666;
+            min-width: 80px;
+            font-weight: 600;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            flex: 1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #666;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #d1d5db;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .status {
+            font-size: 12px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .status.loading {
+            display: block;
+            background: #f0f4ff;
+            color: #667eea;
+        }
+
+        .status.success {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status.error {
+            display: block;
+            background: #fee;
+            color: #c33;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #1f2937;
+        }
+
+        .activity-log {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .log-entry {
+            font-size: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+            color: #666;
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-time {
+            color: #999;
+            font-size: 11px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #667eea;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Traffic Generator</h1>
+            <p>Create various network traffic patterns to test FedXAI-IDS</p>
+        </header>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/pages/dashboard">Dashboard</a>
+            <a href="/pages/traffic-gen" style="background: #667eea; color: white;">Traffic Generator</a>
+            <a href="/pages/api-test">API Testing</a>
+        </nav>
+
+        <div class="content">
+            <div class="info-box">
+                💡 <strong>Tip:</strong> Start the FedXAI-IDS Monitor on http://127.0.0.1:3000/monitor 
+                to see this traffic being analyzed in real-time!
+            </div>
+
+            <div class="traffic-grid">
+                <!-- Normal Traffic -->
+                <div class="traffic-card">
+                    <h3>✅ Normal Traffic</h3>
+                    <p>Benign HTTP requests to simulate regular users browsing normally.</p>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Requests:</label>
+                            <input type="number" id="normal-count" value="5" min="1" max="100">
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="generateNormalTraffic()">Generate</button>
+                    </div>
+                    <div class="status" id="normal-status"></div>
+                </div>
+
+                <!-- Rapid Requests -->
+                <div class="traffic-card">
+                    <h3>⚡ Rapid Requests</h3>
+                    <p>Generate burst of consecutive requests rapidly (mimics bot activity).</p>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Requests:</label>
+                            <input type="number" id="rapid-count" value="20" min="5" max="200">
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="generateRapidRequests()">Generate</button>
+                    </div>
+                    <div class="status" id="rapid-status"></div>
+                </div>
+
+                <!-- Large Downloads -->
+                <div class="traffic-card">
+                    <h3>📥 Download Traffic</h3>
+                    <p>Simulate large file downloads to generate volume-based patterns.</p>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Size (KB):</label>
+                            <input type="number" id="download-size" value="500" min="100" max="10000">
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="generateDownload()">Generate</button>
+                    </div>
+                    <div class="status" id="download-status"></div>
+                </div>
+
+                <!-- Port Scanning -->
+                <div class="traffic-card">
+                    <h3>🔍 Port Scanning</h3>
+                    <p>Simulate port enumeration and scanning behavior patterns.</p>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Ports:</label>
+                            <input type="text" id="port-list" value="80,443,8000,3306,5432" placeholder="80,443,8000">
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="generatePortScan()">Generate</button>
+                    </div>
+                    <div class="status" id="port-status"></div>
+                </div>
+
+                <!-- Data Exfiltration -->
+                <div class="traffic-card">
+                    <h3>💾 Data Exfiltration</h3>
+                    <p>Generate large data transfer patterns (suspicious outbound traffic).</p>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Size (KB):</label>
+                            <input type="number" id="exfil-size" value="1000" min="100" max="50000">
+                        </div>
+                        <div class="control-group">
+                            <label>Packets:</label>
+                            <input type="number" id="exfil-packets" value="10" min="1" max="100">
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="generateExfiltration()">Generate</button>
+                    </div>
+                    <div class="status" id="exfil-status"></div>
+                </div>
+
+                <!-- DoS Pattern -->
+                <div class="traffic-card">
+                    <h3>🌊 DoS Pattern</h3>
+                    <p>Generate high-rate traffic pattern (Denial of Service simulation).</p>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Rate (req/s):</label>
+                            <input type="number" id="dos-rate" value="500" min="100" max="10000">
+                        </div>
+                        <div class="control-group">
+                            <label>Duration (s):</label>
+                            <input type="number" id="dos-duration" value="5" min="1" max="30">
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="generateDoS()">Generate</button>
+                    </div>
+                    <div class="status" id="dos-status"></div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Activity Log</h3>
+            <div class="activity-log" id="activityLog">
+                <div class="log-entry">Ready to generate traffic...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('activityLog');
+            const time = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = `<span class="log-time">${time}</span> ${message}`;
+            logDiv.insertBefore(entry, logDiv.firstChild);
+            if (logDiv.children.length > 50) {
+                logDiv.removeChild(logDiv.lastChild);
+            }
+        }
+
+        function showStatus(elementId, message, type = 'loading') {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.className = `status ${type}`;
+        }
+
+        async function generateNormalTraffic() {
+            const count = parseInt(document.getElementById('normal-count').value);
+            showStatus('normal-status', 'Generating normal traffic...', 'loading');
+            log(`Generating ${count} normal requests...`);
+            
+            try {
+                for (let i = 0; i < count; i++) {
+                    await fetch('/api/demo/normal-traffic');
+                    await new Promise(r => setTimeout(r, 100));
+                }
+                showStatus('normal-status', `✓ Generated ${count} requests`, 'success');
+                log(`✓ Normal traffic generated (${count} requests)`);
+            } catch (err) {
+                showStatus('normal-status', `✗ Error: ${err.message}`, 'error');
+                log(`✗ Error: ${err.message}`);
+            }
+        }
+
+        async function generateRapidRequests() {
+            const count = parseInt(document.getElementById('rapid-count').value);
+            showStatus('rapid-status', 'Generating rapid requests...', 'loading');
+            log(`Rapid request burst: ${count} requests...`);
+            
+            try {
+                const response = await fetch('/api/demo/rapid-requests', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({count})
+                });
+                await response.json();
+                showStatus('rapid-status', `✓ Sent ${count} rapid requests`, 'success');
+                log(`✓ Rapid burst complete (${count} requests)`);
+            } catch (err) {
+                showStatus('rapid-status', `✗ Error: ${err.message}`, 'error');
+            }
+        }
+
+        async function generateDownload() {
+            const size = parseInt(document.getElementById('download-size').value);
+            showStatus('download-status', `Downloading ${size}KB...`, 'loading');
+            log(`Generating download traffic (${size}KB)...`);
+            
+            try {
+                await fetch(`/api/demo/file-download?size=${size}`);
+                showStatus('download-status', `✓ Downloaded ${size}KB`, 'success');
+                log(`✓ Download traffic generated (${size}KB)`);
+            } catch (err) {
+                showStatus('download-status', `✗ Error: ${err.message}`, 'error');
+            }
+        }
+
+        async function generatePortScan() {
+            const ports = document.getElementById('port-list').value;
+            showStatus('port-status', 'Scanning ports...', 'loading');
+            log(`Port scanning pattern: ${ports}...`);
+            
+            try {
+                const response = await fetch(`/api/demo/port-scan?ports=${encodeURIComponent(ports)}`);
+                await response.json();
+                showStatus('port-status', `✓ Scanned ${ports.split(',').length} ports`, 'success');
+                log(`✓ Port scan pattern generated`);
+            } catch (err) {
+                showStatus('port-status', `✗ Error: ${err.message}`, 'error');
+            }
+        }
+
+        async function generateExfiltration() {
+            const size = parseInt(document.getElementById('exfil-size').value);
+            const packets = parseInt(document.getElementById('exfil-packets').value);
+            showStatus('exfil-status', 'Generating data exfil...', 'loading');
+            log(`Data exfiltration pattern: ${size}KB, ${packets} packets...`);
+            
+            try {
+                const response = await fetch('/api/demo/data-exfil', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({size, packets})
+                });
+                await response.json();
+                showStatus('exfil-status', `✓ Exfil pattern (${size}KB)`, 'success');
+                log(`✓ Data exfiltration pattern generated`);
+            } catch (err) {
+                showStatus('exfil-status', `✗ Error: ${err.message}`, 'error');
+            }
+        }
+
+        async function generateDoS() {
+            const rate = parseInt(document.getElementById('dos-rate').value);
+            const duration = parseInt(document.getElementById('dos-duration').value);
+            showStatus('dos-status', `DoS pattern (${rate} req/s)...`, 'loading');
+            log(`DoS pattern: ${rate} req/s for ${duration}s...`);
+            
+            try {
+                const response = await fetch('/api/demo/dos-simulation', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({rate, duration})
+                });
+                await response.json();
+                showStatus('dos-status', `✓ DoS pattern (${rate} req/s)`, 'success');
+                log(`✓ DoS traffic pattern generated`);
+            } catch (err) {
+                showStatus('dos-status', `✗ Error: ${err.message}`, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

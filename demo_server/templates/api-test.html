@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Testing - FedXAI-IDS Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        nav a {
+            padding: 8px 15px;
+            border-radius: 6px;
+            background: #f0f4ff;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #e0e8ff;
+        }
+
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #1f2937;
+            margin: 20px 0 15px 0;
+            font-size: 16px;
+        }
+
+        .test-section {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .endpoint {
+            background: white;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .endpoint-name {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .endpoint-url {
+            background: #f0f4ff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #667eea;
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .response {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 11px;
+            color: #1f2937;
+            white-space: pre-wrap;
+            word-break: break-word;
+            display: none;
+        }
+
+        .response.show {
+            display: block;
+        }
+
+        .response.success {
+            background: #d1fae5;
+            border-color: #6ee7b7;
+            color: #065f46;
+        }
+
+        .response.error {
+            background: #fee;
+            border-color: #fcc;
+            color: #c33;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #1f2937;
+        }
+
+        .test-all-btn {
+            background: #10b981;
+            padding: 12px 30px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .test-all-btn:hover {
+            background: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 API Testing</h1>
+            <p>Test all demo server endpoints</p>
+        </header>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/pages/dashboard">Dashboard</a>
+            <a href="/pages/traffic-gen">Traffic Generator</a>
+            <a href="/pages/api-test" style="background: #667eea; color: white;">API Testing</a>
+        </nav>
+
+        <div class="content">
+            <div class="info-box">
+                💡 <strong>API Testing:</strong> Click the buttons below to test each API endpoint. 
+                Responses will appear below each button.
+            </div>
+
+            <button class="test-all-btn" onclick="testAllEndpoints()">🧪 Run All Tests</button>
+
+            <!-- Health Check -->
+            <div class="test-section">
+                <h3>1. Server Status</h3>
+                
+                <div class="endpoint">
+                    <div class="endpoint-name">GET /api/demo/stats</div>
+                    <div class="endpoint-url">http://127.0.0.1:5000/api/demo/stats</div>
+                    <button onclick="testEndpoint('stats')">Test Endpoint</button>
+                    <div class="response" id="stats-response"></div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-name">GET /api/demo/ids-check</div>
+                    <div class="endpoint-url">http://127.0.0.1:5000/api/demo/ids-check</div>
+                    <button onclick="testEndpoint('ids-check')">Test Endpoint</button>
+                    <div class="response" id="ids-check-response"></div>
+                </div>
+            </div>
+
+            <!-- Traffic Generation -->
+            <div class="test-section">
+                <h3>2. Traffic Generation</h3>
+                
+                <div class="endpoint">
+                    <div class="endpoint-name">GET /api/demo/normal-traffic</div>
+                    <div class="endpoint-url">http://127.0.0.1:5000/api/demo/normal-traffic</div>
+                    <button onclick="testEndpoint('normal')">Test Endpoint</button>
+                    <div class="response" id="normal-response"></div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-name">POST /api/demo/rapid-requests</div>
+                    <div class="endpoint-url">http://127.0.0.1:5000/api/demo/rapid-requests</div>
+                    <button onclick="testEndpoint('rapid')">Test Endpoint</button>
+                    <div class="response" id="rapid-response"></div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-name">GET /api/demo/file-download?size=500</div>
+                    <div class="endpoint-url">http://127.0.0.1:5000/api/demo/file-download?size=500</div>
+                    <button onclick="testEndpoint('download')">Test Endpoint</button>
+                    <div class="response" id="download-response"></div>
+                </div>
+            </div>
+
+            <!-- Attack Simulation -->
+            <div class="test-section">
+                <h3>3. Attack Pattern Simulation</h3>
+                
+                <div class="endpoint">
+                    <div class="endpoint-name">GET /api/demo/port-scan</div>
+                    <div class="endpoint-url">http://127.0.0.1:5000/api/demo/port-scan</div>
+                    <button onclick="testEndpoint('portscan')">Test Endpoint</button>
+                    <div class="response" id="portscan-response"></div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-name">POST /api/demo/data-exfil</div>
+                    <div class="endpoint-url">http://127.0.0.1:5000/api/demo/data-exfil</div>
+                    <button onclick="testEndpoint('exfil')">Test Endpoint</button>
+                    <div class="response" id="exfil-response"></div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-name">POST /api/demo/dos-simulation</div>
+                    <div class="endpoint-url">http://127.0.0.1:5000/api/demo/dos-simulation</div>
+                    <button onclick="testEndpoint('dos')">Test Endpoint</button>
+                    <div class="response" id="dos-response"></div>
+                </div>
+            </div>
+
+            <!-- Advanced -->
+            <div class="test-section">
+                <h3>4. Advanced Testing</h3>
+                
+                <div class="endpoint">
+                    <div class="endpoint-name">POST /api/demo/heavy-compute</div>
+                    <div class="endpoint-url">http://127.0.0.1:5000/api/demo/heavy-compute</div>
+                    <button onclick="testEndpoint('compute')">Test Endpoint</button>
+                    <div class="response" id="compute-response"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function testEndpoint(name) {
+            const responseEl = document.getElementById(`${name}-response`);
+            responseEl.textContent = 'Loading...';
+            responseEl.classList.add('show');
+            responseEl.classList.remove('success', 'error');
+
+            try {
+                let response;
+                
+                switch(name) {
+                    case 'stats':
+                        response = await fetch('/api/demo/stats');
+                        break;
+                    case 'ids-check':
+                        response = await fetch('/api/demo/ids-check');
+                        break;
+                    case 'normal':
+                        response = await fetch('/api/demo/normal-traffic');
+                        break;
+                    case 'rapid':
+                        response = await fetch('/api/demo/rapid-requests', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({count: 10})
+                        });
+                        break;
+                    case 'download':
+                        response = await fetch('/api/demo/file-download?size=500');
+                        if (!response.ok) throw new Error(`Status ${response.status}`);
+                        responseEl.textContent = `Downloaded 500KB successfully`;
+                        responseEl.classList.add('success');
+                        return;
+                    case 'portscan':
+                        response = await fetch('/api/demo/port-scan');
+                        break;
+                    case 'exfil':
+                        response = await fetch('/api/demo/data-exfil', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({size: 1000, packets: 5})
+                        });
+                        break;
+                    case 'dos':
+                        response = await fetch('/api/demo/dos-simulation', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({rate: 500, duration: 5})
+                        });
+                        break;
+                    case 'compute':
+                        response = await fetch('/api/demo/heavy-compute', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({duration: 2, iterations: 1000000})
+                        });
+                        break;
+                }
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                responseEl.textContent = JSON.stringify(data, null, 2);
+                responseEl.classList.add('success');
+            } catch (err) {
+                responseEl.textContent = `Error: ${err.message}`;
+                responseEl.classList.add('error');
+            }
+        }
+
+        async function testAllEndpoints() {
+            const tests = ['stats', 'ids-check', 'normal', 'rapid', 'portscan', 'exfil', 'dos', 'compute'];
+            for (const test of tests) {
+                await testEndpoint(test);
+                await new Promise(r => setTimeout(r, 500));
+            }
+        }
+    </script>
+</body>
+</html>

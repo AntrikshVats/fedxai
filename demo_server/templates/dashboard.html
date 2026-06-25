@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FedXAI-IDS Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        nav a {
+            padding: 8px 15px;
+            border-radius: 6px;
+            background: #f0f4ff;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #e0e8ff;
+        }
+
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #1f2937;
+            margin: 20px 0 15px 0;
+            font-size: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .info-box h4 {
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #10b981;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 11px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .alert {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #1f2937;
+        }
+
+        .link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            margin-left: 20px;
+            color: #666;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Dashboard</h1>
+            <p>Monitor and control the demo server</p>
+        </header>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/pages/dashboard" style="background: #667eea; color: white;">Dashboard</a>
+            <a href="/pages/traffic-gen">Traffic Generator</a>
+            <a href="/pages/api-test">API Testing</a>
+        </nav>
+
+        <div class="content">
+            <div class="alert">
+                🚀 <strong>Getting Started:</strong>
+                This demo server generates network traffic for testing FedXAI-IDS. 
+                Start with <a href="/pages/traffic-gen" class="link">Traffic Generator</a> to begin sending traffic patterns.
+            </div>
+
+            <h2>Real-time Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Requests</div>
+                    <div class="stat-value" id="stat-requests">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Server Uptime</div>
+                    <div class="stat-value" id="stat-uptime">0s</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Bytes</div>
+                    <div class="stat-value" id="stat-bytes">0 B</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">IDS Status</div>
+                    <div class="stat-value" id="stat-ids">❌</div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button onclick="refreshStats()">🔄 Refresh Stats</button>
+                <button onclick="checkIDS()">🔍 Check IDS</button>
+                <button onclick="window.location.href='/pages/traffic-gen'">📡 Generate Traffic</button>
+                <button onclick="window.location.href='/pages/api-test'">🧪 Test API</button>
+            </div>
+
+            <h2 style="margin-top: 30px;">System Setup</h2>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>1️⃣ Demo Server</h4>
+                    <p><strong>Status:</strong> ✅ Running</p>
+                    <p><strong>Address:</strong> http://127.0.0.1:5000</p>
+                    <p>This server generates network traffic patterns for testing.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>2️⃣ IDS Backend</h4>
+                    <p><strong>Address:</strong> http://127.0.0.1:8000</p>
+                    <p>Must be running to process predictions.</p>
+                    <p><strong>Status:</strong> <span id="ids-status-text">Checking...</span></p>
+                </div>
+
+                <div class="info-box">
+                    <h4>3️⃣ Network Sniffer</h4>
+                    <p><strong>Role:</strong> Captures traffic and sends to IDS</p>
+                    <p>Run in separate terminal with Administrator privileges.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>4️⃣ Frontend Monitor</h4>
+                    <p><strong>Address:</strong> http://127.0.0.1:3000</p>
+                    <p>View real-time IDS alerts and monitoring dashboard.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>5️⃣ Traffic Generator</h4>
+                    <p><strong>Available on:</strong> <a href="/pages/traffic-gen" class="link">This page</a></p>
+                    <p>Generate different attack patterns.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>6️⃣ API Testing</h4>
+                    <p><strong>Available on:</strong> <a href="/pages/api-test" class="link">Testing page</a></p>
+                    <p>Test all demo server endpoints.</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 30px;">Traffic Types Available</h2>
+            <div class="info-box">
+                <h4>Normal Traffic ✅</h4>
+                <p>Benign HTTP requests simulating regular users. Good for baseline testing.</p>
+            </div>
+
+            <div class="info-box" style="margin-top: 15px;">
+                <h4>Rapid Requests ⚡</h4>
+                <p>Burst of consecutive requests quickly. Simulates bot-like behavior or DDoS patterns.</p>
+            </div>
+
+            <div class="info-box" style="margin-top: 15px;">
+                <h4>Download Traffic 📥</h4>
+                <p>Large file transfers. Tests detection of volume-based anomalies.</p>
+            </div>
+
+            <div class="info-box" style="margin-top: 15px;">
+                <h4>Port Scanning 🔍</h4>
+                <p>Enumerates ports to detect open services. Classic reconnaissance pattern.</p>
+            </div>
+
+            <div class="info-box" style="margin-top: 15px;">
+                <h4>Data Exfiltration 💾</h4>
+                <p>Simulates suspicious data outflow. Tests detection of data theft patterns.</p>
+            </div>
+
+            <div class="info-box" style="margin-top: 15px;">
+                <h4>DoS Pattern 🌊</h4>
+                <p>High-rate traffic flood. Tests detection of denial-of-service attacks.</p>
+            </div>
+
+            <h2 style="margin-top: 30px;">How to Test</h2>
+            <div class="info-box">
+                <h4>Step-by-Step Guide</h4>
+                <ol style="margin-top: 10px;">
+                    <li><strong>Start IDS Backend:</strong> Run the backend on port 8000</li>
+                    <li><strong>Start Frontend:</strong> Run the React frontend on port 3000</li>
+                    <li><strong>Start Network Sniffer:</strong> Run the Python sniffer script</li>
+                    <li><strong>Open Monitor:</strong> Go to http://127.0.0.1:3000/monitor and select interface</li>
+                    <li><strong>Generate Traffic:</strong> Use the <a href="/pages/traffic-gen" class="link">Traffic Generator</a> to create patterns</li>
+                    <li><strong>Watch IDS Detect:</strong> See predictions appear in the Monitor dashboard</li>
+                </ol>
+            </div>
+
+            <h2 style="margin-top: 30px;">Advanced Testing</h2>
+            <div class="info-box">
+                <h4>JMeter Load Testing</h4>
+                <p>You can use JMeter to generate sustained load:</p>
+                <div class="code-block">
+jmeter -n -t test_plan.jmx -l results.jtl -j jmeter.log
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 15px;">
+                <h4>Custom Script Testing</h4>
+                <p>Use curl or Python requests to generate custom traffic patterns:</p>
+                <div class="code-block">
+curl -X POST http://127.0.0.1:5000/api/demo/rapid-requests \
+  -H "Content-Type: application/json" \
+  -d '{"count": 50}'
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function refreshStats() {
+            try {
+                const response = await fetch('/api/demo/stats');
+                const data = await response.json();
+                
+                document.getElementById('stat-requests').textContent = data.requests;
+                document.getElementById('stat-uptime').textContent = formatTime(data.uptime_seconds);
+                document.getElementById('stat-bytes').textContent = formatBytes(data.total_bytes);
+            } catch (err) {
+                console.error('Error:', err);
+            }
+        }
+
+        async function checkIDS() {
+            try {
+                const response = await fetch('/api/demo/ids-check');
+                const data = await response.json();
+                
+                if (data.ids_available) {
+                    document.getElementById('stat-ids').textContent = '✅';
+                    document.getElementById('ids-status-text').textContent = '✅ Connected';
+                } else {
+                    document.getElementById('stat-ids').textContent = '❌';
+                    document.getElementById('ids-status-text').textContent = '❌ Not running';
+                }
+            } catch (err) {
+                document.getElementById('stat-ids').textContent = '❌';
+                document.getElementById('ids-status-text').textContent = '❌ Error';
+            }
+        }
+
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = Math.floor(seconds % 60);
+            if (h > 0) return `${h}h ${m}m`;
+            if (m > 0) return `${m}m ${s}s`;
+            return `${s}s`;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        // Initial load
+        refreshStats();
+        checkIDS();
+
+        // Refresh every 5 seconds
+        setInterval(refreshStats, 5000);
+        setInterval(checkIDS, 10000);
+    </script>
+</body>
+</html>

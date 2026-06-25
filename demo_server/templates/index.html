@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FedXAI-IDS Demo Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            padding: 10px 20px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛡️ FedXAI-IDS Demo Server</h1>
+        <p>Generate network traffic to test your Intrusion Detection System</p>
+    </header>
+
+    <div class="container">
+        <nav>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/pages/dashboard" class="nav-link">Dashboard</a>
+            <a href="/pages/traffic-gen" class="nav-link">Traffic Generator</a>
+            <a href="/pages/api-test" class="nav-link">API Testing</a>
+        </nav>
+
+        <div class="content">
+            <h2>Welcome to Demo Server</h2>
+            <p style="margin: 10px 0; color: #666;">
+                This server generates various types of network traffic that you can monitor with FedXAI-IDS.
+                Use the traffic generator to simulate different network behaviors.
+            </p>
+
+            <div class="stats-grid" id="stats">
+                <div class="stat-box">
+                    <div class="stat-label">Total Requests</div>
+                    <div class="stat-value" id="req-count">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Uptime</div>
+                    <div class="stat-value" id="uptime">0s</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Bytes</div>
+                    <div class="stat-value" id="bytes">0 B</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Available Traffic Types</h3>
+            <div class="feature-grid">
+                <a href="/pages/traffic-gen" class="feature-card">
+                    <h3>🚀 Normal Traffic</h3>
+                    <p>Benign HTTP requests to simulate regular users</p>
+                </a>
+                <a href="/pages/traffic-gen" class="feature-card">
+                    <h3>⚡ Rapid Requests</h3>
+                    <p>Generate burst of consecutive requests</p>
+                </a>
+                <a href="/pages/traffic-gen" class="feature-card">
+                    <h3>📥 Large Downloads</h3>
+                    <p>Download traffic generation</p>
+                </a>
+                <a href="/pages/traffic-gen" class="feature-card">
+                    <h3>🔍 Port Scanning</h3>
+                    <p>Simulate port enumeration behavior</p>
+                </a>
+                <a href="/pages/traffic-gen" class="feature-card">
+                    <h3>💾 Data Exfiltration</h3>
+                    <p>Generate large data transfer patterns</p>
+                </a>
+                <a href="/pages/traffic-gen" class="feature-card">
+                    <h3>🌊 DoS Pattern</h3>
+                    <p>Simulate Denial of Service traffic</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>FedXAI-IDS Demo Server | Monitor traffic on http://127.0.0.1:5000</p>
+    </footer>
+
+    <script>
+        // Update stats every 2 seconds
+        async function updateStats() {
+            try {
+                const response = await fetch('/api/demo/stats');
+                const data = await response.json();
+                
+                document.getElementById('req-count').textContent = data.requests;
+                document.getElementById('uptime').textContent = formatTime(data.uptime_seconds);
+                document.getElementById('bytes').textContent = formatBytes(data.total_bytes);
+            } catch (err) {
+                console.error('Stats error:', err);
+            }
+        }
+
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = Math.floor(seconds % 60);
+            if (h > 0) return `${h}h ${m}m`;
+            if (m > 0) return `${m}m ${s}s`;
+            return `${s}s`;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        updateStats();
+        setInterval(updateStats, 2000);
+    </script>
+</body>
+</html>
