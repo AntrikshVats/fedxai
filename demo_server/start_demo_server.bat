@@ -1,12 +1,12 @@
 @echo off
-REM FedXAI-IDS Demo Server Startup Script (Batch)
+REM TrustMesh Demo Server Startup Script (Batch)
 
 setlocal enabledelayedexpansion
 
 cls
 echo.
 echo ╔════════════════════════════════════════╗
-echo ║   FedXAI-IDS Demo Server Startup      ║
+echo ║   TrustMesh Demo Server Startup       ║
 echo ╚════════════════════════════════════════╝
 echo.
 

@@ -1,0 +1,65 @@
+{
+  "created_unix": 1796836023.3879948,
+  "git_commit": "3375540d41748d79b70b0c8ebe87a69c8551693e",
+  "quick_mode": false,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_clients": 8,
+  "partitions": [
+    "iid",
+    "dirichlet_a1.0",
+    "dirichlet_a0.5",
+    "dirichlet_a0.1"
+  ],
+  "strategies": [
+    "weighted",
+    "uniform",
+    "median",
+    "trimmed_mean"
+  ],
+  "client_hyperparameters": {
+    "objective": "multi:softprob",
+    "num_class": 4,
+    "max_depth": 4,
+    "eta": 0.1,
+    "min_child_weight": 1,
+    "eval_metric": "mlogloss",
+    "nthread": 4,
+    "num_boost_round": 50,
+    "note": "fixed a priori; no tuning performed"
+  },
+  "preprocessing": "none (tree models need no scaling); all 15 production features used; no feature selection",
+  "dataset": {
+    "source": "dataset_tools/dataset.csv",
+    "rows_raw": 1778,
+    "rows_after_dedup": 1562,
+    "split": "per-class temporal holdout: last 25% of each class's capture block -> test (fixed for all seeds)",
+    "train_rows": 1172,
+    "test_rows": 390,
+    "train_class_counts": {
+      "DDoS": 456,
+      "DoS": 284,
+      "Normal Traffic": 145,
+      "Port Scanning": 287
+    },
+    "test_class_counts": {
+      "DDoS": 152,
+      "DoS": 94,
+      "Normal Traffic": 48,
+      "Port Scanning": 96
+    },
+    "caveat": "77% of rows are sniffer-template generated; DoS and DDoS rows share one template. Absolute metrics are NOT IDS performance estimates. See dataset_validation.json."
+  },
+  "aggregation_note": "Probability-level soft voting of independently trained clients. Not FedAvg. 'weighted' here = weights proportional to client training-set size.",
+  "versions": {
+    "python": "3.12.7",
+    "numpy": "2.3.0",
+    "pandas": "2.3.0",
+    "xgboost": "3.0.2",
+    "sklearn": "1.6.1",
+    "shap": "0.51.0"
+  }
+}

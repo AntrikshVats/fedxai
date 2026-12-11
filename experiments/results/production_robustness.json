@@ -1,0 +1,362 @@
+[
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 0,
+  "strategy": "weighted",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 0,
+  "strategy": "uniform",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 0,
+  "strategy": "median",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 0,
+  "strategy": "trimmed_mean",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 1,
+  "strategy": "weighted",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 1,
+  "strategy": "uniform",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 1,
+  "strategy": "median",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 1,
+  "strategy": "trimmed_mean",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 2,
+  "strategy": "weighted",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 2,
+  "strategy": "uniform",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 2,
+  "strategy": "median",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 2,
+  "strategy": "trimmed_mean",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 3,
+  "strategy": "weighted",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 3,
+  "strategy": "uniform",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 3,
+  "strategy": "median",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 3,
+  "strategy": "trimmed_mean",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 4,
+  "strategy": "weighted",
+  "accuracy": 0.825,
+  "macro_f1": 0.8317495126705652,
+  "attack_recall": 0.7666666666666667,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 4,
+  "strategy": "uniform",
+  "accuracy": 0.25,
+  "macro_f1": 0.1,
+  "attack_recall": 0.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 4,
+  "strategy": "median",
+  "accuracy": 0.25,
+  "macro_f1": 0.1,
+  "attack_recall": 0.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "attack_examples",
+  "corrupted_clients": 4,
+  "strategy": "trimmed_mean",
+  "accuracy": 0.25,
+  "macro_f1": 0.1,
+  "attack_recall": 0.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 0,
+  "strategy": "weighted",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 0,
+  "strategy": "uniform",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 0,
+  "strategy": "median",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 0,
+  "strategy": "trimmed_mean",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 1,
+  "strategy": "weighted",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 1,
+  "strategy": "uniform",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 1,
+  "strategy": "median",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 1,
+  "strategy": "trimmed_mean",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 2,
+  "strategy": "weighted",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 2,
+  "strategy": "uniform",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 2,
+  "strategy": "median",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 2,
+  "strategy": "trimmed_mean",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 3,
+  "strategy": "weighted",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 3,
+  "strategy": "uniform",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 3,
+  "strategy": "median",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 3,
+  "strategy": "trimmed_mean",
+  "accuracy": 0.6580427446569179,
+  "macro_f1": 0.6385630498533724,
+  "attack_recall": 1.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 4,
+  "strategy": "weighted",
+  "accuracy": 0.44263217097862767,
+  "macro_f1": 0.308837820877519,
+  "attack_recall": 0.7202337472607743,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 4,
+  "strategy": "uniform",
+  "accuracy": 0.23003374578177727,
+  "macro_f1": 0.09350708733424783,
+  "attack_recall": 0.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 4,
+  "strategy": "median",
+  "accuracy": 0.23003374578177727,
+  "macro_f1": 0.09350708733424783,
+  "attack_recall": 0.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ },
+ {
+  "dataset": "local_dataset",
+  "corrupted_clients": 4,
+  "strategy": "trimmed_mean",
+  "accuracy": 0.23003374578177727,
+  "macro_f1": 0.09350708733424783,
+  "attack_recall": 0.0,
+  "simulation": "first k clients report 100% Normal Traffic for every flow"
+ }
+]

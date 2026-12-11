@@ -1,0 +1,25 @@
+{
+  "hardware": "arm64",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "production_ensemble_single_flow": {
+    "median_ms": 4.1201874846592546,
+    "p95_ms": 4.780349868815391,
+    "repeats": 30
+  },
+  "production_ensemble_batch_1778_flows": {
+    "median_ms": 50.63270905520767,
+    "p95_ms": 50.90359996538609,
+    "repeats": 5,
+    "per_flow_ms": 0.028477339176157294
+  },
+  "production_single_client_single_flow": {
+    "median_ms": 0.4073544987477362,
+    "p95_ms": 0.4804480471648276,
+    "repeats": 30
+  },
+  "ensemble_shap_single_flow": {
+    "median_ms": 520.334791042842,
+    "p95_ms": 558.7168249767274,
+    "repeats": 5
+  }
+}

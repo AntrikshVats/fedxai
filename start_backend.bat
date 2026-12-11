@@ -1,11 +1,11 @@
-@REM Start the FedXAI-IDS Backend
+@REM Start the TrustMesh Backend
 @REM This script activates the virtual environment and starts the FastAPI server
 
 cd backend
 call .\venv\Scripts\activate.bat
 echo.
 echo ========================================
-echo Starting FedXAI-IDS Backend Server
+echo Starting TrustMesh Backend Server
 echo ========================================
 echo.
 echo API will be available at: http://localhost:8000

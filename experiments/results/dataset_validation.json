@@ -1,0 +1,274 @@
+{
+  "path": "dataset_tools/dataset.csv",
+  "n_rows": 1778,
+  "n_features": 15,
+  "class_distribution": {
+    "DDoS": 608,
+    "Normal": 409,
+    "PortScan": 383,
+    "DoS": 378
+  },
+  "label_mapping_to_model_classes": {
+    "DDoS": "DDoS",
+    "DoS": "DoS",
+    "Normal": "Normal Traffic",
+    "PortScan": "Port Scanning"
+  },
+  "missing_values": 0,
+  "infinite_values": 0,
+  "negative_values": 0,
+  "duplicates": {
+    "exact_duplicate_rows": 216,
+    "by_label": {
+      "Normal": 216
+    },
+    "feature_duplicates_with_conflicting_labels": 0,
+    "unique_rows_after_dedup": 1562
+  },
+  "capture_structure": {
+    "contiguous_label_runs": [
+      {
+        "label": "Normal",
+        "first_row": 0,
+        "last_row": 408,
+        "n": 409
+      },
+      {
+        "label": "DoS",
+        "first_row": 409,
+        "last_row": 786,
+        "n": 378
+      },
+      {
+        "label": "PortScan",
+        "first_row": 787,
+        "last_row": 1169,
+        "n": 383
+      },
+      {
+        "label": "DDoS",
+        "first_row": 1170,
+        "last_row": 1777,
+        "n": 608
+      }
+    ],
+    "interpretation": "Each class occupies exactly one contiguous block of rows, consistent with one capture session per class. Rows within a session are temporally correlated, so a random row-level split would leak session-specific characteristics into the test set."
+  },
+  "unique_values_per_feature_per_class": {
+    "Normal": {
+      "Flow_IAT_Max": 48,
+      "Bwd_Packet_Length_Min": 1,
+      "Active_Min": 193,
+      "Init_Win_bytes_backward": 1,
+      "Bwd_Packets_s": 1,
+      "Packet_Length_Mean": 95,
+      "Fwd_Header_Length": 76,
+      "Fwd_IAT_Min": 44,
+      "Flow_Bytes_s": 193,
+      "Bwd_IAT_Total": 1,
+      "Max_Packet_Length": 11,
+      "Min_Packet_Length": 5,
+      "Flow_Packets_s": 193,
+      "Total_Fwd_Packets": 61,
+      "PSH_Flag_Count": 45
+    },
+    "DoS": {
+      "Flow_IAT_Max": 378,
+      "Bwd_Packet_Length_Min": 1,
+      "Active_Min": 378,
+      "Init_Win_bytes_backward": 1,
+      "Bwd_Packets_s": 378,
+      "Packet_Length_Mean": 378,
+      "Fwd_Header_Length": 1,
+      "Fwd_IAT_Min": 1,
+      "Flow_Bytes_s": 378,
+      "Bwd_IAT_Total": 378,
+      "Max_Packet_Length": 1,
+      "Min_Packet_Length": 1,
+      "Flow_Packets_s": 378,
+      "Total_Fwd_Packets": 1,
+      "PSH_Flag_Count": 1
+    },
+    "PortScan": {
+      "Flow_IAT_Max": 383,
+      "Bwd_Packet_Length_Min": 1,
+      "Active_Min": 1,
+      "Init_Win_bytes_backward": 1,
+      "Bwd_Packets_s": 383,
+      "Packet_Length_Mean": 383,
+      "Fwd_Header_Length": 1,
+      "Fwd_IAT_Min": 1,
+      "Flow_Bytes_s": 383,
+      "Bwd_IAT_Total": 1,
+      "Max_Packet_Length": 1,
+      "Min_Packet_Length": 1,
+      "Flow_Packets_s": 383,
+      "Total_Fwd_Packets": 1,
+      "PSH_Flag_Count": 1
+    },
+    "DDoS": {
+      "Flow_IAT_Max": 608,
+      "Bwd_Packet_Length_Min": 1,
+      "Active_Min": 608,
+      "Init_Win_bytes_backward": 1,
+      "Bwd_Packets_s": 608,
+      "Packet_Length_Mean": 608,
+      "Fwd_Header_Length": 1,
+      "Fwd_IAT_Min": 1,
+      "Flow_Bytes_s": 608,
+      "Bwd_IAT_Total": 608,
+      "Max_Packet_Length": 1,
+      "Min_Packet_Length": 1,
+      "Flow_Packets_s": 608,
+      "Total_Fwd_Packets": 1,
+      "PSH_Flag_Count": 1
+    }
+  },
+  "constant_features_per_class": {
+    "Normal": [
+      "Bwd_Packet_Length_Min",
+      "Init_Win_bytes_backward",
+      "Bwd_Packets_s",
+      "Bwd_IAT_Total"
+    ],
+    "DoS": [
+      "Bwd_Packet_Length_Min",
+      "Init_Win_bytes_backward",
+      "Fwd_Header_Length",
+      "Fwd_IAT_Min",
+      "Max_Packet_Length",
+      "Min_Packet_Length",
+      "Total_Fwd_Packets",
+      "PSH_Flag_Count"
+    ],
+    "PortScan": [
+      "Bwd_Packet_Length_Min",
+      "Active_Min",
+      "Init_Win_bytes_backward",
+      "Fwd_Header_Length",
+      "Fwd_IAT_Min",
+      "Bwd_IAT_Total",
+      "Max_Packet_Length",
+      "Min_Packet_Length",
+      "Total_Fwd_Packets",
+      "PSH_Flag_Count"
+    ],
+    "DDoS": [
+      "Bwd_Packet_Length_Min",
+      "Init_Win_bytes_backward",
+      "Fwd_Header_Length",
+      "Fwd_IAT_Min",
+      "Max_Packet_Length",
+      "Min_Packet_Length",
+      "Total_Fwd_Packets",
+      "PSH_Flag_Count"
+    ]
+  },
+  "sniffer_template_comparison": {
+    "DoS": {
+      "max_relative_deviation_per_feature": {
+        "Flow_IAT_Max": 1.2e-05,
+        "Bwd_Packet_Length_Min": 0.0,
+        "Active_Min": 0.005147,
+        "Init_Win_bytes_backward": 0.0,
+        "Bwd_Packets_s": 0.013796,
+        "Packet_Length_Mean": 0.002339,
+        "Fwd_Header_Length": 0.0,
+        "Fwd_IAT_Min": 0.0,
+        "Flow_Bytes_s": 0.006916,
+        "Bwd_IAT_Total": 0.003458,
+        "Max_Packet_Length": 0.0,
+        "Min_Packet_Length": 0.0,
+        "Flow_Packets_s": 0.006354,
+        "Total_Fwd_Packets": 0.0,
+        "PSH_Flag_Count": 0.0
+      },
+      "matches_template_within_5pct": true
+    },
+    "DDoS": {
+      "max_relative_deviation_per_feature": {
+        "Flow_IAT_Max": 4879.548469,
+        "Bwd_Packet_Length_Min": 0.0,
+        "Active_Min": 973992328013.0815,
+        "Init_Win_bytes_backward": 0.026201,
+        "Bwd_Packets_s": 0.999716,
+        "Packet_Length_Mean": 0.266732,
+        "Fwd_Header_Length": 2.055556,
+        "Fwd_IAT_Min": 0.999495,
+        "Flow_Bytes_s": 0.999706,
+        "Bwd_IAT_Total": 5.073305,
+        "Max_Packet_Length": 0.256164,
+        "Min_Packet_Length": 0.0,
+        "Flow_Packets_s": 0.999587,
+        "Total_Fwd_Packets": 1.333333,
+        "PSH_Flag_Count": 1.0
+      },
+      "matches_template_within_5pct": false
+    },
+    "PortScan": {
+      "max_relative_deviation_per_feature": {
+        "Flow_IAT_Max": 0.034394,
+        "Bwd_Packet_Length_Min": 0.0,
+        "Active_Min": 0.0,
+        "Init_Win_bytes_backward": 0.0,
+        "Bwd_Packets_s": 0.00029,
+        "Packet_Length_Mean": 0.003001,
+        "Fwd_Header_Length": 0.0,
+        "Fwd_IAT_Min": 0.0,
+        "Flow_Bytes_s": 0.000362,
+        "Bwd_IAT_Total": 0.0,
+        "Max_Packet_Length": 0.0,
+        "Min_Packet_Length": 0.0,
+        "Flow_Packets_s": 0.000145,
+        "Total_Fwd_Packets": 0.0,
+        "PSH_Flag_Count": 0.0
+      },
+      "matches_template_within_5pct": true
+    },
+    "DDoS_rows_vs_DoS_template": {
+      "max_relative_deviation_per_feature": {
+        "Flow_IAT_Max": 1.2e-05,
+        "Bwd_Packet_Length_Min": 0.0,
+        "Active_Min": 0.005157,
+        "Init_Win_bytes_backward": 0.0,
+        "Bwd_Packets_s": 0.013821,
+        "Packet_Length_Mean": 0.00234,
+        "Fwd_Header_Length": 0.0,
+        "Fwd_IAT_Min": 0.0,
+        "Flow_Bytes_s": 0.006931,
+        "Bwd_IAT_Total": 0.003457,
+        "Max_Packet_Length": 0.0,
+        "Min_Packet_Length": 0.0,
+        "Flow_Packets_s": 0.006373,
+        "Total_Fwd_Packets": 0.0,
+        "PSH_Flag_Count": 0.0
+      },
+      "matches_template_within_5pct": true
+    }
+  },
+  "dos_vs_ddos_ks_test_pvalues": {
+    "Flow_IAT_Max": 0.8119225338455349,
+    "Active_Min": 0.003494841560809421,
+    "Bwd_Packets_s": 0.7072299960837135,
+    "Packet_Length_Mean": 0.9915402935882651,
+    "Flow_Bytes_s": 0.5109500758268398,
+    "Bwd_IAT_Total": 0.06050495471512612,
+    "Flow_Packets_s": 0.20081994262758893
+  },
+  "findings": [
+    "1369/1778 rows (77.0%) labelled DoS, DDoS or PortScan were produced by the sniffer's hardcoded feature templates plus uniform random noise, not measured from traffic.",
+    "Rows labelled DDoS match the DoS template (not the DDoS template); DoS and DDoS rows are drawn from the same distribution, so the two labels are not separable from the features.",
+    "All 216 exact duplicates are Normal rows; no conflicting labels.",
+    "Normal rows appear to be genuine local captures from a single session (one contiguous block).",
+    "No missing, infinite or negative values."
+  ],
+  "label_noise_accuracy_ceiling_4class": {
+    "value": 0.7874015748031497,
+    "explanation": "Upper bound for any classifier on the full 4-class dataset when DoS and DDoS rows are indistinguishable: perfect on Normal/PortScan, best constant guess on the DoS family."
+  },
+  "training_justified": {
+    "for_performance_claims": false,
+    "for_controlled_heterogeneity_experiments": true,
+    "reasoning": "Template-generated attack rows make absolute accuracy meaningless as an IDS estimate. The data can still support controlled experiments on federated behaviour (client heterogeneity, disagreement, poisoning and dropout) provided results are labelled as such, the DoS/DDoS label ambiguity is reported, and a 3-class (DoS-family merged) view is shown alongside."
+  }
+}

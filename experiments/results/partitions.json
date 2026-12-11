@@ -1,0 +1,1130 @@
+[
+ {
+  "partition": "iid",
+  "seed": 0,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 65,
+     "DoS": 33,
+     "Normal Traffic": 15,
+     "Port Scanning": 34
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 1,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 61,
+     "DoS": 31,
+     "Normal Traffic": 23,
+     "Port Scanning": 32
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 2,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 51,
+     "DoS": 34,
+     "Normal Traffic": 21,
+     "Port Scanning": 41
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 3,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 59,
+     "DoS": 35,
+     "Normal Traffic": 13,
+     "Port Scanning": 40
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 4,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 49,
+     "DoS": 38,
+     "Normal Traffic": 24,
+     "Port Scanning": 35
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 5,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 60,
+     "DoS": 39,
+     "Normal Traffic": 16,
+     "Port Scanning": 31
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 6,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 60,
+     "DoS": 36,
+     "Normal Traffic": 13,
+     "Port Scanning": 37
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 7,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 51,
+     "DoS": 38,
+     "Normal Traffic": 20,
+     "Port Scanning": 37
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 0,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 253,
+    "class_counts": {
+     "DDoS": 109,
+     "DoS": 10,
+     "Normal Traffic": 23,
+     "Port Scanning": 111
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 1,
+    "n_samples": 159,
+    "class_counts": {
+     "DDoS": 99,
+     "DoS": 0,
+     "Normal Traffic": 47,
+     "Port Scanning": 13
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 2,
+    "n_samples": 99,
+    "class_counts": {
+     "DDoS": 35,
+     "DoS": 14,
+     "Normal Traffic": 27,
+     "Port Scanning": 23
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 3,
+    "n_samples": 130,
+    "class_counts": {
+     "DDoS": 12,
+     "DoS": 79,
+     "Normal Traffic": 14,
+     "Port Scanning": 25
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 4,
+    "n_samples": 134,
+    "class_counts": {
+     "DDoS": 63,
+     "DoS": 30,
+     "Normal Traffic": 2,
+     "Port Scanning": 39
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 5,
+    "n_samples": 119,
+    "class_counts": {
+     "DDoS": 53,
+     "DoS": 11,
+     "Normal Traffic": 22,
+     "Port Scanning": 33
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 6,
+    "n_samples": 183,
+    "class_counts": {
+     "DDoS": 38,
+     "DoS": 113,
+     "Normal Traffic": 3,
+     "Port Scanning": 29
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 7,
+    "n_samples": 95,
+    "class_counts": {
+     "DDoS": 47,
+     "DoS": 27,
+     "Normal Traffic": 7,
+     "Port Scanning": 14
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 0,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 244,
+    "class_counts": {
+     "DDoS": 201,
+     "DoS": 33,
+     "Normal Traffic": 1,
+     "Port Scanning": 9
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 1,
+    "n_samples": 130,
+    "class_counts": {
+     "DDoS": 85,
+     "DoS": 2,
+     "Normal Traffic": 30,
+     "Port Scanning": 13
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 2,
+    "n_samples": 80,
+    "class_counts": {
+     "DDoS": 5,
+     "DoS": 60,
+     "Normal Traffic": 14,
+     "Port Scanning": 1
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 3,
+    "n_samples": 231,
+    "class_counts": {
+     "DDoS": 20,
+     "DoS": 155,
+     "Normal Traffic": 40,
+     "Port Scanning": 16
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 4,
+    "n_samples": 180,
+    "class_counts": {
+     "DDoS": 4,
+     "DoS": 16,
+     "Normal Traffic": 48,
+     "Port Scanning": 112
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 5,
+    "n_samples": 231,
+    "class_counts": {
+     "DDoS": 133,
+     "DoS": 4,
+     "Normal Traffic": 0,
+     "Port Scanning": 94
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 6,
+    "n_samples": 49,
+    "class_counts": {
+     "DDoS": 7,
+     "DoS": 7,
+     "Normal Traffic": 0,
+     "Port Scanning": 35
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 7,
+    "n_samples": 27,
+    "class_counts": {
+     "DDoS": 1,
+     "DoS": 7,
+     "Normal Traffic": 12,
+     "Port Scanning": 7
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 0,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 93,
+    "class_counts": {
+     "DDoS": 1,
+     "DoS": 81,
+     "Normal Traffic": 1,
+     "Port Scanning": 10
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 1,
+    "n_samples": 276,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 7,
+     "Normal Traffic": 0,
+     "Port Scanning": 269
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 2,
+    "n_samples": 43,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 0,
+     "Normal Traffic": 43,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 1
+   },
+   {
+    "client_id": 3,
+    "n_samples": 52,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 3,
+     "Normal Traffic": 49,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 4,
+    "n_samples": 27,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 0,
+     "Normal Traffic": 20,
+     "Port Scanning": 7
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 5,
+    "n_samples": 58,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 58,
+     "Normal Traffic": 0,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 1
+   },
+   {
+    "client_id": 6,
+    "n_samples": 27,
+    "class_counts": {
+     "DDoS": 4,
+     "DoS": 0,
+     "Normal Traffic": 23,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 7,
+    "n_samples": 596,
+    "class_counts": {
+     "DDoS": 451,
+     "DoS": 135,
+     "Normal Traffic": 9,
+     "Port Scanning": 1
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "iid",
+  "seed": 1,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 60,
+     "DoS": 28,
+     "Normal Traffic": 17,
+     "Port Scanning": 42
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 1,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 59,
+     "DoS": 36,
+     "Normal Traffic": 10,
+     "Port Scanning": 42
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 2,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 60,
+     "DoS": 33,
+     "Normal Traffic": 24,
+     "Port Scanning": 30
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 3,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 56,
+     "DoS": 42,
+     "Normal Traffic": 19,
+     "Port Scanning": 30
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 4,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 58,
+     "DoS": 32,
+     "Normal Traffic": 22,
+     "Port Scanning": 34
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 5,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 56,
+     "DoS": 35,
+     "Normal Traffic": 21,
+     "Port Scanning": 34
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 6,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 54,
+     "DoS": 45,
+     "Normal Traffic": 13,
+     "Port Scanning": 34
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 7,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 53,
+     "DoS": 33,
+     "Normal Traffic": 19,
+     "Port Scanning": 41
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 1,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 174,
+    "class_counts": {
+     "DDoS": 46,
+     "DoS": 115,
+     "Normal Traffic": 10,
+     "Port Scanning": 3
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 1,
+    "n_samples": 128,
+    "class_counts": {
+     "DDoS": 8,
+     "DoS": 17,
+     "Normal Traffic": 27,
+     "Port Scanning": 76
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 2,
+    "n_samples": 126,
+    "class_counts": {
+     "DDoS": 49,
+     "DoS": 27,
+     "Normal Traffic": 8,
+     "Port Scanning": 42
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 3,
+    "n_samples": 277,
+    "class_counts": {
+     "DDoS": 262,
+     "DoS": 11,
+     "Normal Traffic": 2,
+     "Port Scanning": 2
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 4,
+    "n_samples": 44,
+    "class_counts": {
+     "DDoS": 4,
+     "DoS": 5,
+     "Normal Traffic": 20,
+     "Port Scanning": 15
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 5,
+    "n_samples": 161,
+    "class_counts": {
+     "DDoS": 58,
+     "DoS": 30,
+     "Normal Traffic": 39,
+     "Port Scanning": 34
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 6,
+    "n_samples": 102,
+    "class_counts": {
+     "DDoS": 12,
+     "DoS": 65,
+     "Normal Traffic": 24,
+     "Port Scanning": 1
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 7,
+    "n_samples": 160,
+    "class_counts": {
+     "DDoS": 17,
+     "DoS": 14,
+     "Normal Traffic": 15,
+     "Port Scanning": 114
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 1,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 143,
+    "class_counts": {
+     "DDoS": 138,
+     "DoS": 0,
+     "Normal Traffic": 2,
+     "Port Scanning": 3
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 1,
+    "n_samples": 251,
+    "class_counts": {
+     "DDoS": 186,
+     "DoS": 62,
+     "Normal Traffic": 3,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 2,
+    "n_samples": 113,
+    "class_counts": {
+     "DDoS": 7,
+     "DoS": 87,
+     "Normal Traffic": 16,
+     "Port Scanning": 3
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 3,
+    "n_samples": 51,
+    "class_counts": {
+     "DDoS": 7,
+     "DoS": 37,
+     "Normal Traffic": 6,
+     "Port Scanning": 1
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 4,
+    "n_samples": 253,
+    "class_counts": {
+     "DDoS": 48,
+     "DoS": 4,
+     "Normal Traffic": 8,
+     "Port Scanning": 193
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 5,
+    "n_samples": 136,
+    "class_counts": {
+     "DDoS": 45,
+     "DoS": 0,
+     "Normal Traffic": 11,
+     "Port Scanning": 80
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 6,
+    "n_samples": 50,
+    "class_counts": {
+     "DDoS": 9,
+     "DoS": 0,
+     "Normal Traffic": 40,
+     "Port Scanning": 1
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 7,
+    "n_samples": 175,
+    "class_counts": {
+     "DDoS": 16,
+     "DoS": 94,
+     "Normal Traffic": 59,
+     "Port Scanning": 6
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 1,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 143,
+    "class_counts": {
+     "DDoS": 142,
+     "DoS": 1,
+     "Normal Traffic": 0,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 1,
+    "n_samples": 309,
+    "class_counts": {
+     "DDoS": 309,
+     "DoS": 0,
+     "Normal Traffic": 0,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 1
+   },
+   {
+    "client_id": 2,
+    "n_samples": 86,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 80,
+     "Normal Traffic": 6,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 3,
+    "n_samples": 188,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 188,
+     "Normal Traffic": 0,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 1
+   },
+   {
+    "client_id": 4,
+    "n_samples": 17,
+    "class_counts": {
+     "DDoS": 3,
+     "DoS": 14,
+     "Normal Traffic": 0,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 5,
+    "n_samples": 241,
+    "class_counts": {
+     "DDoS": 1,
+     "DoS": 0,
+     "Normal Traffic": 2,
+     "Port Scanning": 238
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 6,
+    "n_samples": 97,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 0,
+     "Normal Traffic": 49,
+     "Port Scanning": 48
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 7,
+    "n_samples": 91,
+    "class_counts": {
+     "DDoS": 1,
+     "DoS": 1,
+     "Normal Traffic": 88,
+     "Port Scanning": 1
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "iid",
+  "seed": 2,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 65,
+     "DoS": 26,
+     "Normal Traffic": 26,
+     "Port Scanning": 30
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 1,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 57,
+     "DoS": 38,
+     "Normal Traffic": 16,
+     "Port Scanning": 36
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 2,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 49,
+     "DoS": 43,
+     "Normal Traffic": 18,
+     "Port Scanning": 37
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 3,
+    "n_samples": 147,
+    "class_counts": {
+     "DDoS": 56,
+     "DoS": 36,
+     "Normal Traffic": 17,
+     "Port Scanning": 38
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 4,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 59,
+     "DoS": 36,
+     "Normal Traffic": 14,
+     "Port Scanning": 37
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 5,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 52,
+     "DoS": 35,
+     "Normal Traffic": 22,
+     "Port Scanning": 37
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 6,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 58,
+     "DoS": 31,
+     "Normal Traffic": 19,
+     "Port Scanning": 38
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 7,
+    "n_samples": 146,
+    "class_counts": {
+     "DDoS": 60,
+     "DoS": 39,
+     "Normal Traffic": 13,
+     "Port Scanning": 34
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 2,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 136,
+    "class_counts": {
+     "DDoS": 58,
+     "DoS": 38,
+     "Normal Traffic": 11,
+     "Port Scanning": 29
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 1,
+    "n_samples": 154,
+    "class_counts": {
+     "DDoS": 92,
+     "DoS": 27,
+     "Normal Traffic": 12,
+     "Port Scanning": 23
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 2,
+    "n_samples": 164,
+    "class_counts": {
+     "DDoS": 54,
+     "DoS": 15,
+     "Normal Traffic": 41,
+     "Port Scanning": 54
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 3,
+    "n_samples": 176,
+    "class_counts": {
+     "DDoS": 46,
+     "DoS": 70,
+     "Normal Traffic": 37,
+     "Port Scanning": 23
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 4,
+    "n_samples": 126,
+    "class_counts": {
+     "DDoS": 49,
+     "DoS": 3,
+     "Normal Traffic": 11,
+     "Port Scanning": 63
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 5,
+    "n_samples": 75,
+    "class_counts": {
+     "DDoS": 11,
+     "DoS": 25,
+     "Normal Traffic": 18,
+     "Port Scanning": 21
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 6,
+    "n_samples": 292,
+    "class_counts": {
+     "DDoS": 118,
+     "DoS": 93,
+     "Normal Traffic": 13,
+     "Port Scanning": 68
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 7,
+    "n_samples": 49,
+    "class_counts": {
+     "DDoS": 28,
+     "DoS": 13,
+     "Normal Traffic": 2,
+     "Port Scanning": 6
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 2,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 136,
+    "class_counts": {
+     "DDoS": 55,
+     "DoS": 49,
+     "Normal Traffic": 25,
+     "Port Scanning": 7
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 1,
+    "n_samples": 114,
+    "class_counts": {
+     "DDoS": 54,
+     "DoS": 59,
+     "Normal Traffic": 0,
+     "Port Scanning": 1
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 2,
+    "n_samples": 141,
+    "class_counts": {
+     "DDoS": 106,
+     "DoS": 0,
+     "Normal Traffic": 3,
+     "Port Scanning": 32
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 3,
+    "n_samples": 273,
+    "class_counts": {
+     "DDoS": 179,
+     "DoS": 3,
+     "Normal Traffic": 35,
+     "Port Scanning": 56
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 4,
+    "n_samples": 11,
+    "class_counts": {
+     "DDoS": 1,
+     "DoS": 7,
+     "Normal Traffic": 1,
+     "Port Scanning": 2
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 5,
+    "n_samples": 150,
+    "class_counts": {
+     "DDoS": 2,
+     "DoS": 138,
+     "Normal Traffic": 4,
+     "Port Scanning": 6
+    },
+    "n_classes_present": 4
+   },
+   {
+    "client_id": 6,
+    "n_samples": 102,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 0,
+     "Normal Traffic": 66,
+     "Port Scanning": 36
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 7,
+    "n_samples": 245,
+    "class_counts": {
+     "DDoS": 59,
+     "DoS": 28,
+     "Normal Traffic": 11,
+     "Port Scanning": 147
+    },
+    "n_classes_present": 4
+   }
+  ]
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 2,
+  "clients": [
+   {
+    "client_id": 0,
+    "n_samples": 217,
+    "class_counts": {
+     "DDoS": 3,
+     "DoS": 101,
+     "Normal Traffic": 0,
+     "Port Scanning": 113
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 1,
+    "n_samples": 118,
+    "class_counts": {
+     "DDoS": 66,
+     "DoS": 52,
+     "Normal Traffic": 0,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 2,
+    "n_samples": 57,
+    "class_counts": {
+     "DDoS": 21,
+     "DoS": 0,
+     "Normal Traffic": 29,
+     "Port Scanning": 7
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 3,
+    "n_samples": 166,
+    "class_counts": {
+     "DDoS": 0,
+     "DoS": 0,
+     "Normal Traffic": 0,
+     "Port Scanning": 166
+    },
+    "n_classes_present": 1
+   },
+   {
+    "client_id": 4,
+    "n_samples": 144,
+    "class_counts": {
+     "DDoS": 144,
+     "DoS": 0,
+     "Normal Traffic": 0,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 1
+   },
+   {
+    "client_id": 5,
+    "n_samples": 293,
+    "class_counts": {
+     "DDoS": 191,
+     "DoS": 2,
+     "Normal Traffic": 100,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 3
+   },
+   {
+    "client_id": 6,
+    "n_samples": 36,
+    "class_counts": {
+     "DDoS": 10,
+     "DoS": 26,
+     "Normal Traffic": 0,
+     "Port Scanning": 0
+    },
+    "n_classes_present": 2
+   },
+   {
+    "client_id": 7,
+    "n_samples": 141,
+    "class_counts": {
+     "DDoS": 21,
+     "DoS": 103,
+     "Normal Traffic": 16,
+     "Port Scanning": 1
+    },
+    "n_classes_present": 4
+   }
+  ]
+ }
+]

@@ -1,5 +1,5 @@
 Write-Host "===================================================" -ForegroundColor Cyan
-Write-Host "    FedXAI-IDS Live Demonstration Launcher" -ForegroundColor Cyan
+Write-Host "    TrustMesh Live Demonstration Launcher" -ForegroundColor Cyan
 Write-Host "===================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -16,7 +16,7 @@ Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "c
 # 3. Start Agent (as Admin)
 Write-Host "[3/3] Starting Network Sniffer Agent..." -ForegroundColor Yellow
 Write-Host "Note: A User Account Control (UAC) prompt will appear because packet sniffing requires Administrator privileges." -ForegroundColor Gray
-Start-Process -FilePath "cmd.exe" -ArgumentList "/k", "cd /d `"$baseDir\network_agent`" & title FedXAI Network Agent & color 0A & venv\Scripts\pip.exe install -r requirements.txt & echo Starting Sniffer... & venv\Scripts\python.exe sniffer.py" -Verb RunAs
+Start-Process -FilePath "cmd.exe" -ArgumentList "/k", "cd /d `"$baseDir\network_agent`" & title TrustMesh Network Agent & color 0A & venv\Scripts\pip.exe install -r requirements.txt & echo Starting Sniffer... & venv\Scripts\python.exe sniffer.py" -Verb RunAs
 
 Write-Host ""
 Write-Host "All services have been launched in separate windows!" -ForegroundColor Green

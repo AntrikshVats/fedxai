@@ -15,7 +15,7 @@ import shap
 
 def train_custom_model(dataset_path="dataset.csv", output_path="custom_model.json"):
     print("==================================================")
-    print("  FedXAI-IDS Model Training (Custom Local Data)   ")
+    print("  TrustMesh Model Training (Custom Local Data)    ")
     print("==================================================")
     
     if not os.path.exists(dataset_path):

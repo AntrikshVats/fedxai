@@ -1,4 +1,4 @@
-# Start the FedXAI-IDS Backend
+# Start the TrustMesh Backend
 # This script activates the virtual environment and starts the FastAPI server
 
 Push-Location backend
@@ -6,7 +6,7 @@ Push-Location backend
 
 Write-Host ""
 Write-Host "========================================"
-Write-Host "Starting FedXAI-IDS Backend Server"
+Write-Host "Starting TrustMesh Backend Server"
 Write-Host "========================================"
 Write-Host ""
 Write-Host "API will be available at: http://localhost:8000"

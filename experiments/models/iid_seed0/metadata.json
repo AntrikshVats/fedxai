@@ -1,0 +1,139 @@
+{
+  "partition": "iid",
+  "seed": 0,
+  "classes": [
+    "DDoS",
+    "DoS",
+    "Normal Traffic",
+    "Port Scanning"
+  ],
+  "features": [
+    "Flow_IAT_Max",
+    "Bwd_Packet_Length_Min",
+    "Active_Min",
+    "Init_Win_bytes_backward",
+    "Bwd_Packets_s",
+    "Packet_Length_Mean",
+    "Fwd_Header_Length",
+    "Fwd_IAT_Min",
+    "Flow_Bytes_s",
+    "Bwd_IAT_Total",
+    "Max_Packet_Length",
+    "Min_Packet_Length",
+    "Flow_Packets_s",
+    "Total_Fwd_Packets",
+    "PSH_Flag_Count"
+  ],
+  "aggregation_weights_by_size": [
+    0.12542662116040956,
+    0.12542662116040956,
+    0.12542662116040956,
+    0.12542662116040956,
+    0.12457337883959044,
+    0.12457337883959044,
+    0.12457337883959044,
+    0.12457337883959044
+  ],
+  "clients": [
+    {
+      "client_id": 0,
+      "n_samples": 147,
+      "class_counts": {
+        "DDoS": 65,
+        "DoS": 33,
+        "Normal Traffic": 15,
+        "Port Scanning": 34
+      },
+      "n_classes_present": 4
+    },
+    {
+      "client_id": 1,
+      "n_samples": 147,
+      "class_counts": {
+        "DDoS": 61,
+        "DoS": 31,
+        "Normal Traffic": 23,
+        "Port Scanning": 32
+      },
+      "n_classes_present": 4
+    },
+    {
+      "client_id": 2,
+      "n_samples": 147,
+      "class_counts": {
+        "DDoS": 51,
+        "DoS": 34,
+        "Normal Traffic": 21,
+        "Port Scanning": 41
+      },
+      "n_classes_present": 4
+    },
+    {
+      "client_id": 3,
+      "n_samples": 147,
+      "class_counts": {
+        "DDoS": 59,
+        "DoS": 35,
+        "Normal Traffic": 13,
+        "Port Scanning": 40
+      },
+      "n_classes_present": 4
+    },
+    {
+      "client_id": 4,
+      "n_samples": 146,
+      "class_counts": {
+        "DDoS": 49,
+        "DoS": 38,
+        "Normal Traffic": 24,
+        "Port Scanning": 35
+      },
+      "n_classes_present": 4
+    },
+    {
+      "client_id": 5,
+      "n_samples": 146,
+      "class_counts": {
+        "DDoS": 60,
+        "DoS": 39,
+        "Normal Traffic": 16,
+        "Port Scanning": 31
+      },
+      "n_classes_present": 4
+    },
+    {
+      "client_id": 6,
+      "n_samples": 146,
+      "class_counts": {
+        "DDoS": 60,
+        "DoS": 36,
+        "Normal Traffic": 13,
+        "Port Scanning": 37
+      },
+      "n_classes_present": 4
+    },
+    {
+      "client_id": 7,
+      "n_samples": 146,
+      "class_counts": {
+        "DDoS": 51,
+        "DoS": 38,
+        "Normal Traffic": 20,
+        "Port Scanning": 37
+      },
+      "n_classes_present": 4
+    }
+  ],
+  "hyperparameters": {
+    "objective": "multi:softprob",
+    "num_class": 4,
+    "max_depth": 4,
+    "eta": 0.1,
+    "min_child_weight": 1,
+    "eval_metric": "mlogloss",
+    "nthread": 4,
+    "num_boost_round": 50,
+    "note": "fixed a priori; no tuning performed"
+  },
+  "purpose": "EXPERIMENTAL model - not used for production predictions"
+}

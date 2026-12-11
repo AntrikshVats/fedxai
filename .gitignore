@@ -55,3 +55,5 @@ backend/venv
 
 demo_server/venv
 dataset_tools/venv
+# Runtime state (SQLite DB, weight overrides)
+backend/data/

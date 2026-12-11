@@ -1,0 +1,1656 @@
+{
+ "models": "8 frozen production clients (read-only)",
+ "explanation_data": "attack_examples (40 reference flows, 10/class)",
+ "shap_space": "client TreeSHAP, raw log-odds space, mean |phi| over samples and classes",
+ "shap_rank_consistency": {
+  "pairwise_kendall_tau": {
+   "0-1": 1.0,
+   "0-2": 0.9238095238095239,
+   "0-3": 0.961904761904762,
+   "0-4": 1.0,
+   "0-5": 0.9238095238095239,
+   "0-6": 0.980952380952381,
+   "0-7": 0.9428571428571428,
+   "1-2": 0.9238095238095239,
+   "1-3": 0.961904761904762,
+   "1-4": 1.0,
+   "1-5": 0.9238095238095239,
+   "1-6": 0.980952380952381,
+   "1-7": 0.9428571428571428,
+   "2-3": 0.961904761904762,
+   "2-4": 0.9238095238095239,
+   "2-5": 0.9238095238095239,
+   "2-6": 0.9428571428571428,
+   "2-7": 0.9428571428571428,
+   "3-4": 0.961904761904762,
+   "3-5": 0.961904761904762,
+   "3-6": 0.9428571428571428,
+   "3-7": 0.980952380952381,
+   "4-5": 0.9238095238095239,
+   "4-6": 0.980952380952381,
+   "4-7": 0.9428571428571428,
+   "5-6": 0.9047619047619049,
+   "5-7": 0.9428571428571428,
+   "6-7": 0.9238095238095239
+  },
+  "kendall_tau_matrix": [
+   [
+    1.0,
+    1.0,
+    0.92381,
+    0.961905,
+    1.0,
+    0.92381,
+    0.980952,
+    0.942857
+   ],
+   [
+    1.0,
+    1.0,
+    0.92381,
+    0.961905,
+    1.0,
+    0.92381,
+    0.980952,
+    0.942857
+   ],
+   [
+    0.92381,
+    0.92381,
+    1.0,
+    0.961905,
+    0.92381,
+    0.92381,
+    0.942857,
+    0.942857
+   ],
+   [
+    0.961905,
+    0.961905,
+    0.961905,
+    1.0,
+    0.961905,
+    0.961905,
+    0.942857,
+    0.980952
+   ],
+   [
+    1.0,
+    1.0,
+    0.92381,
+    0.961905,
+    1.0,
+    0.92381,
+    0.980952,
+    0.942857
+   ],
+   [
+    0.92381,
+    0.92381,
+    0.92381,
+    0.961905,
+    0.92381,
+    1.0,
+    0.904762,
+    0.942857
+   ],
+   [
+    0.980952,
+    0.980952,
+    0.942857,
+    0.942857,
+    0.980952,
+    0.904762,
+    1.0,
+    0.92381
+   ],
+   [
+    0.942857,
+    0.942857,
+    0.942857,
+    0.980952,
+    0.942857,
+    0.942857,
+    0.92381,
+    1.0
+   ]
+  ],
+  "mean_kendall_tau": 0.9510204081632654,
+  "min_kendall_tau": 0.9047619047619049,
+  "consensus_ranking": [
+   {
+    "feature": "Init_Win_bytes_backward",
+    "mean_importance": 1.375954031944275,
+    "rank_min": 1,
+    "rank_max": 1,
+    "importance_cv": 0.02155688777565956
+   },
+   {
+    "feature": "Packet_Length_Mean",
+    "mean_importance": 0.9221763610839844,
+    "rank_min": 2,
+    "rank_max": 2,
+    "importance_cv": 0.06476597487926483
+   },
+   {
+    "feature": "Bwd_Packets_s",
+    "mean_importance": 0.6772539615631104,
+    "rank_min": 3,
+    "rank_max": 3,
+    "importance_cv": 0.05272631719708443
+   },
+   {
+    "feature": "Fwd_Header_Length",
+    "mean_importance": 0.6097186803817749,
+    "rank_min": 4,
+    "rank_max": 5,
+    "importance_cv": 0.022205250337719917
+   },
+   {
+    "feature": "Flow_IAT_Max",
+    "mean_importance": 0.5890172123908997,
+    "rank_min": 4,
+    "rank_max": 6,
+    "importance_cv": 0.054610613733530045
+   },
+   {
+    "feature": "Max_Packet_Length",
+    "mean_importance": 0.5154572129249573,
+    "rank_min": 5,
+    "rank_max": 6,
+    "importance_cv": 0.03864578902721405
+   },
+   {
+    "feature": "Bwd_Packet_Length_Min",
+    "mean_importance": 0.46044957637786865,
+    "rank_min": 7,
+    "rank_max": 7,
+    "importance_cv": 0.04495459049940109
+   },
+   {
+    "feature": "PSH_Flag_Count",
+    "mean_importance": 0.3627867102622986,
+    "rank_min": 8,
+    "rank_max": 8,
+    "importance_cv": 0.07509290426969528
+   },
+   {
+    "feature": "Total_Fwd_Packets",
+    "mean_importance": 0.3089134395122528,
+    "rank_min": 9,
+    "rank_max": 10,
+    "importance_cv": 0.04414253309369087
+   },
+   {
+    "feature": "Flow_Packets_s",
+    "mean_importance": 0.28202879428863525,
+    "rank_min": 9,
+    "rank_max": 12,
+    "importance_cv": 0.14184923470020294
+   },
+   {
+    "feature": "Fwd_IAT_Min",
+    "mean_importance": 0.2800462245941162,
+    "rank_min": 9,
+    "rank_max": 11,
+    "importance_cv": 0.06703373789787292
+   },
+   {
+    "feature": "Flow_Bytes_s",
+    "mean_importance": 0.24623960256576538,
+    "rank_min": 11,
+    "rank_max": 12,
+    "importance_cv": 0.04944075271487236
+   },
+   {
+    "feature": "Min_Packet_Length",
+    "mean_importance": 0.17247577011585236,
+    "rank_min": 13,
+    "rank_max": 13,
+    "importance_cv": 0.05908019468188286
+   },
+   {
+    "feature": "Bwd_IAT_Total",
+    "mean_importance": 0.1111714169383049,
+    "rank_min": 14,
+    "rank_max": 15,
+    "importance_cv": 0.13282126188278198
+   },
+   {
+    "feature": "Active_Min",
+    "mean_importance": 0.07214319705963135,
+    "rank_min": 14,
+    "rank_max": 15,
+    "importance_cv": 0.17769145965576172
+   }
+  ],
+  "top5_overlap_all_clients": [
+   "Init_Win_bytes_backward",
+   "Bwd_Packets_s",
+   "Packet_Length_Mean",
+   "Fwd_Header_Length"
+  ]
+ },
+ "gain_rank_consistency": {
+  "pairwise_kendall_tau": {
+   "0-1": 0.9428571428571428,
+   "0-2": 0.980952380952381,
+   "0-3": 0.980952380952381,
+   "0-4": 0.961904761904762,
+   "0-5": 0.961904761904762,
+   "0-6": 1.0,
+   "0-7": 0.9428571428571428,
+   "1-2": 0.9238095238095239,
+   "1-3": 0.961904761904762,
+   "1-4": 0.9428571428571428,
+   "1-5": 0.9428571428571428,
+   "1-6": 0.9428571428571428,
+   "1-7": 0.961904761904762,
+   "2-3": 0.961904761904762,
+   "2-4": 0.980952380952381,
+   "2-5": 0.9428571428571428,
+   "2-6": 0.980952380952381,
+   "2-7": 0.961904761904762,
+   "3-4": 0.9428571428571428,
+   "3-5": 0.980952380952381,
+   "3-6": 0.980952380952381,
+   "3-7": 0.9238095238095239,
+   "4-5": 0.9238095238095239,
+   "4-6": 0.961904761904762,
+   "4-7": 0.980952380952381,
+   "5-6": 0.961904761904762,
+   "5-7": 0.9047619047619049,
+   "6-7": 0.9428571428571428
+  },
+  "kendall_tau_matrix": [
+   [
+    1.0,
+    0.942857,
+    0.980952,
+    0.980952,
+    0.961905,
+    0.961905,
+    1.0,
+    0.942857
+   ],
+   [
+    0.942857,
+    1.0,
+    0.92381,
+    0.961905,
+    0.942857,
+    0.942857,
+    0.942857,
+    0.961905
+   ],
+   [
+    0.980952,
+    0.92381,
+    1.0,
+    0.961905,
+    0.980952,
+    0.942857,
+    0.980952,
+    0.961905
+   ],
+   [
+    0.980952,
+    0.961905,
+    0.961905,
+    1.0,
+    0.942857,
+    0.980952,
+    0.980952,
+    0.92381
+   ],
+   [
+    0.961905,
+    0.942857,
+    0.980952,
+    0.942857,
+    1.0,
+    0.92381,
+    0.961905,
+    0.980952
+   ],
+   [
+    0.961905,
+    0.942857,
+    0.942857,
+    0.980952,
+    0.92381,
+    1.0,
+    0.961905,
+    0.904762
+   ],
+   [
+    1.0,
+    0.942857,
+    0.980952,
+    0.980952,
+    0.961905,
+    0.961905,
+    1.0,
+    0.942857
+   ],
+   [
+    0.942857,
+    0.961905,
+    0.961905,
+    0.92381,
+    0.980952,
+    0.904762,
+    0.942857,
+    1.0
+   ]
+  ],
+  "mean_kendall_tau": 0.9564625850340137,
+  "min_kendall_tau": 0.9047619047619049,
+  "consensus_ranking": [
+   {
+    "feature": "Bwd_Packet_Length_Min",
+    "mean_importance": 525.2959060668945,
+    "rank_min": 1,
+    "rank_max": 1,
+    "importance_cv": 0.050306723820097016
+   },
+   {
+    "feature": "Packet_Length_Mean",
+    "mean_importance": 213.9602336883545,
+    "rank_min": 2,
+    "rank_max": 2,
+    "importance_cv": 0.043015689621100785
+   },
+   {
+    "feature": "Init_Win_bytes_backward",
+    "mean_importance": 157.41434288024902,
+    "rank_min": 3,
+    "rank_max": 3,
+    "importance_cv": 0.07946893732273012
+   },
+   {
+    "feature": "Max_Packet_Length",
+    "mean_importance": 114.66836833953857,
+    "rank_min": 4,
+    "rank_max": 4,
+    "importance_cv": 0.08378644663843156
+   },
+   {
+    "feature": "Total_Fwd_Packets",
+    "mean_importance": 63.45832109451294,
+    "rank_min": 5,
+    "rank_max": 5,
+    "importance_cv": 0.08304902016385823
+   },
+   {
+    "feature": "Fwd_Header_Length",
+    "mean_importance": 49.35959720611572,
+    "rank_min": 6,
+    "rank_max": 8,
+    "importance_cv": 0.03228719904201506
+   },
+   {
+    "feature": "PSH_Flag_Count",
+    "mean_importance": 49.02016305923462,
+    "rank_min": 6,
+    "rank_max": 8,
+    "importance_cv": 0.07272850238277631
+   },
+   {
+    "feature": "Bwd_Packets_s",
+    "mean_importance": 47.675955295562744,
+    "rank_min": 7,
+    "rank_max": 8,
+    "importance_cv": 0.03714257147747681
+   },
+   {
+    "feature": "Bwd_IAT_Total",
+    "mean_importance": 25.260441780090332,
+    "rank_min": 9,
+    "rank_max": 10,
+    "importance_cv": 0.11481604009346752
+   },
+   {
+    "feature": "Min_Packet_Length",
+    "mean_importance": 25.140548706054688,
+    "rank_min": 9,
+    "rank_max": 10,
+    "importance_cv": 0.039168907856657394
+   },
+   {
+    "feature": "Flow_IAT_Max",
+    "mean_importance": 21.734458208084106,
+    "rank_min": 11,
+    "rank_max": 11,
+    "importance_cv": 0.03630594777617047
+   },
+   {
+    "feature": "Active_Min",
+    "mean_importance": 8.550650119781494,
+    "rank_min": 12,
+    "rank_max": 13,
+    "importance_cv": 0.20010069400845104
+   },
+   {
+    "feature": "Flow_Bytes_s",
+    "mean_importance": 7.372092187404633,
+    "rank_min": 12,
+    "rank_max": 13,
+    "importance_cv": 0.10024475222391176
+   },
+   {
+    "feature": "Fwd_IAT_Min",
+    "mean_importance": 3.8320409655570984,
+    "rank_min": 14,
+    "rank_max": 14,
+    "importance_cv": 0.09021243140827581
+   },
+   {
+    "feature": "Flow_Packets_s",
+    "mean_importance": 2.3427042365074158,
+    "rank_min": 15,
+    "rank_max": 15,
+    "importance_cv": 0.03777231338219373
+   }
+  ],
+  "top5_overlap_all_clients": [
+   "Bwd_Packet_Length_Min",
+   "Init_Win_bytes_backward",
+   "Packet_Length_Mean",
+   "Max_Packet_Length",
+   "Total_Fwd_Packets"
+  ]
+ },
+ "per_class_shap_rank_consistency": {
+  "DDoS": {
+   "pairwise_kendall_tau": {
+    "0-1": 0.8666666666666667,
+    "0-2": 0.7904761904761906,
+    "0-3": 0.7904761904761906,
+    "0-4": 0.7333333333333334,
+    "0-5": 0.7714285714285715,
+    "0-6": 0.8095238095238096,
+    "0-7": 0.8476190476190477,
+    "1-2": 0.8095238095238096,
+    "1-3": 0.7333333333333334,
+    "1-4": 0.6761904761904762,
+    "1-5": 0.7142857142857143,
+    "1-6": 0.8285714285714286,
+    "1-7": 0.8285714285714286,
+    "2-3": 0.8857142857142857,
+    "2-4": 0.7523809523809525,
+    "2-5": 0.8666666666666667,
+    "2-6": 0.8285714285714286,
+    "2-7": 0.8666666666666667,
+    "3-4": 0.6761904761904762,
+    "3-5": 0.9428571428571428,
+    "3-6": 0.7904761904761906,
+    "3-7": 0.7904761904761906,
+    "4-5": 0.7333333333333334,
+    "4-6": 0.8095238095238096,
+    "4-7": 0.8476190476190477,
+    "5-6": 0.8095238095238096,
+    "5-7": 0.7714285714285715,
+    "6-7": 0.8857142857142857
+   },
+   "kendall_tau_matrix": [
+    [
+     1.0,
+     0.866667,
+     0.790476,
+     0.790476,
+     0.733333,
+     0.771429,
+     0.809524,
+     0.847619
+    ],
+    [
+     0.866667,
+     1.0,
+     0.809524,
+     0.733333,
+     0.67619,
+     0.714286,
+     0.828571,
+     0.828571
+    ],
+    [
+     0.790476,
+     0.809524,
+     1.0,
+     0.885714,
+     0.752381,
+     0.866667,
+     0.828571,
+     0.866667
+    ],
+    [
+     0.790476,
+     0.733333,
+     0.885714,
+     1.0,
+     0.67619,
+     0.942857,
+     0.790476,
+     0.790476
+    ],
+    [
+     0.733333,
+     0.67619,
+     0.752381,
+     0.67619,
+     1.0,
+     0.733333,
+     0.809524,
+     0.847619
+    ],
+    [
+     0.771429,
+     0.714286,
+     0.866667,
+     0.942857,
+     0.733333,
+     1.0,
+     0.809524,
+     0.771429
+    ],
+    [
+     0.809524,
+     0.828571,
+     0.828571,
+     0.790476,
+     0.809524,
+     0.809524,
+     1.0,
+     0.885714
+    ],
+    [
+     0.847619,
+     0.828571,
+     0.866667,
+     0.790476,
+     0.847619,
+     0.771429,
+     0.885714,
+     1.0
+    ]
+   ],
+   "mean_kendall_tau": 0.8020408163265308,
+   "min_kendall_tau": 0.6761904761904762,
+   "consensus_ranking": [
+    {
+     "feature": "Init_Win_bytes_backward",
+     "mean_importance": 2.5089123249053955,
+     "rank_min": 1,
+     "rank_max": 1,
+     "importance_cv": 0.04222289100289345
+    },
+    {
+     "feature": "Fwd_Header_Length",
+     "mean_importance": 0.8878722190856934,
+     "rank_min": 2,
+     "rank_max": 6,
+     "importance_cv": 0.08976112306118011
+    },
+    {
+     "feature": "Packet_Length_Mean",
+     "mean_importance": 0.8876773715019226,
+     "rank_min": 2,
+     "rank_max": 4,
+     "importance_cv": 0.10544808208942413
+    },
+    {
+     "feature": "Total_Fwd_Packets",
+     "mean_importance": 0.8000364899635315,
+     "rank_min": 2,
+     "rank_max": 6,
+     "importance_cv": 0.12170113623142242
+    },
+    {
+     "feature": "Flow_IAT_Max",
+     "mean_importance": 0.7457242012023926,
+     "rank_min": 2,
+     "rank_max": 6,
+     "importance_cv": 0.23839733004570007
+    },
+    {
+     "feature": "Max_Packet_Length",
+     "mean_importance": 0.7340790629386902,
+     "rank_min": 4,
+     "rank_max": 6,
+     "importance_cv": 0.06519000232219696
+    },
+    {
+     "feature": "Min_Packet_Length",
+     "mean_importance": 0.2742297351360321,
+     "rank_min": 7,
+     "rank_max": 9,
+     "importance_cv": 0.1322125345468521
+    },
+    {
+     "feature": "Bwd_Packets_s",
+     "mean_importance": 0.2585606575012207,
+     "rank_min": 7,
+     "rank_max": 9,
+     "importance_cv": 0.07744256407022476
+    },
+    {
+     "feature": "Fwd_IAT_Min",
+     "mean_importance": 0.23790797591209412,
+     "rank_min": 7,
+     "rank_max": 12,
+     "importance_cv": 0.15681427717208862
+    },
+    {
+     "feature": "Flow_Packets_s",
+     "mean_importance": 0.206086665391922,
+     "rank_min": 7,
+     "rank_max": 12,
+     "importance_cv": 0.3498839735984802
+    },
+    {
+     "feature": "Flow_Bytes_s",
+     "mean_importance": 0.1937728375196457,
+     "rank_min": 9,
+     "rank_max": 12,
+     "importance_cv": 0.14936132729053497
+    },
+    {
+     "feature": "Active_Min",
+     "mean_importance": 0.15867038071155548,
+     "rank_min": 10,
+     "rank_max": 13,
+     "importance_cv": 0.25874295830726624
+    },
+    {
+     "feature": "Bwd_IAT_Total",
+     "mean_importance": 0.13441002368927002,
+     "rank_min": 10,
+     "rank_max": 13,
+     "importance_cv": 0.24420638382434845
+    },
+    {
+     "feature": "PSH_Flag_Count",
+     "mean_importance": 0.05080360919237137,
+     "rank_min": 14,
+     "rank_max": 15,
+     "importance_cv": 0.3763434886932373
+    },
+    {
+     "feature": "Bwd_Packet_Length_Min",
+     "mean_importance": 0.04774628207087517,
+     "rank_min": 14,
+     "rank_max": 15,
+     "importance_cv": 0.14337696135044098
+    }
+   ],
+   "top5_overlap_all_clients": [
+    "Init_Win_bytes_backward",
+    "Packet_Length_Mean"
+   ]
+  },
+  "DoS": {
+   "pairwise_kendall_tau": {
+    "0-1": 0.7714285714285715,
+    "0-2": 0.7714285714285715,
+    "0-3": 0.8476190476190477,
+    "0-4": 0.7333333333333334,
+    "0-5": 0.8285714285714286,
+    "0-6": 0.9047619047619049,
+    "0-7": 0.8285714285714286,
+    "1-2": 0.8857142857142857,
+    "1-3": 0.8095238095238096,
+    "1-4": 0.8857142857142857,
+    "1-5": 0.8285714285714286,
+    "1-6": 0.8285714285714286,
+    "1-7": 0.7523809523809525,
+    "2-3": 0.8095238095238096,
+    "2-4": 0.8476190476190477,
+    "2-5": 0.8666666666666667,
+    "2-6": 0.8285714285714286,
+    "2-7": 0.7904761904761906,
+    "3-4": 0.7333333333333334,
+    "3-5": 0.8285714285714286,
+    "3-6": 0.9428571428571428,
+    "3-7": 0.8285714285714286,
+    "4-5": 0.7904761904761906,
+    "4-6": 0.7523809523809525,
+    "4-7": 0.7142857142857143,
+    "5-6": 0.8857142857142857,
+    "5-7": 0.9238095238095239,
+    "6-7": 0.8857142857142857
+   },
+   "kendall_tau_matrix": [
+    [
+     1.0,
+     0.771429,
+     0.771429,
+     0.847619,
+     0.733333,
+     0.828571,
+     0.904762,
+     0.828571
+    ],
+    [
+     0.771429,
+     1.0,
+     0.885714,
+     0.809524,
+     0.885714,
+     0.828571,
+     0.828571,
+     0.752381
+    ],
+    [
+     0.771429,
+     0.885714,
+     1.0,
+     0.809524,
+     0.847619,
+     0.866667,
+     0.828571,
+     0.790476
+    ],
+    [
+     0.847619,
+     0.809524,
+     0.809524,
+     1.0,
+     0.733333,
+     0.828571,
+     0.942857,
+     0.828571
+    ],
+    [
+     0.733333,
+     0.885714,
+     0.847619,
+     0.733333,
+     1.0,
+     0.790476,
+     0.752381,
+     0.714286
+    ],
+    [
+     0.828571,
+     0.828571,
+     0.866667,
+     0.828571,
+     0.790476,
+     1.0,
+     0.885714,
+     0.92381
+    ],
+    [
+     0.904762,
+     0.828571,
+     0.828571,
+     0.942857,
+     0.752381,
+     0.885714,
+     1.0,
+     0.885714
+    ],
+    [
+     0.828571,
+     0.752381,
+     0.790476,
+     0.828571,
+     0.714286,
+     0.92381,
+     0.885714,
+     1.0
+    ]
+   ],
+   "mean_kendall_tau": 0.825170068027211,
+   "min_kendall_tau": 0.7142857142857143,
+   "consensus_ranking": [
+    {
+     "feature": "Init_Win_bytes_backward",
+     "mean_importance": 4.4408488273620605,
+     "rank_min": 1,
+     "rank_max": 1,
+     "importance_cv": 0.035995446145534515
+    },
+    {
+     "feature": "Flow_IAT_Max",
+     "mean_importance": 1.2269070148468018,
+     "rank_min": 2,
+     "rank_max": 2,
+     "importance_cv": 0.11728958040475845
+    },
+    {
+     "feature": "Fwd_Header_Length",
+     "mean_importance": 0.7297002673149109,
+     "rank_min": 3,
+     "rank_max": 3,
+     "importance_cv": 0.0736604854464531
+    },
+    {
+     "feature": "Bwd_Packets_s",
+     "mean_importance": 0.42455077171325684,
+     "rank_min": 4,
+     "rank_max": 4,
+     "importance_cv": 0.12371281534433365
+    },
+    {
+     "feature": "Packet_Length_Mean",
+     "mean_importance": 0.27950993180274963,
+     "rank_min": 5,
+     "rank_max": 5,
+     "importance_cv": 0.11612136662006378
+    },
+    {
+     "feature": "Fwd_IAT_Min",
+     "mean_importance": 0.18600618839263916,
+     "rank_min": 6,
+     "rank_max": 8,
+     "importance_cv": 0.1611393839120865
+    },
+    {
+     "feature": "Flow_Packets_s",
+     "mean_importance": 0.15656988322734833,
+     "rank_min": 6,
+     "rank_max": 11,
+     "importance_cv": 0.30230072140693665
+    },
+    {
+     "feature": "Max_Packet_Length",
+     "mean_importance": 0.15307500958442688,
+     "rank_min": 6,
+     "rank_max": 13,
+     "importance_cv": 0.38094741106033325
+    },
+    {
+     "feature": "Total_Fwd_Packets",
+     "mean_importance": 0.11873053759336472,
+     "rank_min": 8,
+     "rank_max": 12,
+     "importance_cv": 0.17506800591945648
+    },
+    {
+     "feature": "PSH_Flag_Count",
+     "mean_importance": 0.11255629360675812,
+     "rank_min": 7,
+     "rank_max": 12,
+     "importance_cv": 0.2934187948703766
+    },
+    {
+     "feature": "Flow_Bytes_s",
+     "mean_importance": 0.08230513334274292,
+     "rank_min": 6,
+     "rank_max": 14,
+     "importance_cv": 0.5140857100486755
+    },
+    {
+     "feature": "Bwd_Packet_Length_Min",
+     "mean_importance": 0.07579578459262848,
+     "rank_min": 10,
+     "rank_max": 13,
+     "importance_cv": 0.10734878480434418
+    },
+    {
+     "feature": "Active_Min",
+     "mean_importance": 0.06681109219789505,
+     "rank_min": 11,
+     "rank_max": 13,
+     "importance_cv": 0.23157863318920135
+    },
+    {
+     "feature": "Bwd_IAT_Total",
+     "mean_importance": 0.04014072194695473,
+     "rank_min": 12,
+     "rank_max": 15,
+     "importance_cv": 0.3321395814418793
+    },
+    {
+     "feature": "Min_Packet_Length",
+     "mean_importance": 0.02561868727207184,
+     "rank_min": 14,
+     "rank_max": 15,
+     "importance_cv": 0.1658351570367813
+    }
+   ],
+   "top5_overlap_all_clients": [
+    "Flow_IAT_Max",
+    "Init_Win_bytes_backward",
+    "Bwd_Packets_s",
+    "Packet_Length_Mean",
+    "Fwd_Header_Length"
+   ]
+  },
+  "Normal Traffic": {
+   "pairwise_kendall_tau": {
+    "0-1": 0.8476190476190477,
+    "0-2": 0.7714285714285715,
+    "0-3": 0.8285714285714286,
+    "0-4": 0.8285714285714286,
+    "0-5": 0.8285714285714286,
+    "0-6": 0.7523809523809525,
+    "0-7": 0.8476190476190477,
+    "1-2": 0.7333333333333334,
+    "1-3": 0.8285714285714286,
+    "1-4": 0.7904761904761906,
+    "1-5": 0.8666666666666667,
+    "1-6": 0.7523809523809525,
+    "1-7": 0.7714285714285715,
+    "2-3": 0.7904761904761906,
+    "2-4": 0.8285714285714286,
+    "2-5": 0.7904761904761906,
+    "2-6": 0.7523809523809525,
+    "2-7": 0.7714285714285715,
+    "3-4": 0.7714285714285715,
+    "3-5": 0.8095238095238096,
+    "3-6": 0.7333333333333334,
+    "3-7": 0.8285714285714286,
+    "4-5": 0.8857142857142857,
+    "4-6": 0.6190476190476191,
+    "4-7": 0.7523809523809525,
+    "5-6": 0.6571428571428571,
+    "5-7": 0.7523809523809525,
+    "6-7": 0.8285714285714286
+   },
+   "kendall_tau_matrix": [
+    [
+     1.0,
+     0.847619,
+     0.771429,
+     0.828571,
+     0.828571,
+     0.828571,
+     0.752381,
+     0.847619
+    ],
+    [
+     0.847619,
+     1.0,
+     0.733333,
+     0.828571,
+     0.790476,
+     0.866667,
+     0.752381,
+     0.771429
+    ],
+    [
+     0.771429,
+     0.733333,
+     1.0,
+     0.790476,
+     0.828571,
+     0.790476,
+     0.752381,
+     0.771429
+    ],
+    [
+     0.828571,
+     0.828571,
+     0.790476,
+     1.0,
+     0.771429,
+     0.809524,
+     0.733333,
+     0.828571
+    ],
+    [
+     0.828571,
+     0.790476,
+     0.828571,
+     0.771429,
+     1.0,
+     0.885714,
+     0.619048,
+     0.752381
+    ],
+    [
+     0.828571,
+     0.866667,
+     0.790476,
+     0.809524,
+     0.885714,
+     1.0,
+     0.657143,
+     0.752381
+    ],
+    [
+     0.752381,
+     0.752381,
+     0.752381,
+     0.733333,
+     0.619048,
+     0.657143,
+     1.0,
+     0.828571
+    ],
+    [
+     0.847619,
+     0.771429,
+     0.771429,
+     0.828571,
+     0.752381,
+     0.752381,
+     0.828571,
+     1.0
+    ]
+   ],
+   "mean_kendall_tau": 0.7863945578231295,
+   "min_kendall_tau": 0.6190476190476191,
+   "consensus_ranking": [
+    {
+     "feature": "Init_Win_bytes_backward",
+     "mean_importance": 1.4149566888809204,
+     "rank_min": 1,
+     "rank_max": 1,
+     "importance_cv": 0.023528065532445908
+    },
+    {
+     "feature": "Bwd_Packet_Length_Min",
+     "mean_importance": 1.1696243286132812,
+     "rank_min": 2,
+     "rank_max": 3,
+     "importance_cv": 0.06447570770978928
+    },
+    {
+     "feature": "Max_Packet_Length",
+     "mean_importance": 0.9983646273612976,
+     "rank_min": 2,
+     "rank_max": 3,
+     "importance_cv": 0.04245873913168907
+    },
+    {
+     "feature": "Min_Packet_Length",
+     "mean_importance": 0.44326579570770264,
+     "rank_min": 4,
+     "rank_max": 6,
+     "importance_cv": 0.16363506019115448
+    },
+    {
+     "feature": "Fwd_Header_Length",
+     "mean_importance": 0.34349524974823,
+     "rank_min": 4,
+     "rank_max": 6,
+     "importance_cv": 0.08446401357650757
+    },
+    {
+     "feature": "Fwd_IAT_Min",
+     "mean_importance": 0.31455475091934204,
+     "rank_min": 5,
+     "rank_max": 8,
+     "importance_cv": 0.1048673465847969
+    },
+    {
+     "feature": "Packet_Length_Mean",
+     "mean_importance": 0.2797166407108307,
+     "rank_min": 6,
+     "rank_max": 11,
+     "importance_cv": 0.1493321806192398
+    },
+    {
+     "feature": "Bwd_Packets_s",
+     "mean_importance": 0.2585352063179016,
+     "rank_min": 5,
+     "rank_max": 11,
+     "importance_cv": 0.1597299575805664
+    },
+    {
+     "feature": "Flow_Packets_s",
+     "mean_importance": 0.2559788227081299,
+     "rank_min": 4,
+     "rank_max": 11,
+     "importance_cv": 0.23541371524333954
+    },
+    {
+     "feature": "Flow_IAT_Max",
+     "mean_importance": 0.2527400851249695,
+     "rank_min": 6,
+     "rank_max": 10,
+     "importance_cv": 0.12024497240781784
+    },
+    {
+     "feature": "Bwd_IAT_Total",
+     "mean_importance": 0.22026216983795166,
+     "rank_min": 5,
+     "rank_max": 14,
+     "importance_cv": 0.34769371151924133
+    },
+    {
+     "feature": "Total_Fwd_Packets",
+     "mean_importance": 0.17136052250862122,
+     "rank_min": 11,
+     "rank_max": 13,
+     "importance_cv": 0.14823943376541138
+    },
+    {
+     "feature": "Flow_Bytes_s",
+     "mean_importance": 0.14794215559959412,
+     "rank_min": 12,
+     "rank_max": 14,
+     "importance_cv": 0.13024534285068512
+    },
+    {
+     "feature": "PSH_Flag_Count",
+     "mean_importance": 0.13969123363494873,
+     "rank_min": 12,
+     "rank_max": 14,
+     "importance_cv": 0.12748442590236664
+    },
+    {
+     "feature": "Active_Min",
+     "mean_importance": 0.0064510321244597435,
+     "rank_min": 15,
+     "rank_max": 15,
+     "importance_cv": 0.39130526781082153
+    }
+   ],
+   "top5_overlap_all_clients": [
+    "Bwd_Packet_Length_Min",
+    "Init_Win_bytes_backward",
+    "Max_Packet_Length"
+   ]
+  },
+  "Port Scanning": {
+   "pairwise_kendall_tau": {
+    "0-1": 0.8666666666666667,
+    "0-2": 0.8476190476190477,
+    "0-3": 0.8476190476190477,
+    "0-4": 0.8476190476190477,
+    "0-5": 0.7904761904761906,
+    "0-6": 0.9047619047619049,
+    "0-7": 0.7714285714285715,
+    "1-2": 0.9047619047619049,
+    "1-3": 0.8666666666666667,
+    "1-4": 0.9428571428571428,
+    "1-5": 0.8857142857142857,
+    "1-6": 0.8095238095238096,
+    "1-7": 0.7523809523809525,
+    "2-3": 0.8476190476190477,
+    "2-4": 0.9238095238095239,
+    "2-5": 0.8285714285714286,
+    "2-6": 0.8285714285714286,
+    "2-7": 0.8095238095238096,
+    "3-4": 0.8857142857142857,
+    "3-5": 0.8666666666666667,
+    "3-6": 0.8666666666666667,
+    "3-7": 0.8476190476190477,
+    "4-5": 0.9047619047619049,
+    "4-6": 0.8285714285714286,
+    "4-7": 0.8095238095238096,
+    "5-6": 0.7714285714285715,
+    "5-7": 0.7904761904761906,
+    "6-7": 0.8285714285714286
+   },
+   "kendall_tau_matrix": [
+    [
+     1.0,
+     0.866667,
+     0.847619,
+     0.847619,
+     0.847619,
+     0.790476,
+     0.904762,
+     0.771429
+    ],
+    [
+     0.866667,
+     1.0,
+     0.904762,
+     0.866667,
+     0.942857,
+     0.885714,
+     0.809524,
+     0.752381
+    ],
+    [
+     0.847619,
+     0.904762,
+     1.0,
+     0.847619,
+     0.92381,
+     0.828571,
+     0.828571,
+     0.809524
+    ],
+    [
+     0.847619,
+     0.866667,
+     0.847619,
+     1.0,
+     0.885714,
+     0.866667,
+     0.866667,
+     0.847619
+    ],
+    [
+     0.847619,
+     0.942857,
+     0.92381,
+     0.885714,
+     1.0,
+     0.904762,
+     0.828571,
+     0.809524
+    ],
+    [
+     0.790476,
+     0.885714,
+     0.828571,
+     0.866667,
+     0.904762,
+     1.0,
+     0.771429,
+     0.790476
+    ],
+    [
+     0.904762,
+     0.809524,
+     0.828571,
+     0.866667,
+     0.828571,
+     0.771429,
+     1.0,
+     0.828571
+    ],
+    [
+     0.771429,
+     0.752381,
+     0.809524,
+     0.847619,
+     0.809524,
+     0.790476,
+     0.828571,
+     1.0
+    ]
+   ],
+   "mean_kendall_tau": 0.8455782312925173,
+   "min_kendall_tau": 0.7523809523809525,
+   "consensus_ranking": [
+    {
+     "feature": "Packet_Length_Mean",
+     "mean_importance": 2.691985607147217,
+     "rank_min": 1,
+     "rank_max": 1,
+     "importance_cv": 0.04533788189291954
+    },
+    {
+     "feature": "Bwd_Packets_s",
+     "mean_importance": 1.8876858949661255,
+     "rank_min": 2,
+     "rank_max": 2,
+     "importance_cv": 0.1054282933473587
+    },
+    {
+     "feature": "Flow_Bytes_s",
+     "mean_importance": 0.7222077250480652,
+     "rank_min": 3,
+     "rank_max": 5,
+     "importance_cv": 0.17237542569637299
+    },
+    {
+     "feature": "PSH_Flag_Count",
+     "mean_importance": 0.5771570801734924,
+     "rank_min": 3,
+     "rank_max": 5,
+     "importance_cv": 0.1565418839454651
+    },
+    {
+     "feature": "Bwd_Packet_Length_Min",
+     "mean_importance": 0.4780392646789551,
+     "rank_min": 3,
+     "rank_max": 6,
+     "importance_cv": 0.12981058657169342
+    },
+    {
+     "feature": "Flow_IAT_Max",
+     "mean_importance": 0.401388943195343,
+     "rank_min": 5,
+     "rank_max": 7,
+     "importance_cv": 0.30006054043769836
+    },
+    {
+     "feature": "Flow_Packets_s",
+     "mean_importance": 0.27676552534103394,
+     "rank_min": 6,
+     "rank_max": 9,
+     "importance_cv": 0.3222067356109619
+    },
+    {
+     "feature": "Fwd_Header_Length",
+     "mean_importance": 0.18234823644161224,
+     "rank_min": 7,
+     "rank_max": 10,
+     "importance_cv": 0.2819230854511261
+    },
+    {
+     "feature": "Total_Fwd_Packets",
+     "mean_importance": 0.10019858181476593,
+     "rank_min": 8,
+     "rank_max": 11,
+     "importance_cv": 0.47573262453079224
+    },
+    {
+     "feature": "Min_Packet_Length",
+     "mean_importance": 0.08753761649131775,
+     "rank_min": 8,
+     "rank_max": 12,
+     "importance_cv": 0.4661892354488373
+    },
+    {
+     "feature": "Fwd_IAT_Min",
+     "mean_importance": 0.08665191382169724,
+     "rank_min": 9,
+     "rank_max": 11,
+     "importance_cv": 0.26453813910484314
+    },
+    {
+     "feature": "Init_Win_bytes_backward",
+     "mean_importance": 0.015893427655100822,
+     "rank_min": 12,
+     "rank_max": 14,
+     "importance_cv": 0.57941734790802
+    },
+    {
+     "feature": "Bwd_IAT_Total",
+     "mean_importance": 0.013453943654894829,
+     "rank_min": 12,
+     "rank_max": 15,
+     "importance_cv": 0.9098144769668579
+    },
+    {
+     "feature": "Max_Packet_Length",
+     "mean_importance": 0.010853870771825314,
+     "rank_min": 11,
+     "rank_max": 15,
+     "importance_cv": 0.8860215544700623
+    },
+    {
+     "feature": "Active_Min",
+     "mean_importance": 0.006548634730279446,
+     "rank_min": 12,
+     "rank_max": 15,
+     "importance_cv": 0.6674489974975586
+    }
+   ],
+   "top5_overlap_all_clients": [
+    "Bwd_Packets_s",
+    "Packet_Length_Mean",
+    "Flow_Bytes_s",
+    "PSH_Flag_Count"
+   ]
+  }
+ },
+ "client_mean_abs_shap": {
+  "client_0": {
+   "Flow_IAT_Max": 0.5883351564407349,
+   "Bwd_Packet_Length_Min": 0.4806515574455261,
+   "Active_Min": 0.09423824399709702,
+   "Init_Win_bytes_backward": 1.341858148574829,
+   "Bwd_Packets_s": 0.6058120131492615,
+   "Packet_Length_Mean": 0.961712658405304,
+   "Fwd_Header_Length": 0.6052061915397644,
+   "Fwd_IAT_Min": 0.27196204662323,
+   "Flow_Bytes_s": 0.256455659866333,
+   "Bwd_IAT_Total": 0.10732177644968033,
+   "Max_Packet_Length": 0.4892318844795227,
+   "Min_Packet_Length": 0.17714823782444,
+   "Flow_Packets_s": 0.34268897771835327,
+   "Total_Fwd_Packets": 0.3078019618988037,
+   "PSH_Flag_Count": 0.36935359239578247
+  },
+  "client_1": {
+   "Flow_IAT_Max": 0.552557110786438,
+   "Bwd_Packet_Length_Min": 0.45001593232154846,
+   "Active_Min": 0.06669419258832932,
+   "Init_Win_bytes_backward": 1.4080910682678223,
+   "Bwd_Packets_s": 0.7109063267707825,
+   "Packet_Length_Mean": 1.0002827644348145,
+   "Fwd_Header_Length": 0.594125509262085,
+   "Fwd_IAT_Min": 0.26977503299713135,
+   "Flow_Bytes_s": 0.2476794719696045,
+   "Bwd_IAT_Total": 0.1034373790025711,
+   "Max_Packet_Length": 0.5045597553253174,
+   "Min_Packet_Length": 0.17828468978405,
+   "Flow_Packets_s": 0.309746116399765,
+   "Total_Fwd_Packets": 0.30369478464126587,
+   "PSH_Flag_Count": 0.3553014099597931
+  },
+  "client_2": {
+   "Flow_IAT_Max": 0.6173476576805115,
+   "Bwd_Packet_Length_Min": 0.4603031277656555,
+   "Active_Min": 0.06696617603302002,
+   "Init_Win_bytes_backward": 1.4187462329864502,
+   "Bwd_Packets_s": 0.7322158217430115,
+   "Packet_Length_Mean": 0.8334900736808777,
+   "Fwd_Header_Length": 0.6094210147857666,
+   "Fwd_IAT_Min": 0.2763538062572479,
+   "Flow_Bytes_s": 0.24839487671852112,
+   "Bwd_IAT_Total": 0.11609896272420883,
+   "Max_Packet_Length": 0.5005287528038025,
+   "Min_Packet_Length": 0.16339091956615448,
+   "Flow_Packets_s": 0.22240838408470154,
+   "Total_Fwd_Packets": 0.3073417544364929,
+   "PSH_Flag_Count": 0.42120033502578735
+  },
+  "client_3": {
+   "Flow_IAT_Max": 0.5957833528518677,
+   "Bwd_Packet_Length_Min": 0.4651769697666168,
+   "Active_Min": 0.06377493590116501,
+   "Init_Win_bytes_backward": 1.3991401195526123,
+   "Bwd_Packets_s": 0.6820662021636963,
+   "Packet_Length_Mean": 0.925918698310852,
+   "Fwd_Header_Length": 0.6427298784255981,
+   "Fwd_IAT_Min": 0.2729364335536957,
+   "Flow_Bytes_s": 0.2256896197795868,
+   "Bwd_IAT_Total": 0.1182982325553894,
+   "Max_Packet_Length": 0.5182539820671082,
+   "Min_Packet_Length": 0.16406011581420898,
+   "Flow_Packets_s": 0.23704516887664795,
+   "Total_Fwd_Packets": 0.3334537446498871,
+   "PSH_Flag_Count": 0.3364112675189972
+  },
+  "client_4": {
+   "Flow_IAT_Max": 0.5957750082015991,
+   "Bwd_Packet_Length_Min": 0.42302054166793823,
+   "Active_Min": 0.08766073733568192,
+   "Init_Win_bytes_backward": 1.3911778926849365,
+   "Bwd_Packets_s": 0.6707326769828796,
+   "Packet_Length_Mean": 0.9249889254570007,
+   "Fwd_Header_Length": 0.6081117391586304,
+   "Fwd_IAT_Min": 0.2998245656490326,
+   "Flow_Bytes_s": 0.2567482888698578,
+   "Bwd_IAT_Total": 0.12848524749279022,
+   "Max_Packet_Length": 0.5113650560379028,
+   "Min_Packet_Length": 0.17905211448669434,
+   "Flow_Packets_s": 0.32535839080810547,
+   "Total_Fwd_Packets": 0.3113802969455719,
+   "PSH_Flag_Count": 0.35181504487991333
+  },
+  "client_5": {
+   "Flow_IAT_Max": 0.5383456945419312,
+   "Bwd_Packet_Length_Min": 0.4386669099330902,
+   "Active_Min": 0.05374728515744209,
+   "Init_Win_bytes_backward": 1.3454750776290894,
+   "Bwd_Packets_s": 0.6945093274116516,
+   "Packet_Length_Mean": 0.8391517400741577,
+   "Fwd_Header_Length": 0.6122487187385559,
+   "Fwd_IAT_Min": 0.32114604115486145,
+   "Flow_Bytes_s": 0.2638692259788513,
+   "Bwd_IAT_Total": 0.1196369156241417,
+   "Max_Packet_Length": 0.5572811961174011,
+   "Min_Packet_Length": 0.19073186814785004,
+   "Flow_Packets_s": 0.2790897488594055,
+   "Total_Fwd_Packets": 0.31225886940956116,
+   "PSH_Flag_Count": 0.3723348081111908
+  },
+  "client_6": {
+   "Flow_IAT_Max": 0.6468530893325806,
+   "Bwd_Packet_Length_Min": 0.4846981465816498,
+   "Active_Min": 0.06426280736923218,
+   "Init_Win_bytes_backward": 1.3436812162399292,
+   "Bwd_Packets_s": 0.6656491756439209,
+   "Packet_Length_Mean": 0.8961108326911926,
+   "Fwd_Header_Length": 0.6004471182823181,
+   "Fwd_IAT_Min": 0.2648007571697235,
+   "Flow_Bytes_s": 0.23451337218284607,
+   "Bwd_IAT_Total": 0.11900577694177628,
+   "Max_Packet_Length": 0.5088702440261841,
+   "Min_Packet_Length": 0.15699078142642975,
+   "Flow_Packets_s": 0.28726017475128174,
+   "Total_Fwd_Packets": 0.28058382868766785,
+   "PSH_Flag_Count": 0.37115389108657837
+  },
+  "client_7": {
+   "Flow_IAT_Max": 0.5771404504776001,
+   "Bwd_Packet_Length_Min": 0.48106351494789124,
+   "Active_Min": 0.07980119436979294,
+   "Init_Win_bytes_backward": 1.3594621419906616,
+   "Bwd_Packets_s": 0.6561404466629028,
+   "Packet_Length_Mean": 0.9957550764083862,
+   "Fwd_Header_Length": 0.6054590940475464,
+   "Fwd_IAT_Min": 0.2635710537433624,
+   "Flow_Bytes_s": 0.2365662306547165,
+   "Bwd_IAT_Total": 0.07708705961704254,
+   "Max_Packet_Length": 0.5335665345191956,
+   "Min_Packet_Length": 0.17014741897583008,
+   "Flow_Packets_s": 0.25263357162475586,
+   "Total_Fwd_Packets": 0.31479236483573914,
+   "PSH_Flag_Count": 0.32472360134124756
+  }
+ },
+ "client_gain_importance": {
+  "client_0": {
+   "Flow_IAT_Max": 20.647993087768555,
+   "Bwd_Packet_Length_Min": 519.5945434570312,
+   "Active_Min": 10.065192222595215,
+   "Init_Win_bytes_backward": 178.9405059814453,
+   "Bwd_Packets_s": 49.47525405883789,
+   "Packet_Length_Mean": 198.42788696289062,
+   "Fwd_Header_Length": 49.998191833496094,
+   "Fwd_IAT_Min": 3.5939323902130127,
+   "Flow_Bytes_s": 6.924398899078369,
+   "Bwd_IAT_Total": 24.106616973876953,
+   "Max_Packet_Length": 107.07400512695312,
+   "Min_Packet_Length": 24.68276596069336,
+   "Flow_Packets_s": 2.4464502334594727,
+   "Total_Fwd_Packets": 59.705596923828125,
+   "PSH_Flag_Count": 49.80300521850586
+  },
+  "client_1": {
+   "Flow_IAT_Max": 22.431974411010742,
+   "Bwd_Packet_Length_Min": 572.5675048828125,
+   "Active_Min": 6.633672714233398,
+   "Init_Win_bytes_backward": 148.4368438720703,
+   "Bwd_Packets_s": 50.2448844909668,
+   "Packet_Length_Mean": 209.27114868164062,
+   "Fwd_Header_Length": 50.69735336303711,
+   "Fwd_IAT_Min": 4.018105506896973,
+   "Flow_Bytes_s": 7.619016647338867,
+   "Bwd_IAT_Total": 25.41386604309082,
+   "Max_Packet_Length": 115.65516662597656,
+   "Min_Packet_Length": 23.896814346313477,
+   "Flow_Packets_s": 2.3339712619781494,
+   "Total_Fwd_Packets": 57.799659729003906,
+   "PSH_Flag_Count": 54.1538200378418
+  },
+  "client_2": {
+   "Flow_IAT_Max": 22.053909301757812,
+   "Bwd_Packet_Length_Min": 524.2513427734375,
+   "Active_Min": 11.641475677490234,
+   "Init_Win_bytes_backward": 147.6713104248047,
+   "Bwd_Packets_s": 48.253726959228516,
+   "Packet_Length_Mean": 206.5439453125,
+   "Fwd_Header_Length": 51.607452392578125,
+   "Fwd_IAT_Min": 4.356377601623535,
+   "Flow_Bytes_s": 7.234447002410889,
+   "Bwd_IAT_Total": 23.486286163330078,
+   "Max_Packet_Length": 97.21229553222656,
+   "Min_Packet_Length": 25.25787925720215,
+   "Flow_Packets_s": 2.3751490116119385,
+   "Total_Fwd_Packets": 62.93527603149414,
+   "PSH_Flag_Count": 46.420921325683594
+  },
+  "client_3": {
+   "Flow_IAT_Max": 21.544252395629883,
+   "Bwd_Packet_Length_Min": 500.5994567871094,
+   "Active_Min": 10.076702117919922,
+   "Init_Win_bytes_backward": 166.920166015625,
+   "Bwd_Packets_s": 47.48600769042969,
+   "Packet_Length_Mean": 224.23509216308594,
+   "Fwd_Header_Length": 48.50090026855469,
+   "Fwd_IAT_Min": 4.343411445617676,
+   "Flow_Bytes_s": 7.0282697677612305,
+   "Bwd_IAT_Total": 22.454936981201172,
+   "Max_Packet_Length": 110.69217681884766,
+   "Min_Packet_Length": 26.57695960998535,
+   "Flow_Packets_s": 2.39422345161438,
+   "Total_Fwd_Packets": 56.339725494384766,
+   "PSH_Flag_Count": 50.42826843261719
+  },
+  "client_4": {
+   "Flow_IAT_Max": 21.980880737304688,
+   "Bwd_Packet_Length_Min": 554.083740234375,
+   "Active_Min": 6.976316452026367,
+   "Init_Win_bytes_backward": 149.52059936523438,
+   "Bwd_Packets_s": 46.359458923339844,
+   "Packet_Length_Mean": 215.8223419189453,
+   "Fwd_Header_Length": 49.25252151489258,
+   "Fwd_IAT_Min": 3.650174379348755,
+   "Flow_Bytes_s": 6.659640789031982,
+   "Bwd_IAT_Total": 25.616113662719727,
+   "Max_Packet_Length": 121.2579574584961,
+   "Min_Packet_Length": 24.6580753326416,
+   "Flow_Packets_s": 2.376037359237671,
+   "Total_Fwd_Packets": 68.62644958496094,
+   "PSH_Flag_Count": 43.571533203125
+  },
+  "client_5": {
+   "Flow_IAT_Max": 23.178878784179688,
+   "Bwd_Packet_Length_Min": 524.01171875,
+   "Active_Min": 8.118650436401367,
+   "Init_Win_bytes_backward": 150.87191772460938,
+   "Bwd_Packets_s": 48.98881149291992,
+   "Packet_Length_Mean": 210.61685180664062,
+   "Fwd_Header_Length": 46.9173469543457,
+   "Fwd_IAT_Min": 3.332613229751587,
+   "Flow_Bytes_s": 7.567387580871582,
+   "Bwd_IAT_Total": 26.486629486083984,
+   "Max_Packet_Length": 123.62330627441406,
+   "Min_Packet_Length": 26.76590919494629,
+   "Flow_Packets_s": 2.269200086593628,
+   "Total_Fwd_Packets": 66.79204559326172,
+   "PSH_Flag_Count": 53.86881637573242
+  },
+  "client_6": {
+   "Flow_IAT_Max": 21.068828582763672,
+   "Bwd_Packet_Length_Min": 481.9585266113281,
+   "Active_Min": 7.9294114112854,
+   "Init_Win_bytes_backward": 144.0669708251953,
+   "Bwd_Packets_s": 45.04495620727539,
+   "Packet_Length_Mean": 217.8304901123047,
+   "Fwd_Header_Length": 50.686710357666016,
+   "Fwd_IAT_Min": 3.673999309539795,
+   "Flow_Bytes_s": 6.8086957931518555,
+   "Bwd_IAT_Total": 22.500450134277344,
+   "Max_Packet_Length": 112.03897857666016,
+   "Min_Packet_Length": 25.169456481933594,
+   "Flow_Packets_s": 2.1469109058380127,
+   "Total_Fwd_Packets": 62.696048736572266,
+   "PSH_Flag_Count": 48.41873550415039
+  },
+  "client_7": {
+   "Flow_IAT_Max": 20.968948364257812,
+   "Bwd_Packet_Length_Min": 525.3004150390625,
+   "Active_Min": 6.963779926300049,
+   "Init_Win_bytes_backward": 172.8864288330078,
+   "Bwd_Packets_s": 45.554542541503906,
+   "Packet_Length_Mean": 228.93411254882812,
+   "Fwd_Header_Length": 47.21630096435547,
+   "Fwd_IAT_Min": 3.687713861465454,
+   "Flow_Bytes_s": 9.134881019592285,
+   "Bwd_IAT_Total": 32.01863479614258,
+   "Max_Packet_Length": 129.79306030273438,
+   "Min_Packet_Length": 24.11652946472168,
+   "Flow_Packets_s": 2.399691581726074,
+   "Total_Fwd_Packets": 72.77176666259766,
+   "PSH_Flag_Count": 45.4962043762207
+  }
+ }
+}
