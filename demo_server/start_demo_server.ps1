@@ -1,10 +1,10 @@
 #!/usr/bin/env pwsh
 
-# FedXAI-IDS Demo Server Startup Script (PowerShell)
+# TrustMesh Demo Server Startup Script (PowerShell)
 
 Write-Host "`n" -ForegroundColor Green
 Write-Host "╔════════════════════════════════════════╗" -ForegroundColor Cyan
-Write-Host "║   FedXAI-IDS Demo Server Startup      ║" -ForegroundColor Cyan
+Write-Host "║   TrustMesh Demo Server Startup       ║" -ForegroundColor Cyan
 Write-Host "╚════════════════════════════════════════╝" -ForegroundColor Cyan
 Write-Host ""
 

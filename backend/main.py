@@ -1,7 +1,10 @@
 """
-FedXAI-IDS Backend API
-FastAPI server for Federated XGBoost Intrusion Detection System
-with SHAP Explainability
+TrustMesh Backend API
+TrustMesh — A Federated, Explainable AI-Powered Cybersecurity and Threat Intelligence Platform.
+Collaborative Intelligence. Explainable Security. Trusted Decisions.
+
+FastAPI server: federated XGBoost intrusion detection with ensemble explainability,
+risk-based alerting and incident management.
 """
 
 import os
@@ -10,6 +13,8 @@ import json
 import base64
 import warnings
 import traceback
+import time
+import threading
 
 warnings.filterwarnings("ignore")
 
@@ -30,23 +35,34 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from monitoring_manager import monitoring_manager
+from core import artifacts, aggregation, datasets as local_datasets, metrics as core_metrics
+from core import engine as core_engine
+import state
 
 # ============================================================
 # APP SETUP
 # ============================================================
 
 app = FastAPI(
-    title="FedXAI-IDS API",
-    description="Federated XGBoost Intrusion Detection System with Explainable AI",
-    version="1.0.0"
+    title="TrustMesh API",
+    description=("TrustMesh — A Federated, Explainable AI-Powered Cybersecurity and Threat Intelligence Platform. Collaborative Intelligence. Explainable Security. Trusted Decisions. "
+                 "Federated XGBoost intrusion detection (probability-level ensemble aggregation), "
+                 "ensemble SHAP explanations, risk-based alerting, incident management and threat hunting. "
+                 "Local demonstration deployment: no authentication."),
+    version="2.0.0"
 )
 
+# LOCAL DEMONSTRATION DEPLOYMENT: there is no authentication. The UI reaches the API through the
+# Vite proxy (same origin); cross-origin access is limited to the local UI origins. Override with
+# FEDXAI_CORS_ORIGINS (comma-separated) only for trusted local setups.
+CORS_ORIGINS = [o.strip() for o in os.environ.get(
+    "FEDXAI_CORS_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Content-Type"],
 )
 
 # ============================================================
@@ -62,6 +78,18 @@ VIZ_DIR = os.path.join(STATIC_DIR, "visualizations")
 os.makedirs(MODELS_DIR, exist_ok=True)
 os.makedirs(VIZ_DIR, exist_ok=True)
 
+# Routers (SOC, Trust Center, Research, monitoring event ingestion)
+from routers import soc as soc_router, trust as trust_router, research as research_router  # noqa: E402
+from routers import monitoring_events as monitoring_events_router  # noqa: E402
+app.include_router(soc_router.router)
+app.include_router(trust_router.router)
+app.include_router(research_router.router)
+app.include_router(monitoring_events_router.router)
+from routers import scenarios as scenarios_router, hunt as hunt_router, observatory as observatory_router  # noqa: E402
+app.include_router(scenarios_router.router)
+app.include_router(hunt_router.router)
+app.include_router(observatory_router.router)
+
 # Mount static files
 if os.path.isdir(STATIC_DIR):
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
@@ -75,205 +103,127 @@ agg_weights = None
 label_encoder = None
 feature_columns = None
 shap_explainer = None
-NUM_CLIENTS = 8
+model_bundle = None
+NUM_CLIENTS = artifacts.NUM_CLIENTS
 
 # ============================================================
 # LOAD MODELS
 # ============================================================
 
 def load_models():
-    global client_models, agg_weights, label_encoder, feature_columns, shap_explainer
+    """Load the frozen client models (read-only) and validate them."""
+    global client_models, agg_weights, label_encoder, feature_columns, shap_explainer, model_bundle
 
     try:
-        # Load client models
-        client_models = []
-        for i in range(NUM_CLIENTS):
-            model_path = os.path.join(MODELS_DIR, f"federated_xgb_client_{i}.joblib")
-            if os.path.exists(model_path):
-                client_models.append(joblib.load(model_path))
-
-        if len(client_models) == 0:
-            print("WARNING: No client models found in models/ directory!")
-            print(f"Looking in: {MODELS_DIR}")
-            return False
-
-        # Load aggregation weights
-        weights_path = os.path.join(MODELS_DIR, "aggregation_weights.joblib")
-        if os.path.exists(weights_path):
-            agg_weights = joblib.load(weights_path)
-        else:
-            # Equal weights if file not found
-            agg_weights = np.ones(len(client_models)) / len(client_models)
-
-        # Load label encoder
-        encoder_path = os.path.join(MODELS_DIR, "label_encoder.joblib")
-        if os.path.exists(encoder_path):
-            label_encoder = joblib.load(encoder_path)
-        else:
-            print("WARNING: label_encoder.joblib not found!")
-            return False
-
-        # Load feature columns
-        features_path = os.path.join(MODELS_DIR, "feature_columns.joblib")
-        if os.path.exists(features_path):
-            feature_columns = joblib.load(features_path)
-        else:
-            print("WARNING: feature_columns.joblib not found!")
-            return False
-
-        # Create SHAP explainer from best model (first one as fallback)
-        shap_explainer = shap.Explainer(client_models[0])
-
-        print(f"Loaded {len(client_models)} federated models successfully!")
-        print(f"Classes: {list(label_encoder.classes_)}")
-        print(f"Features: {feature_columns}")
-        return True
+        bundle = artifacts.load_bundle()
     except Exception as e:
         print(f"Error loading models: {e}")
         traceback.print_exc()
+        client_models = []
         return False
 
+    model_bundle = bundle
+    client_models = bundle.models
+    agg_weights = bundle.weights
+    label_encoder = bundle.label_encoder
+    feature_columns = bundle.features
+
+    # Single shared prediction pipeline (ensemble prediction + ensemble explanation + alerts)
+    state.engine = core_engine.Engine(bundle)
+    shap_explainer = state.engine.explainer
+
+    failed = [c for c in bundle.checks if not c["passed"]]
+    print(f"Loaded {len(client_models)} federated models. Weights: {bundle.weights_source}")
+    print(f"Classes: {bundle.classes}")
+    if failed:
+        print("WARNING: artifact validation failures:", failed)
+    return True
+
 # ============================================================
-# FEDERATED PREDICTION
+# FEDERATED PREDICTION  (probability-level ensemble, NOT FedAvg)
 # ============================================================
 
-def federated_predict_proba(X_input):
-    """Weighted average prediction from all federated clients"""
-    total = None
-    for model, weight in zip(client_models, agg_weights):
-        probs = model.predict_proba(X_input)
-        if total is None:
-            total = weight * probs
-        else:
-            total += weight * probs
-    return total
+def federated_predict_proba(X_input, strategy=aggregation.DEFAULT_STRATEGY, active=None):
+    """Aggregate client class probabilities. Default reproduces the original weighted soft vote."""
+    P = aggregation.client_probabilities(client_models, X_input)
+    return aggregation.aggregate(P, strategy, agg_weights, active=active)
 
 # ============================================================
 # HUMAN READABLE EXPLANATION
 # ============================================================
 
 def explain_attack(sample_row):
-    """Generate human-readable reasons for the prediction"""
+    """Rule-of-thumb traffic indicators (static thresholds, NOT model explanations).
+    Kept for analyst context; the model explanation is the ensemble SHAP result."""
     reasons = []
-
-    feature_values = {}
-    for col in feature_columns:
-        if col in sample_row.index:
-            feature_values[col] = float(sample_row[col])
-
-    if feature_values.get("Flow_IAT_Max", 0) > 10000:
-        reasons.append("Long packet inactivity intervals detected — may indicate slow attack patterns")
-    if feature_values.get("Flow_Bytes_s", 0) > 100000:
-        reasons.append("Extremely high traffic rate — characteristic of volumetric attacks")
-    if feature_values.get("Flow_Packets_s", 0) > 5000:
-        reasons.append("Abnormally high packet frequency — possible flooding behavior")
-    if feature_values.get("Packet_Length_Mean", 0) > 1000:
-        reasons.append("Large average packet payload — potential data exfiltration")
-    if feature_values.get("Bwd_Packets_s", 0) > 1000:
-        reasons.append("High backward traffic intensity — unusual response patterns")
-    if feature_values.get("PSH_Flag_Count", 0) > 5:
-        reasons.append("Suspicious push flag activity — possible exploit delivery")
-    if feature_values.get("Total_Fwd_Packets", 0) > 1000:
-        reasons.append("High forward packet count — scanning or brute force indicator")
-    if feature_values.get("Bwd_Packet_Length_Min", 0) == 0:
-        reasons.append("Zero-length backward packets — reconnaissance signature")
-
-    if len(reasons) == 0:
-        reasons.append("Traffic appears relatively normal but matched known attack signatures")
-
+    fv = {col: float(sample_row[col]) for col in feature_columns if col in sample_row.index}
+    if fv.get("Flow_IAT_Max", 0) > 10000:
+        reasons.append("Long inter-arrival gaps (Flow_IAT_Max > 10 ms)")
+    if fv.get("Flow_Bytes_s", 0) > 100000:
+        reasons.append("High byte rate (Flow_Bytes_s > 100 kB/s)")
+    if fv.get("Flow_Packets_s", 0) > 5000:
+        reasons.append("High packet rate (Flow_Packets_s > 5000/s)")
+    if fv.get("Packet_Length_Mean", 0) > 1000:
+        reasons.append("Large mean packet length (> 1000 bytes)")
+    if fv.get("Bwd_Packets_s", 0) > 1000:
+        reasons.append("High backward packet rate (> 1000/s)")
+    if fv.get("PSH_Flag_Count", 0) > 5:
+        reasons.append("Many PSH flags (> 5)")
+    if fv.get("Total_Fwd_Packets", 0) > 1000:
+        reasons.append("High forward packet count (> 1000)")
     return reasons
 
 # ============================================================
-# SHAP GENERATION
+# SHAP PLOTS (rendered from the ENSEMBLE explanation, optional)
 # ============================================================
 
-def generate_shap_plots(sample_df, pred_class_idx):
-    """Generate SHAP waterfall and force plots as base64 images"""
-    plots = {}
+_plot_lock = threading.Lock()  # pyplot is not thread-safe
 
+
+def generate_shap_plots(explanation, include_images=False):
+    """Legacy-compatible shap_plots payload built from the ensemble explanation."""
+    plots = {"top_features": explanation["contributions"][:10],
+             "source": "ensemble explanation (see `explanation`)"}
+    if not include_images:
+        return plots
     try:
-        # Get SHAP values
-        shap_values_obj = shap_explainer(sample_df)
-
-        # Create waterfall plot
-        single_explanation = shap.Explanation(
-            values=shap_values_obj.values[0, :, pred_class_idx],
-            base_values=shap_values_obj.base_values[0, pred_class_idx],
-            data=sample_df.values[0],
-            feature_names=sample_df.columns.tolist()
-        )
-
-        # Waterfall Plot
-        fig_waterfall = plt.figure(figsize=(12, 8))
-        shap.plots.waterfall(single_explanation, max_display=15, show=False)
-        plt.tight_layout()
-
-        buf = io.BytesIO()
-        fig_waterfall.savefig(buf, format="png", dpi=120, bbox_inches="tight",
-                             facecolor="#0a0a1a", edgecolor="none")
+        contrib = explanation["contributions"]
+        names = [c["feature"] for c in contrib][::-1]
+        vals = [c["shap_value"] for c in contrib][::-1]
+        with _plot_lock:
+            fig = plt.figure(figsize=(10, 6))
+            plt.barh(names, vals, color=["#F87171" if v > 0 else "#22D3EE" for v in vals])
+            plt.title(f"Ensemble SHAP: {explanation['predicted_class']} probability", color="#F1F5F9")
+            plt.xlabel("Contribution to class probability", color="#94A3B8")
+            ax = plt.gca(); ax.set_facecolor("#0B1220"); fig.patch.set_facecolor("#0B1220")
+            ax.tick_params(colors="#94A3B8")
+            buf = io.BytesIO()
+            fig.savefig(buf, format="png", dpi=110, bbox_inches="tight", facecolor="#0B1220")
+            plt.close(fig)
         buf.seek(0)
-        plots["waterfall"] = base64.b64encode(buf.read()).decode("utf-8")
-        plt.close(fig_waterfall)
-
-        # Force Plot (as bar chart of SHAP values)
-        fig_bar = plt.figure(figsize=(12, 6))
-        shap_vals = shap_values_obj.values[0, :, pred_class_idx]
-        feature_names = sample_df.columns.tolist()
-
-        sorted_idx = np.argsort(np.abs(shap_vals))[::-1]
-        sorted_vals = shap_vals[sorted_idx]
-        sorted_names = [feature_names[i] for i in sorted_idx]
-
-        colors = ["#ef4444" if v > 0 else "#3b82f6" for v in sorted_vals]
-        plt.barh(range(len(sorted_vals)), sorted_vals, color=colors)
-        plt.yticks(range(len(sorted_names)), sorted_names)
-        plt.xlabel("SHAP Value (impact on model output)", color="white")
-        plt.title("Feature Contributions to Prediction", color="white", fontsize=14)
-        plt.gca().invert_yaxis()
-        plt.gca().set_facecolor("#0a0a1a")
-        fig_bar.patch.set_facecolor("#0a0a1a")
-        plt.gca().tick_params(colors="white")
-        plt.gca().xaxis.label.set_color("white")
-        plt.gca().spines['bottom'].set_color('#333')
-        plt.gca().spines['left'].set_color('#333')
-        plt.gca().spines['top'].set_visible(False)
-        plt.gca().spines['right'].set_visible(False)
-        plt.tight_layout()
-
-        buf2 = io.BytesIO()
-        fig_bar.savefig(buf2, format="png", dpi=120, bbox_inches="tight",
-                        facecolor="#0a0a1a", edgecolor="none")
-        buf2.seek(0)
-        plots["force"] = base64.b64encode(buf2.read()).decode("utf-8")
-        plt.close(fig_bar)
-
-        # Top contributing features
-        top_features = []
-        for idx in sorted_idx[:10]:
-            top_features.append({
-                "feature": feature_names[idx],
-                "value": float(sample_df.values[0][idx]),
-                "shap_value": float(shap_vals[idx]),
-                "direction": "increases" if shap_vals[idx] > 0 else "decreases"
-            })
-        plots["top_features"] = top_features
-
+        plots["force"] = base64.b64encode(buf.read()).decode("utf-8")
     except Exception as e:
-        print(f"SHAP error: {e}")
-        traceback.print_exc()
         plots["error"] = str(e)
-
     return plots
 
 # ============================================================
 # PYDANTIC MODELS
 # ============================================================
 
-class FeatureInput(BaseModel):
+class PredictOptions(BaseModel):
+    strategy: str = aggregation.DEFAULT_STRATEGY
+    active_clients: Optional[List[int]] = None  # None = all clients available
+    explain: bool = True                         # ensemble SHAP explanation
+    client_explanations: bool = False            # per-client TreeSHAP (log-odds)
+    include_plots: bool = False                  # legacy base64 PNG plot
+    record_alert: bool = True                    # create an alert for non-normal predictions
+    source: str = "manual"                       # manual | csv_upload (what-if: set record_alert=False)
+
+class FeatureInput(PredictOptions):
     """Input for prediction - list of feature values"""
     values: List[float]
 
-class TextInput(BaseModel):
+class TextInput(PredictOptions):
     """Input for prediction - raw text (comma or space separated)"""
     text: str
 
@@ -286,6 +236,12 @@ class PredictionResponse(BaseModel):
     shap_plots: Dict[str, Any]
     feature_values: Dict[str, float]
     status: str = "success"
+    aggregation: Optional[Dict[str, Any]] = None
+    client_predictions: Optional[List[Dict[str, Any]]] = None
+    explanation: Optional[Dict[str, Any]] = None
+    alert: Optional[Dict[str, Any]] = None
+    heuristic_indicators: Optional[List[str]] = None
+    timing_ms: Optional[Dict[str, float]] = None
 
 class VisualizationInfo(BaseModel):
     """Info about a visualization"""
@@ -305,6 +261,7 @@ class ModelStatusResponse(BaseModel):
     global_status: str
     num_clients: int
     models: List[ClientModelInfo]
+    weights_source: Optional[str] = None
 
 class UpdateWeightsRequest(BaseModel):
     weights: List[float]
@@ -404,30 +361,46 @@ VISUALIZATION_DATA = [
         "filename": "shap_waterfall.png"
     },
     {
+        "name": "class_shap_ddos",
+        "title": "Class-wise SHAP: DDoS",
+        "description": "Pre-generated SHAP summary for the DDoS class.",
+        "inference": "Pre-generated by the original (unpublished) training run; not reproducible from this repository.",
+        "category": "Explainability (XAI)",
+        "filename": "class_shap_ddos.png"
+    },
+    {
         "name": "class_shap_dos",
-        "title": "Class-wise SHAP: DoS & DDoS",
-        "description": "SHAP summary for DoS & DDoS class predictions.",
-        "inference": "For DoS attacks, high Flow_Bytes_s and Flow_Packets_s are the strongest indicators.",
+        "title": "Class-wise SHAP: DoS",
+        "description": "Pre-generated SHAP summary for the DoS class.",
+        "inference": "Pre-generated by the original (unpublished) training run; not reproducible from this repository.",
         "category": "Explainability (XAI)",
         "filename": "class_shap_dos.png"
     },
     {
-        "name": "class_shap_probe",
+        "name": "class_shap_port_scanning",
         "title": "Class-wise SHAP: Port Scanning",
-        "description": "SHAP summary for Port Scanning predictions.",
-        "inference": "Port Scanning attacks are identified by low Bwd_Packet_Length_Min.",
+        "description": "Pre-generated SHAP summary for the Port Scanning class.",
+        "inference": "Pre-generated by the original (unpublished) training run; not reproducible from this repository.",
         "category": "Explainability (XAI)",
-        "filename": "class_shap_probe.png"
+        "filename": "class_shap_port_scanning.png"
     },
     {
-        "name": "class_shap_unauth",
+        "name": "class_shap_normal_traffic",
         "title": "Class-wise SHAP: Normal Traffic",
-        "description": "SHAP summary for Normal Traffic predictions.",
-        "inference": "Normal Traffic is characterized by moderate flow rates.",
+        "description": "Pre-generated SHAP summary for the Normal Traffic class.",
+        "inference": "Pre-generated by the original (unpublished) training run; not reproducible from this repository.",
         "category": "Explainability (XAI)",
-        "filename": "class_shap_unauth.png"
+        "filename": "class_shap_normal_traffic.png"
     }
 ]
+
+# Every static figure above was produced by the original training run, whose code is
+# not in this repository. They are displayed as historical artefacts only.
+VISUALIZATION_PROVENANCE = (
+    "Static figures were generated by the original training notebook run that produced the "
+    "deployed 4-class models. That training code is not in this repository, so these figures "
+    "cannot be regenerated or independently verified here."
+)
 
 # ============================================================
 # STARTUP EVENT
@@ -469,11 +442,14 @@ async def get_models_status():
         ))
         
     global_status = "healthy" if len(client_models) > 0 else "error: no models loaded"
-    
+    if model_bundle is not None and not model_bundle.valid:
+        global_status = "degraded: artifact validation failed"
+
     return ModelStatusResponse(
         global_status=global_status,
         num_clients=len(client_models),
-        models=models_info
+        models=models_info,
+        weights_source=model_bundle.weights_source if model_bundle else None,
     )
 
 @app.post("/api/models/reload")
@@ -486,24 +462,221 @@ async def reload_models():
 
 @app.post("/api/models/weights")
 async def update_weights(req: UpdateWeightsRequest):
+    """Update aggregation weights. Weights are validated and normalised to sum to 1.
+    The original aggregation_weights.joblib is never modified; save_to_disk writes an
+    override file in backend/data/."""
     global agg_weights, client_models
-    
-    if len(req.weights) != len(client_models):
-        raise HTTPException(
-            status_code=400, 
-            detail=f"Expected {len(client_models)} weights, got {len(req.weights)}"
-        )
-        
-    agg_weights = np.array(req.weights)
-    
+
+    try:
+        new_weights = artifacts.validate_weights(req.weights, len(client_models))
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    agg_weights = new_weights
+    if model_bundle is not None:
+        model_bundle.weights = new_weights
+        model_bundle.weights_source = "runtime (in-memory, not persisted)"
+
+    saved_path = None
     if req.save_to_disk:
-        weights_path = os.path.join(MODELS_DIR, "aggregation_weights.joblib")
         try:
-            joblib.dump(agg_weights, weights_path)
+            saved_path = artifacts.save_weights_override(new_weights)
+            if model_bundle is not None:
+                model_bundle.weights_source = "override (data/aggregation_weights_override.json)"
         except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Failed to save weights to disk: {str(e)}")
-            
-    return {"status": "success", "message": "Weights updated successfully."}
+            raise HTTPException(status_code=500, detail=f"Failed to save weights override: {str(e)}")
+
+    return {
+        "status": "success",
+        "message": "Weights updated successfully (normalised to sum to 1).",
+        "weights": [float(w) for w in new_weights],
+        "saved_override": saved_path is not None,
+    }
+
+@app.delete("/api/models/weights")
+async def reset_weights():
+    """Restore the original stored aggregation weights and remove any override file."""
+    global agg_weights
+    removed = artifacts.clear_weights_override()
+    if model_bundle is not None:
+        model_bundle.weights = model_bundle.original_weights
+        model_bundle.weights_source = "original (aggregation_weights.joblib)"
+        agg_weights = model_bundle.original_weights
+    return {"status": "success", "override_removed": removed,
+            "weights": [float(w) for w in agg_weights]}
+
+@app.get("/api/models/validation")
+async def get_model_validation():
+    """Integrity and consistency checks of the frozen model artifacts."""
+    if model_bundle is None:
+        raise HTTPException(status_code=503, detail="Models not loaded")
+    return {
+        "valid": model_bundle.valid,
+        "checks": model_bundle.checks,
+        "weights_source": model_bundle.weights_source,
+        "original_weights": [float(w) for w in model_bundle.original_weights],
+        "current_weights": [float(w) for w in agg_weights],
+        "manifest_sha256": artifacts.manifest(),
+        "aggregation_note": "Probability-level ensemble aggregation (soft voting) of independently "
+                            "trained XGBoost clients. This is not FedAvg: no parameters are averaged.",
+    }
+
+# ============================================================
+# FEDERATION ANALYSIS ENDPOINTS
+# ============================================================
+
+_client_prob_cache: Dict[str, Any] = {}
+
+
+def _dataset_client_probs(name: str):
+    """Client probability tensor for a local labelled dataset (cached per process)."""
+    if len(client_models) == 0:
+        raise HTTPException(status_code=503, detail="Models not loaded")
+    if name not in local_datasets.DATASETS:
+        raise HTTPException(status_code=400, detail=f"Unknown dataset '{name}'. Options: {list(local_datasets.DATASETS)}")
+    if name not in _client_prob_cache:
+        data = local_datasets.load(name, feature_columns)
+        P = aggregation.client_probabilities(client_models, data.X)
+        classes = list(label_encoder.classes_)
+        y_idx = np.array([classes.index(l) for l in data.y])
+        _client_prob_cache[name] = (data, P, y_idx)
+    return _client_prob_cache[name]
+
+
+class EvaluateRequest(BaseModel):
+    dataset: str = "local_dataset"
+    strategy: str = aggregation.DEFAULT_STRATEGY
+    active_clients: Optional[List[int]] = None
+    dropout_rate: Optional[float] = None   # if set: random client dropout simulation
+    trials: int = 20
+    seed: int = 42
+
+
+@app.get("/api/federation/strategies")
+def get_strategies():
+    return {
+        "default": aggregation.DEFAULT_STRATEGY,
+        "strategies": [{"id": k, "description": v} for k, v in aggregation.STRATEGIES.items()],
+        "note": "All strategies aggregate client class probabilities (ensemble soft voting). None is FedAvg.",
+    }
+
+
+@app.get("/api/federation/datasets")
+def get_local_datasets():
+    out = []
+    for name, spec in local_datasets.DATASETS.items():
+        data = local_datasets.load(name, feature_columns) if feature_columns else None
+        counts = pd.Series(data.y).value_counts().to_dict() if data else {}
+        out.append({"id": name, "description": spec["description"],
+                    "n_rows": len(data.y) if data else None, "class_counts": counts})
+    return {"datasets": out}
+
+
+@app.post("/api/federation/evaluate")
+def evaluate_federation(req: EvaluateRequest):
+    """Evaluate an aggregation strategy on a local labelled dataset, optionally with
+    fixed client availability or simulated random dropout (frozen models; no retraining)."""
+    if req.strategy not in aggregation.STRATEGIES:
+        raise HTTPException(status_code=400, detail=f"Unknown strategy '{req.strategy}'")
+    data, P, y_idx = _dataset_client_probs(req.dataset)
+    classes = list(label_encoder.classes_)
+
+    if req.dropout_rate is not None:
+        if not 0.0 <= req.dropout_rate < 1.0:
+            raise HTTPException(status_code=400, detail="dropout_rate must be in [0, 1)")
+        if not 1 <= req.trials <= 500:
+            raise HTTPException(status_code=400, detail="trials must be in [1, 500]")
+        rng = np.random.default_rng(req.seed)
+        trials = []
+        for _ in range(req.trials):
+            mask = aggregation.simulate_availability(len(client_models), req.dropout_rate, rng)
+            m = core_metrics.classification_metrics(
+                aggregation.aggregate(P, req.strategy, agg_weights, active=mask), y_idx, classes)
+            trials.append({"active_clients": [int(i) for i in np.flatnonzero(mask)],
+                           "accuracy": m["accuracy"], "macro_f1": m["macro_f1"]})
+        acc = np.array([t["accuracy"] for t in trials])
+        f1 = np.array([t["macro_f1"] for t in trials])
+        return {
+            "dataset": req.dataset, "dataset_description": data.description,
+            "strategy": req.strategy, "dropout_rate": req.dropout_rate, "seed": req.seed,
+            "trials": trials,
+            "summary": {"accuracy_mean": float(acc.mean()), "accuracy_std": float(acc.std()),
+                        "macro_f1_mean": float(f1.mean()), "macro_f1_std": float(f1.std()),
+                        "mean_active_clients": float(np.mean([len(t["active_clients"]) for t in trials]))},
+        }
+
+    mask = _active_mask(req.active_clients)
+    t0 = time.perf_counter()
+    probs = aggregation.aggregate(P, req.strategy, agg_weights, active=mask)
+    agg_ms = (time.perf_counter() - t0) * 1000
+    result = core_metrics.classification_metrics(probs, y_idx, classes)
+    result.update({
+        "dataset": req.dataset, "dataset_description": data.description,
+        "strategy": req.strategy,
+        "active_clients": list(range(len(client_models))) if mask is None else [int(i) for i in np.flatnonzero(mask)],
+        "normalisation": aggregation.normalisation_report(probs),
+        "aggregation_time_ms": agg_ms,
+    })
+    return result
+
+
+@app.get("/api/federation/contributions")
+def get_client_contributions(dataset: str = "local_dataset", strategy: str = aggregation.DEFAULT_STRATEGY):
+    """Per-client contribution metrics (agreement, divergence, leave-one-out deltas)."""
+    if strategy not in aggregation.STRATEGIES:
+        raise HTTPException(status_code=400, detail=f"Unknown strategy '{strategy}'")
+    data, P, y_idx = _dataset_client_probs(dataset)
+    return {
+        "dataset": dataset, "dataset_description": data.description, "strategy": strategy,
+        "clients": core_metrics.client_contributions(P, y_idx, list(label_encoder.classes_), strategy, agg_weights),
+        "definitions": {
+            "agreement_with_ensemble": "Fraction of samples where client argmax equals ensemble argmax.",
+            "mean_js_divergence": "Mean Jensen-Shannon divergence (base 2) between client and ensemble probabilities.",
+            "loo_delta_accuracy": "Ensemble accuracy with all clients minus accuracy without this client.",
+            "loo_delta_macro_f1": "Same as above for macro-F1. Positive values mean the client helps.",
+        },
+    }
+
+
+@app.get("/api/system/info")
+def system_info():
+    """Versions, artifact integrity and runtime configuration for the System Information page."""
+    import platform, sys
+    import sklearn, xgboost, fastapi
+    from core import incidents as core_incidents
+    eng = state.engine
+    results_dir = os.path.join(artifacts.REPO_DIR, "experiments", "results")
+    return {
+        "app": {"name": "TrustMesh", "title": "TrustMesh — A Federated, Explainable AI-Powered Cybersecurity and Threat Intelligence Platform",
+                "tagline": "Collaborative Intelligence. Explainable Security. Trusted Decisions.", "api_version": app.version},
+        "runtime": {"python": platform.python_version(), "platform": platform.platform(),
+                    "machine": platform.machine()},
+        "libraries": {"numpy": np.__version__, "pandas": pd.__version__, "xgboost": xgboost.__version__,
+                      "scikit-learn": sklearn.__version__, "shap": shap.__version__, "fastapi": fastapi.__version__},
+        "models": {
+            "loaded": eng is not None, "n_clients": len(client_models),
+            "classes": eng.classes if eng else [], "features": eng.features if eng else [],
+            "weights_source": model_bundle.weights_source if model_bundle else None,
+            "validation_passed": model_bundle.valid if model_bundle else False,
+            "manifest_sha256": artifacts.manifest(),
+            "provenance": "Deployed 4-class models were trained outside this repository (original training code "
+                          "not available). No verified test-set metric exists for them; see README.",
+            "serialization_warning": "Client models are pickles written by an older XGBoost version; "
+                                     "predictions are regression-tested against the recorded baseline.",
+        },
+        "aggregation": {"default": aggregation.DEFAULT_STRATEGY, "strategies": list(aggregation.STRATEGIES),
+                        "note": "Probability-level ensemble aggregation; not FedAvg."},
+        "explainability": {"method": "Permutation SHAP on the ensemble probability function",
+                           "background": eng.background_description if eng else None},
+        "storage": {"database": core_incidents.default_db_path(),
+                    "weights_override": artifacts.WEIGHTS_OVERRIDE_PATH},
+        "experiments": {"results_available": os.path.exists(os.path.join(results_dir, "summary.json"))},
+        "privacy": "No differential privacy mechanism is implemented; no formal privacy guarantee is claimed.",
+        "security": {"authentication": "none (local demonstration deployment)",
+                     "cors_origins": CORS_ORIGINS,
+                     "autonomous_response": "disabled: response actions are recommendations recorded after analyst approval",
+                     "deployment": "Bind to 127.0.0.1 only; not production-secured."},
+    }
 
 @app.get("/api/health")
 async def health_check():
@@ -535,55 +708,82 @@ async def get_visualizations():
             "available": os.path.exists(filepath),
             "url": f"/static/visualizations/{viz['filename']}"
         })
-    return {"visualizations": result}
+    return {"visualizations": result, "provenance": VISUALIZATION_PROVENANCE}
 
 @app.get("/api/visualizations/{filename}")
 async def get_visualization_image(filename: str):
     """Serve a specific visualization image"""
-    filepath = os.path.join(VIZ_DIR, filename)
+    filepath = os.path.join(VIZ_DIR, os.path.basename(filename))
     if not os.path.exists(filepath):
         raise HTTPException(status_code=404, detail=f"Visualization '{filename}' not found")
     return FileResponse(filepath, media_type="image/png")
 
-def _do_prediction(sample_df):
-    """Core prediction logic"""
-    if len(client_models) == 0:
+def _active_mask(active_clients):
+    """Translate a list of available client ids into a boolean mask (None = all)."""
+    if active_clients is None:
+        return None
+    ids = set(active_clients)
+    bad = [i for i in ids if not 0 <= i < len(client_models)]
+    if bad:
+        raise HTTPException(status_code=400, detail=f"Invalid client ids: {sorted(bad)}")
+    if not ids:
+        raise HTTPException(status_code=400, detail="active_clients must contain at least one client")
+    return np.array([i in ids for i in range(len(client_models))])
+
+
+def _do_prediction(sample_df, opts: "PredictOptions" = None):
+    """Core prediction logic: one pipeline for prediction, explanation and alerting."""
+    opts = opts or PredictOptions()
+    if len(client_models) == 0 or state.engine is None:
         raise HTTPException(status_code=503, detail="Models not loaded. Please place model files in the models/ directory.")
+    if opts.strategy not in aggregation.STRATEGIES:
+        raise HTTPException(status_code=400, detail=f"Unknown strategy '{opts.strategy}'. Options: {list(aggregation.STRATEGIES)}")
+    if not np.all(np.isfinite(sample_df.values)):
+        raise HTTPException(status_code=400, detail="Feature values must be finite numbers")
+    if opts.source not in ("manual", "csv_upload"):
+        raise HTTPException(status_code=400, detail="source must be 'manual' or 'csv_upload' for this endpoint")
 
-    # Run federated prediction
-    probs = federated_predict_proba(sample_df)
-    pred_idx = int(np.argmax(probs, axis=1)[0])
-    pred_label = label_encoder.inverse_transform([pred_idx])[0]
-    confidence = float(np.max(probs))
-
-    # Class probabilities
-    class_probs = {}
-    for i, cls in enumerate(label_encoder.classes_):
-        class_probs[cls] = float(probs[0][i])
-
-    # Human readable reasons
-    sample_row = sample_df.iloc[0]
-    reasons = explain_attack(sample_row)
-
-    # SHAP analysis
-    shap_plots = generate_shap_plots(sample_df, pred_idx)
-
-    # Feature values
-    feat_vals = {}
-    for col in feature_columns:
-        feat_vals[col] = float(sample_df[col].values[0])
+    mask = _active_mask(opts.active_clients)
+    pred = state.engine.predict(sample_df, opts.strategy, mask, explain=opts.explain,
+                                client_explanations=opts.client_explanations and opts.explain)
+    expl = pred.get("explanation")
+    alert = None
+    # Recurrence is counted per identical feature vector (resubmitting the same flow), never across
+    # unrelated submissions.
+    import hashlib
+    digest = hashlib.sha1(np.asarray(sample_df.values, dtype=float).tobytes()).hexdigest()[:12]
+    flow_key = f"{opts.source}:{digest}"
+    if opts.record_alert:
+        alert = state.engine.record_alert(pred, opts.source, flow_key=flow_key,
+                                          flow_info="Analyst-submitted flow features")
+    if opts.record_alert:  # analysis-only calls (record_alert=False) are not logged as monitored events
+        state.engine.store.record_event({
+            "source": opts.source, "simulated": False, "flow_key": flow_key,
+            "predicted_class": pred["predicted_class"], "confidence": pred["confidence"],
+            "client_agreement": pred["aggregation"]["client_agreement"],
+            "mean_js_divergence": pred["aggregation"]["mean_js_divergence"],
+            "active_clients": pred["aggregation"]["active_clients"], "strategy": opts.strategy,
+            "features": pred["feature_values"], "probabilities": pred["class_probabilities"],
+            "prediction_ms": pred["timing_ms"]["prediction"], "explanation_ms": pred["timing_ms"].get("explanation"),
+            "alert_id": alert["id"] if alert else None})
 
     return PredictionResponse(
-        predicted_class=pred_label,
-        confidence=confidence,
-        class_probabilities=class_probs,
-        reasons=reasons,
-        shap_plots=shap_plots,
-        feature_values=feat_vals
+        predicted_class=pred["predicted_class"],
+        confidence=pred["confidence"],
+        class_probabilities=pred["class_probabilities"],
+        reasons=expl["reasons"] if expl else [],
+        shap_plots=generate_shap_plots(expl, opts.include_plots) if expl else {},
+        feature_values=pred["feature_values"],
+        aggregation=pred["aggregation"],
+        client_predictions=pred["client_predictions"],
+        explanation=expl,
+        alert=alert,
+        heuristic_indicators=explain_attack(sample_df.iloc[0]),
+        timing_ms=pred["timing_ms"],
     )
 
 @app.post("/api/predict", response_model=PredictionResponse)
-async def predict_from_values(input_data: FeatureInput):
+def predict_from_values(input_data: FeatureInput):
     """Predict from a list of feature values"""
     if feature_columns is None:
         raise HTTPException(status_code=503, detail="Models not loaded")
@@ -595,10 +795,10 @@ async def predict_from_values(input_data: FeatureInput):
         )
 
     sample_df = pd.DataFrame([input_data.values], columns=feature_columns)
-    return _do_prediction(sample_df)
+    return _do_prediction(sample_df, input_data)
 
 @app.post("/api/predict/text", response_model=PredictionResponse)
-async def predict_from_text(input_data: TextInput):
+def predict_from_text(input_data: TextInput):
     """Predict from comma or space separated text"""
     if feature_columns is None:
         raise HTTPException(status_code=503, detail="Models not loaded")
@@ -623,16 +823,20 @@ async def predict_from_text(input_data: TextInput):
         )
 
     sample_df = pd.DataFrame([values], columns=feature_columns)
-    return _do_prediction(sample_df)
+    return _do_prediction(sample_df, input_data)
 
 @app.post("/api/predict/file", response_model=PredictionResponse)
-async def predict_from_file(file: UploadFile = File(...)):
+def predict_from_file(file: UploadFile = File(...), strategy: str = aggregation.DEFAULT_STRATEGY,
+                      record_alert: bool = True):
     """Predict from uploaded text file"""
     if feature_columns is None:
         raise HTTPException(status_code=503, detail="Models not loaded")
 
-    content = await file.read()
-    text = content.decode("utf-8").strip()
+    content = file.file.read()
+    try:
+        text = content.decode("utf-8").strip()
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=400, detail="File must be UTF-8 text.")
 
     # Try comma-separated first, then space/tab
     if "," in text:
@@ -652,7 +856,7 @@ async def predict_from_file(file: UploadFile = File(...)):
         )
 
     sample_df = pd.DataFrame([values], columns=feature_columns)
-    return _do_prediction(sample_df)
+    return _do_prediction(sample_df, PredictOptions(strategy=strategy, record_alert=record_alert))
 
 # ============================================================
 # MONITORING ENDPOINTS
@@ -745,6 +949,8 @@ async def start_monitoring(interface: str):
             "interface": interface,
             "message": f"Monitoring started on {interface}"
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -770,6 +976,8 @@ async def stop_monitoring(session_id: str = None):
             "session_id": session_id,
             "message": "Monitoring stopped"
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -791,6 +999,8 @@ async def get_monitoring_status(session_id: str = None):
                 "active_session": active.session_id if active else None,
                 "total_sessions": len(sessions)
             }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -852,4 +1062,4 @@ async def get_monitoring_predictions(session_id: str = None, limit: int = 20):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)  # local demonstration only

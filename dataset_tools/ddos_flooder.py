@@ -32,7 +32,7 @@ def main():
     args = parser.parse_args()
     
     print("==================================================")
-    print("  DDoS Traffic Generator for FEDXAI-IDS Dataset   ")
+    print("  DDoS Traffic Generator for TrustMesh Dataset    ")
     print("==================================================")
     print(f"Target: {args.ip}:{args.port}")
     print(f"Threads: {args.threads}")

@@ -194,7 +194,7 @@ def server_error(error):
 
 if __name__ == '__main__':
     print("\n" + "="*50)
-    print("FedXAI-IDS Demo Server")
+    print("TrustMesh Demo Server")
     print("="*50)
     print("Server running on: http://127.0.0.1:5000")
     print("Use this to generate network traffic for monitoring")

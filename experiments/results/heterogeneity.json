@@ -1,0 +1,4904 @@
+[
+ {
+  "partition": "centralised",
+  "seed": 0,
+  "strategy": "n/a",
+  "n_samples": 390,
+  "accuracy": 0.7307692307692307,
+  "balanced_accuracy": 0.7501749720044792,
+  "macro_f1": 0.7390434624477178,
+  "weighted_f1": 0.7039228577690116,
+  "mcc": 0.6271412284019025,
+  "log_loss": 0.45369482395263055,
+  "brier": 0.3101499243769701,
+  "ece": 0.033150359911796386,
+  "mean_confidence": 0.7561475038528442,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6180904522613065,
+    "recall": 0.8092105263157895,
+    "f1": 0.7008547008547008,
+    "support": 152,
+    "false_positive_rate": 0.31932773109243695
+   },
+   "DoS": {
+    "precision": 0.3829787234042553,
+    "recall": 0.19148936170212766,
+    "f1": 0.2553191489361702,
+    "support": 94,
+    "false_positive_rate": 0.09797297297297297
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    123,
+    29,
+    0,
+    0
+   ],
+   [
+    76,
+    18,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 1.0,
+   "fraction_samples_with_dissent": 0.0,
+   "mean_js_divergence": 0.0,
+   "ensemble_error_rate": 0.2692307692307692,
+   "auroc_disagreement_flags_error": 0.5,
+   "auroc_low_confidence_flags_error": 0.7863157894736842
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 0,
+  "strategy": "local_only_mean",
+  "accuracy": 0.703525641025641,
+  "macro_f1": 0.7438036584094658,
+  "balanced_accuracy": 0.7469073698208286,
+  "mcc": 0.5866007207412577
+ },
+ {
+  "partition": "iid",
+  "seed": 0,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7333333333333333,
+  "balanced_accuracy": 0.7437010078387458,
+  "macro_f1": 0.7196704067321178,
+  "weighted_f1": 0.6877045348293596,
+  "mcc": 0.6402913454892484,
+  "log_loss": 0.46575203433207496,
+  "brier": 0.312555466008329,
+  "ece": 0.03398229173464734,
+  "mean_confidence": 0.742069787106863,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6111111111111112,
+    "recall": 0.868421052631579,
+    "f1": 0.717391304347826,
+    "support": 152,
+    "false_positive_rate": 0.35294117647058826
+   },
+   "DoS": {
+    "precision": 0.3333333333333333,
+    "recall": 0.10638297872340426,
+    "f1": 0.16129032258064516,
+    "support": 94,
+    "false_positive_rate": 0.06756756756756757
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    132,
+    20,
+    0,
+    0
+   ],
+   [
+    84,
+    10,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7977564102564103,
+   "fraction_samples_with_dissent": 0.5923076923076923,
+   "mean_js_divergence": 0.03175595477656119,
+   "ensemble_error_rate": 0.26666666666666666,
+   "auroc_disagreement_flags_error": 0.7439147391070469,
+   "auroc_low_confidence_flags_error": 0.7709790209790209
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 0,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.7333333333333333,
+  "balanced_accuracy": 0.7437010078387458,
+  "macro_f1": 0.7196704067321178,
+  "weighted_f1": 0.6877045348293596,
+  "mcc": 0.6402913454892484,
+  "log_loss": 0.4657580361438867,
+  "brier": 0.31255691820660564,
+  "ece": 0.036556391914685564,
+  "mean_confidence": 0.7420005798339844,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6111111111111112,
+    "recall": 0.868421052631579,
+    "f1": 0.717391304347826,
+    "support": 152,
+    "false_positive_rate": 0.35294117647058826
+   },
+   "DoS": {
+    "precision": 0.3333333333333333,
+    "recall": 0.10638297872340426,
+    "f1": 0.16129032258064516,
+    "support": 94,
+    "false_positive_rate": 0.06756756756756757
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    132,
+    20,
+    0,
+    0
+   ],
+   [
+    84,
+    10,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7977564102564103,
+   "fraction_samples_with_dissent": 0.5923076923076923,
+   "mean_js_divergence": 0.03175750747323036,
+   "ensemble_error_rate": 0.26666666666666666,
+   "auroc_disagreement_flags_error": 0.7439147391070469,
+   "auroc_low_confidence_flags_error": 0.7710798816568047
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 0,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.7256410256410256,
+  "balanced_accuracy": 0.7438409854423292,
+  "macro_f1": 0.7293924128713889,
+  "weighted_f1": 0.6942816848687107,
+  "mcc": 0.6213094408420915,
+  "log_loss": 0.4794491998134897,
+  "brier": 0.32413690541004575,
+  "ece": 0.052746165104401437,
+  "mean_confidence": 0.7638716697692871,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6108374384236454,
+    "recall": 0.8157894736842105,
+    "f1": 0.6985915492957746,
+    "support": 152,
+    "false_positive_rate": 0.3319327731092437
+   },
+   "DoS": {
+    "precision": 0.3488372093023256,
+    "recall": 0.1595744680851064,
+    "f1": 0.21897810218978103,
+    "support": 94,
+    "false_positive_rate": 0.0945945945945946
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    124,
+    28,
+    0,
+    0
+   ],
+   [
+    79,
+    15,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.805448717948718,
+   "fraction_samples_with_dissent": 0.5923076923076923,
+   "mean_js_divergence": 0.033286988735198975,
+   "ensemble_error_rate": 0.2743589743589744,
+   "auroc_disagreement_flags_error": 0.7544004491265149,
+   "auroc_low_confidence_flags_error": 0.7727617978270203
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 0,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.7282051282051282,
+  "balanced_accuracy": 0.7424412094064949,
+  "macro_f1": 0.7229494262643434,
+  "weighted_f1": 0.68934758682315,
+  "mcc": 0.6287364056076579,
+  "log_loss": 0.46796461912588433,
+  "brier": 0.3149046913530455,
+  "ece": 0.044059969828679005,
+  "mean_confidence": 0.7521952390670776,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6095238095238096,
+    "recall": 0.8421052631578947,
+    "f1": 0.7071823204419889,
+    "support": 152,
+    "false_positive_rate": 0.3445378151260504
+   },
+   "DoS": {
+    "precision": 0.3333333333333333,
+    "recall": 0.1276595744680851,
+    "f1": 0.18461538461538463,
+    "support": 94,
+    "false_positive_rate": 0.08108108108108109
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    128,
+    24,
+    0,
+    0
+   ],
+   [
+    82,
+    12,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8009615384615385,
+   "fraction_samples_with_dissent": 0.5923076923076923,
+   "mean_js_divergence": 0.03177270293235779,
+   "ensemble_error_rate": 0.2717948717948718,
+   "auroc_disagreement_flags_error": 0.7497342545841084,
+   "auroc_low_confidence_flags_error": 0.7817897953760299
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 0,
+  "strategy": "local_only_mean",
+  "accuracy": 0.7128205128205128,
+  "macro_f1": 0.7107657126691103,
+  "balanced_accuracy": 0.7518547032474804,
+  "mcc": 0.6463451337414741
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 0,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7538461538461538,
+  "balanced_accuracy": 0.7467105263157895,
+  "macro_f1": 0.6893939393939394,
+  "weighted_f1": 0.6644910644910644,
+  "mcc": 0.7019456835015336,
+  "log_loss": 0.4616004122636222,
+  "brier": 0.30842600734771336,
+  "ece": 0.06854451065920833,
+  "mean_confidence": 0.7674681925599098,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6147540983606558,
+    "recall": 0.9868421052631579,
+    "f1": 0.7575757575757576,
+    "support": 152,
+    "false_positive_rate": 0.3949579831932773
+   },
+   "DoS": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 94,
+    "false_positive_rate": 0.006756756756756757
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    150,
+    2,
+    0,
+    0
+   ],
+   [
+    94,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7948717948717948,
+   "fraction_samples_with_dissent": 0.6282051282051282,
+   "mean_js_divergence": 0.08034027513204617,
+   "ensemble_error_rate": 0.24615384615384617,
+   "auroc_disagreement_flags_error": 0.7640660430839001,
+   "auroc_low_confidence_flags_error": 0.7443664965986394
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 0,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.7512820512820513,
+  "balanced_accuracy": 0.746080627099664,
+  "macro_f1": 0.693345670444907,
+  "weighted_f1": 0.6676473088686828,
+  "mcc": 0.693534535040862,
+  "log_loss": 0.4612508947937152,
+  "brier": 0.3072075377351029,
+  "ece": 0.05916522236970753,
+  "mean_confidence": 0.7572181820869446,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6141078838174274,
+    "recall": 0.9736842105263158,
+    "f1": 0.7531806615776081,
+    "support": 152,
+    "false_positive_rate": 0.3907563025210084
+   },
+   "DoS": {
+    "precision": 0.2,
+    "recall": 0.010638297872340425,
+    "f1": 0.020202020202020204,
+    "support": 94,
+    "false_positive_rate": 0.013513513513513514
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    148,
+    4,
+    0,
+    0
+   ],
+   [
+    93,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7961538461538461,
+   "fraction_samples_with_dissent": 0.6282051282051282,
+   "mean_js_divergence": 0.08047331869602203,
+   "ensemble_error_rate": 0.24871794871794872,
+   "auroc_disagreement_flags_error": 0.7664403082227931,
+   "auroc_low_confidence_flags_error": 0.7534217655958622
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 0,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.7512820512820513,
+  "balanced_accuracy": 0.7501399776035834,
+  "macro_f1": 0.7103774729942954,
+  "weighted_f1": 0.6833049816227387,
+  "mcc": 0.683484017627674,
+  "log_loss": 0.5318032341460005,
+  "brier": 0.3478900872241752,
+  "ece": 0.10374563412788584,
+  "mean_confidence": 0.8338032960891724,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6180257510729614,
+    "recall": 0.9473684210526315,
+    "f1": 0.7480519480519481,
+    "support": 152,
+    "false_positive_rate": 0.3739495798319328
+   },
+   "DoS": {
+    "precision": 0.38461538461538464,
+    "recall": 0.05319148936170213,
+    "f1": 0.09345794392523364,
+    "support": 94,
+    "false_positive_rate": 0.02702702702702703
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    144,
+    8,
+    0,
+    0
+   ],
+   [
+    89,
+    5,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7974358974358975,
+   "fraction_samples_with_dissent": 0.6282051282051282,
+   "mean_js_divergence": 0.08485490828752518,
+   "ensemble_error_rate": 0.24871794871794872,
+   "auroc_disagreement_flags_error": 0.7688680904964639,
+   "auroc_low_confidence_flags_error": 0.745153231765244
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 0,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.7538461538461538,
+  "balanced_accuracy": 0.7487402015677491,
+  "macro_f1": 0.6987755102040816,
+  "weighted_f1": 0.6731679748822605,
+  "mcc": 0.6962862378625754,
+  "log_loss": 0.4717263289942191,
+  "brier": 0.3166452846141782,
+  "ece": 0.062175711148824475,
+  "mean_confidence": 0.7855689525604248,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6166666666666667,
+    "recall": 0.9736842105263158,
+    "f1": 0.7551020408163265,
+    "support": 152,
+    "false_positive_rate": 0.3865546218487395
+   },
+   "DoS": {
+    "precision": 0.3333333333333333,
+    "recall": 0.02127659574468085,
+    "f1": 0.04,
+    "support": 94,
+    "false_positive_rate": 0.013513513513513514
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    148,
+    4,
+    0,
+    0
+   ],
+   [
+    92,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7961538461538461,
+   "fraction_samples_with_dissent": 0.6282051282051282,
+   "mean_js_divergence": 0.07968491315841675,
+   "ensemble_error_rate": 0.24615384615384617,
+   "auroc_disagreement_flags_error": 0.7624716553287981,
+   "auroc_low_confidence_flags_error": 0.747732426303855
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 0,
+  "strategy": "local_only_mean",
+  "accuracy": 0.6525641025641026,
+  "macro_f1": 0.6107761285048423,
+  "balanced_accuracy": 0.6894684350503919,
+  "mcc": 0.599817493408863
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 0,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7589743589743589,
+  "balanced_accuracy": 0.7581187010078387,
+  "macro_f1": 0.7248453117563065,
+  "weighted_f1": 0.6981271433627454,
+  "mcc": 0.6921661710055694,
+  "log_loss": 0.5040107070168686,
+  "brier": 0.32473352753067175,
+  "ece": 0.09706546832597943,
+  "mean_confidence": 0.6655404996163585,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6260869565217392,
+    "recall": 0.9473684210526315,
+    "f1": 0.7539267015706806,
+    "support": 152,
+    "false_positive_rate": 0.36134453781512604
+   },
+   "DoS": {
+    "precision": 0.5,
+    "recall": 0.0851063829787234,
+    "f1": 0.14545454545454545,
+    "support": 94,
+    "false_positive_rate": 0.02702702702702703
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    144,
+    8,
+    0,
+    0
+   ],
+   [
+    86,
+    8,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.6439102564102565,
+   "fraction_samples_with_dissent": 0.7538461538461538,
+   "mean_js_divergence": 0.16507150644649055,
+   "ensemble_error_rate": 0.24102564102564103,
+   "auroc_disagreement_flags_error": 0.7531267970097757,
+   "auroc_low_confidence_flags_error": 0.7547081656124209
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 0,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.7025641025641025,
+  "balanced_accuracy": 0.779780235162374,
+  "macro_f1": 0.7642276422764227,
+  "weighted_f1": 0.7025641025641025,
+  "mcc": 0.6145434462444772,
+  "log_loss": 0.5313762154621191,
+  "brier": 0.3419211895060108,
+  "ece": 0.07848326227603812,
+  "mean_confidence": 0.6423462629318237,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6914893617021277,
+    "recall": 0.4276315789473684,
+    "f1": 0.5284552845528455,
+    "support": 152,
+    "false_positive_rate": 0.12184873949579832
+   },
+   "DoS": {
+    "precision": 0.4276315789473684,
+    "recall": 0.6914893617021277,
+    "f1": 0.5284552845528455,
+    "support": 94,
+    "false_positive_rate": 0.2939189189189189
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    65,
+    87,
+    0,
+    0
+   ],
+   [
+    29,
+    65,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.6836538461538462,
+   "fraction_samples_with_dissent": 0.7538461538461538,
+   "mean_js_divergence": 0.16143329441547394,
+   "ensemble_error_rate": 0.29743589743589743,
+   "auroc_disagreement_flags_error": 0.7667694437452807,
+   "auroc_low_confidence_flags_error": 0.7559463881198087
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 0,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.6871794871794872,
+  "balanced_accuracy": 0.7739711646136618,
+  "macro_f1": 0.7512267904509284,
+  "weighted_f1": 0.6819519825885874,
+  "mcc": 0.606128856115229,
+  "log_loss": 0.5431277742991463,
+  "brier": 0.3735343047013287,
+  "ece": 0.10006068142560812,
+  "mean_confidence": 0.764237105846405,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6875,
+    "recall": 0.3618421052631579,
+    "f1": 0.47413793103448276,
+    "support": 152,
+    "false_positive_rate": 0.10504201680672269
+   },
+   "DoS": {
+    "precision": 0.41566265060240964,
+    "recall": 0.7340425531914894,
+    "f1": 0.5307692307692308,
+    "support": 94,
+    "false_positive_rate": 0.3277027027027027
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    55,
+    97,
+    0,
+    0
+   ],
+   [
+    25,
+    69,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.6842948717948718,
+   "fraction_samples_with_dissent": 0.7538461538461538,
+   "mean_js_divergence": 0.17256282269954681,
+   "ensemble_error_rate": 0.3128205128205128,
+   "auroc_disagreement_flags_error": 0.7809212136041106,
+   "auroc_low_confidence_flags_error": 0.7541901149987765
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 0,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.7,
+  "balanced_accuracy": 0.7791503359462486,
+  "macro_f1": 0.7621597501115573,
+  "weighted_f1": 0.699092666964153,
+  "mcc": 0.6135896690041159,
+  "log_loss": 0.4981821345117612,
+  "brier": 0.3308364718918346,
+  "ece": 0.04664017986028622,
+  "mean_confidence": 0.6780337691307068,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6923076923076923,
+    "recall": 0.4144736842105263,
+    "f1": 0.5185185185185185,
+    "support": 152,
+    "false_positive_rate": 0.11764705882352941
+   },
+   "DoS": {
+    "precision": 0.4258064516129032,
+    "recall": 0.7021276595744681,
+    "f1": 0.5301204819277109,
+    "support": 94,
+    "false_positive_rate": 0.30067567567567566
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    63,
+    89,
+    0,
+    0
+   ],
+   [
+    28,
+    66,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.6836538461538462,
+   "fraction_samples_with_dissent": 0.7538461538461538,
+   "mean_js_divergence": 0.16057103872299194,
+   "ensemble_error_rate": 0.3,
+   "auroc_disagreement_flags_error": 0.7667887667887668,
+   "auroc_low_confidence_flags_error": 0.7530290222597915
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 0,
+  "strategy": "local_only_mean",
+  "accuracy": 0.3884615384615384,
+  "macro_f1": 0.29312282693493497,
+  "balanced_accuracy": 0.4367578270810004,
+  "mcc": 0.2882030373433434
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 0,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.6307692307692307,
+  "balanced_accuracy": 0.6731464632325495,
+  "macro_f1": 0.6672203644060527,
+  "weighted_f1": 0.6237595664538202,
+  "mcc": 0.5214138388935637,
+  "log_loss": 0.7537207970068435,
+  "brier": 0.43543615787722695,
+  "ece": 0.13466175656996837,
+  "mean_confidence": 0.5342574785805025,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6506024096385542,
+    "recall": 0.35526315789473684,
+    "f1": 0.4595744680851064,
+    "support": 152,
+    "false_positive_rate": 0.12184873949579832
+   },
+   "DoS": {
+    "precision": 0.3987730061349693,
+    "recall": 0.6914893617021277,
+    "f1": 0.5058365758754864,
+    "support": 94,
+    "false_positive_rate": 0.3310810810810811
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 0.6458333333333334,
+    "f1": 0.7848101265822784,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 0.8495575221238938,
+    "recall": 1.0,
+    "f1": 0.9186602870813397,
+    "support": 96,
+    "false_positive_rate": 0.05782312925170068
+   }
+  },
+  "confusion_matrix": [
+   [
+    54,
+    98,
+    0,
+    0
+   ],
+   [
+    29,
+    65,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    31,
+    17
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 0.9564102564102565,
+   "macro_f1": 0.9011568045545394,
+   "mcc": 0.9197825722806084
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.3541666666666667
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.4115384615384615,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.3541884975039467,
+   "ensemble_error_rate": 0.36923076923076925,
+   "auroc_disagreement_flags_error": 0.6316056910569106,
+   "auroc_low_confidence_flags_error": 0.7433660794941281
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 0,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.5820512820512821,
+  "balanced_accuracy": 0.7207446808510638,
+  "macro_f1": 0.5754405144694534,
+  "weighted_f1": 0.4693272652320884,
+  "mcc": 0.5588610188282703,
+  "log_loss": 1.0651730192777438,
+  "brier": 0.6109394266449728,
+  "ece": 0.17751893385862688,
+  "mean_confidence": 0.4595644772052765,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 152,
+    "false_positive_rate": 0.0
+   },
+   "DoS": {
+    "precision": 0.3824884792626728,
+    "recall": 0.8829787234042553,
+    "f1": 0.5337620578778135,
+    "support": 94,
+    "false_positive_rate": 0.4527027027027027
+   },
+   "Normal Traffic": {
+    "precision": 0.6233766233766234,
+    "recall": 1.0,
+    "f1": 0.768,
+    "support": 48,
+    "false_positive_rate": 0.0847953216374269
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    0,
+    134,
+    18,
+    0
+   ],
+   [
+    0,
+    83,
+    11,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 0.9256410256410257,
+   "macro_f1": 0.9017883369330454,
+   "mcc": 0.8782468621153545
+  },
+  "attack_detection": {
+   "attack_recall": 0.9152046783625731,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.4596153846153846,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.30852487683296204,
+   "ensemble_error_rate": 0.41794871794871796,
+   "auroc_disagreement_flags_error": 0.7252776951974271,
+   "auroc_low_confidence_flags_error": 0.728872192643442
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 0,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.6102564102564103,
+  "balanced_accuracy": 0.75,
+  "macro_f1": 0.6318901177951624,
+  "weighted_f1": 0.499960573551078,
+  "mcc": 0.6207390035530778,
+  "log_loss": 1.3060972911998248,
+  "brier": 0.6112393420832561,
+  "ece": 0.17007756279065056,
+  "mean_confidence": 0.775246798992157,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 152,
+    "false_positive_rate": 0.0
+   },
+   "DoS": {
+    "precision": 0.3868312757201646,
+    "recall": 1.0,
+    "f1": 0.5578635014836796,
+    "support": 94,
+    "false_positive_rate": 0.5033783783783784
+   },
+   "Normal Traffic": {
+    "precision": 0.9411764705882353,
+    "recall": 1.0,
+    "f1": 0.9696969696969697,
+    "support": 48,
+    "false_positive_rate": 0.008771929824561403
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    0,
+    149,
+    3,
+    0
+   ],
+   [
+    0,
+    94,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 0.9923076923076923,
+   "macro_f1": 0.9878540001239388,
+   "mcc": 0.9856302152937972
+  },
+  "attack_detection": {
+   "attack_recall": 0.9912280701754386,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.4519230769230769,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.34856152534484863,
+   "ensemble_error_rate": 0.38974358974358975,
+   "auroc_disagreement_flags_error": 0.6699745687748784,
+   "auroc_low_confidence_flags_error": 0.6894073418841221
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 0,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.5820512820512821,
+  "balanced_accuracy": 0.7207446808510638,
+  "macro_f1": 0.573280585072497,
+  "weighted_f1": 0.46867140113833794,
+  "mcc": 0.5580807409436902,
+  "log_loss": 1.0599485746943034,
+  "brier": 0.6065343914024439,
+  "ece": 0.18493754290617428,
+  "mean_confidence": 0.5470169186592102,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 152,
+    "false_positive_rate": 0.0
+   },
+   "DoS": {
+    "precision": 0.386046511627907,
+    "recall": 0.8829787234042553,
+    "f1": 0.5372168284789643,
+    "support": 94,
+    "false_positive_rate": 0.44594594594594594
+   },
+   "Normal Traffic": {
+    "precision": 0.6075949367088608,
+    "recall": 1.0,
+    "f1": 0.7559055118110236,
+    "support": 48,
+    "false_positive_rate": 0.09064327485380116
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    0,
+    132,
+    20,
+    0
+   ],
+   [
+    0,
+    83,
+    11,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 0.9205128205128205,
+   "macro_f1": 0.8962201308350556,
+   "mcc": 0.8710487128272102
+  },
+  "attack_detection": {
+   "attack_recall": 0.9093567251461988,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.4596153846153846,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.3072195053100586,
+   "ensemble_error_rate": 0.41794871794871796,
+   "auroc_disagreement_flags_error": 0.7228993810978082,
+   "auroc_low_confidence_flags_error": 0.7261965892813708
+  }
+ },
+ {
+  "partition": "centralised",
+  "seed": 1,
+  "strategy": "n/a",
+  "n_samples": 390,
+  "accuracy": 0.7307692307692307,
+  "balanced_accuracy": 0.7501749720044792,
+  "macro_f1": 0.7390434624477178,
+  "weighted_f1": 0.7039228577690116,
+  "mcc": 0.6271412284019025,
+  "log_loss": 0.45369482395263055,
+  "brier": 0.3101499243769701,
+  "ece": 0.033150359911796386,
+  "mean_confidence": 0.7561475038528442,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6180904522613065,
+    "recall": 0.8092105263157895,
+    "f1": 0.7008547008547008,
+    "support": 152,
+    "false_positive_rate": 0.31932773109243695
+   },
+   "DoS": {
+    "precision": 0.3829787234042553,
+    "recall": 0.19148936170212766,
+    "f1": 0.2553191489361702,
+    "support": 94,
+    "false_positive_rate": 0.09797297297297297
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    123,
+    29,
+    0,
+    0
+   ],
+   [
+    76,
+    18,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 1.0,
+   "fraction_samples_with_dissent": 0.0,
+   "mean_js_divergence": 0.0,
+   "ensemble_error_rate": 0.2692307692307692,
+   "auroc_disagreement_flags_error": 0.5,
+   "auroc_low_confidence_flags_error": 0.7863157894736842
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 1,
+  "strategy": "local_only_mean",
+  "accuracy": 0.716025641025641,
+  "macro_f1": 0.7481260692053218,
+  "balanced_accuracy": 0.7525152225643897,
+  "mcc": 0.6045638994148923
+ },
+ {
+  "partition": "iid",
+  "seed": 1,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7333333333333333,
+  "balanced_accuracy": 0.7365971444568868,
+  "macro_f1": 0.6955735364112328,
+  "weighted_f1": 0.6660130096779312,
+  "mcc": 0.6521482620438503,
+  "log_loss": 0.45284379633559746,
+  "brier": 0.30262447556264455,
+  "ece": 0.05660790953898016,
+  "mean_confidence": 0.751373705521852,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6043478260869565,
+    "recall": 0.9144736842105263,
+    "f1": 0.7277486910994765,
+    "support": 152,
+    "false_positive_rate": 0.38235294117647056
+   },
+   "DoS": {
+    "precision": 0.1875,
+    "recall": 0.031914893617021274,
+    "f1": 0.05454545454545454,
+    "support": 94,
+    "false_positive_rate": 0.04391891891891892
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    139,
+    13,
+    0,
+    0
+   ],
+   [
+    91,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8083333333333333,
+   "fraction_samples_with_dissent": 0.5948717948717949,
+   "mean_js_divergence": 0.033463068266671524,
+   "ensemble_error_rate": 0.26666666666666666,
+   "auroc_disagreement_flags_error": 0.7811323292092522,
+   "auroc_low_confidence_flags_error": 0.7985476062399139
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 1,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.7333333333333333,
+  "balanced_accuracy": 0.7365971444568868,
+  "macro_f1": 0.6955735364112328,
+  "weighted_f1": 0.6660130096779312,
+  "mcc": 0.6521482620438503,
+  "log_loss": 0.4528641615445033,
+  "brier": 0.30264899238227344,
+  "ece": 0.04994644438609101,
+  "mean_confidence": 0.7513308525085449,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6043478260869565,
+    "recall": 0.9144736842105263,
+    "f1": 0.7277486910994765,
+    "support": 152,
+    "false_positive_rate": 0.38235294117647056
+   },
+   "DoS": {
+    "precision": 0.1875,
+    "recall": 0.031914893617021274,
+    "f1": 0.05454545454545454,
+    "support": 94,
+    "false_positive_rate": 0.04391891891891892
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    139,
+    13,
+    0,
+    0
+   ],
+   [
+    91,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8083333333333333,
+   "fraction_samples_with_dissent": 0.5948717948717949,
+   "mean_js_divergence": 0.03346417099237442,
+   "ensemble_error_rate": 0.26666666666666666,
+   "auroc_disagreement_flags_error": 0.7811323292092522,
+   "auroc_low_confidence_flags_error": 0.7986484669176976
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 1,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.7538461538461538,
+  "balanced_accuracy": 0.7578737402015677,
+  "macro_f1": 0.7324390464968731,
+  "weighted_f1": 0.7038702075591406,
+  "mcc": 0.6762930707050713,
+  "log_loss": 0.4583407600911764,
+  "brier": 0.30820690259021666,
+  "ece": 0.06752372598036742,
+  "mean_confidence": 0.7769427299499512,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6261261261261262,
+    "recall": 0.9144736842105263,
+    "f1": 0.7433155080213903,
+    "support": 152,
+    "false_positive_rate": 0.3487394957983193
+   },
+   "DoS": {
+    "precision": 0.4583333333333333,
+    "recall": 0.11702127659574468,
+    "f1": 0.1864406779661017,
+    "support": 94,
+    "false_positive_rate": 0.04391891891891892
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    139,
+    13,
+    0,
+    0
+   ],
+   [
+    83,
+    11,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8128205128205128,
+   "fraction_samples_with_dissent": 0.5948717948717949,
+   "mean_js_divergence": 0.034850120544433594,
+   "ensemble_error_rate": 0.24615384615384617,
+   "auroc_disagreement_flags_error": 0.7484764739229025,
+   "auroc_low_confidence_flags_error": 0.7622236394557823
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 1,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.7410256410256411,
+  "balanced_accuracy": 0.7425461926091825,
+  "macro_f1": 0.7024217309028193,
+  "weighted_f1": 0.6738859786024852,
+  "mcc": 0.6651964166557288,
+  "log_loss": 0.4542647854114572,
+  "brier": 0.3048062418433221,
+  "ece": 0.05179034716043718,
+  "mean_confidence": 0.7625112533569336,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6103896103896104,
+    "recall": 0.9276315789473685,
+    "f1": 0.7362924281984334,
+    "support": 152,
+    "false_positive_rate": 0.37815126050420167
+   },
+   "DoS": {
+    "precision": 0.26666666666666666,
+    "recall": 0.0425531914893617,
+    "f1": 0.07339449541284404,
+    "support": 94,
+    "false_positive_rate": 0.037162162162162164
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    141,
+    11,
+    0,
+    0
+   ],
+   [
+    90,
+    4,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8096153846153846,
+   "fraction_samples_with_dissent": 0.5948717948717949,
+   "mean_js_divergence": 0.0334329716861248,
+   "ensemble_error_rate": 0.258974358974359,
+   "auroc_disagreement_flags_error": 0.7709411079516256,
+   "auroc_low_confidence_flags_error": 0.7841995272191579
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 1,
+  "strategy": "local_only_mean",
+  "accuracy": 0.6884615384615385,
+  "macro_f1": 0.7242555143344996,
+  "balanced_accuracy": 0.7543699258118701,
+  "mcc": 0.6080490465560695
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 1,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7384615384615385,
+  "balanced_accuracy": 0.7510498320268757,
+  "macro_f1": 0.7334041648958776,
+  "weighted_f1": 0.7010703193958613,
+  "mcc": 0.6440771962850219,
+  "log_loss": 0.47596619731247686,
+  "brier": 0.30461165001629925,
+  "ece": 0.04465519441649184,
+  "mean_confidence": 0.7026976539605564,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6190476190476191,
+    "recall": 0.8552631578947368,
+    "f1": 0.7182320441988951,
+    "support": 152,
+    "false_positive_rate": 0.33613445378151263
+   },
+   "DoS": {
+    "precision": 0.3888888888888889,
+    "recall": 0.14893617021276595,
+    "f1": 0.2153846153846154,
+    "support": 94,
+    "false_positive_rate": 0.07432432432432433
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    130,
+    22,
+    0,
+    0
+   ],
+   [
+    80,
+    14,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7166666666666667,
+   "fraction_samples_with_dissent": 0.6307692307692307,
+   "mean_js_divergence": 0.08847836488738543,
+   "ensemble_error_rate": 0.26153846153846155,
+   "auroc_disagreement_flags_error": 0.743225762527233,
+   "auroc_low_confidence_flags_error": 0.7899986383442266
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 1,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.7,
+  "balanced_accuracy": 0.7598684210526316,
+  "macro_f1": 0.757281880892547,
+  "weighted_f1": 0.7040731308292996,
+  "mcc": 0.5879276402432556,
+  "log_loss": 0.49445818562347155,
+  "brier": 0.32005591022034957,
+  "ece": 0.06276343220319505,
+  "mean_confidence": 0.6864684820175171,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6356589147286822,
+    "recall": 0.5394736842105263,
+    "f1": 0.5836298932384342,
+    "support": 152,
+    "false_positive_rate": 0.19747899159663865
+   },
+   "DoS": {
+    "precision": 0.4017094017094017,
+    "recall": 0.5,
+    "f1": 0.44549763033175355,
+    "support": 94,
+    "false_positive_rate": 0.23648648648648649
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    82,
+    70,
+    0,
+    0
+   ],
+   [
+    47,
+    47,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7487179487179487,
+   "fraction_samples_with_dissent": 0.6307692307692307,
+   "mean_js_divergence": 0.08533231914043427,
+   "ensemble_error_rate": 0.3,
+   "auroc_disagreement_flags_error": 0.7676966907736138,
+   "auroc_low_confidence_flags_error": 0.77530446761216
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 1,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.6641025641025641,
+  "balanced_accuracy": 0.7348124300111982,
+  "macro_f1": 0.7309612462640463,
+  "weighted_f1": 0.6687295595545583,
+  "mcc": 0.5432392900428464,
+  "log_loss": 0.5169689001037906,
+  "brier": 0.35335115802141637,
+  "ece": 0.11199506903306031,
+  "mean_confidence": 0.7607707977294922,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.5882352941176471,
+    "recall": 0.4605263157894737,
+    "f1": 0.5166051660516605,
+    "support": 152,
+    "false_positive_rate": 0.20588235294117646
+   },
+   "DoS": {
+    "precision": 0.3543307086614173,
+    "recall": 0.4787234042553192,
+    "f1": 0.4072398190045249,
+    "support": 94,
+    "false_positive_rate": 0.27702702702702703
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    70,
+    82,
+    0,
+    0
+   ],
+   [
+    49,
+    45,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7503205128205128,
+   "fraction_samples_with_dissent": 0.6307692307692307,
+   "mean_js_divergence": 0.09027658402919769,
+   "ensemble_error_rate": 0.33589743589743587,
+   "auroc_disagreement_flags_error": 0.810869757434643,
+   "auroc_low_confidence_flags_error": 0.8155854873412125
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 1,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.7025641025641025,
+  "balanced_accuracy": 0.7615131578947368,
+  "macro_f1": 0.7590678824721377,
+  "weighted_f1": 0.7065419686696283,
+  "mcc": 0.5910309042706765,
+  "log_loss": 0.48382727599296815,
+  "brier": 0.32231520970375593,
+  "ece": 0.06025179884372613,
+  "mean_confidence": 0.7132407426834106,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6384615384615384,
+    "recall": 0.5460526315789473,
+    "f1": 0.5886524822695035,
+    "support": 152,
+    "false_positive_rate": 0.19747899159663865
+   },
+   "DoS": {
+    "precision": 0.4051724137931034,
+    "recall": 0.5,
+    "f1": 0.44761904761904764,
+    "support": 94,
+    "false_positive_rate": 0.23310810810810811
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    83,
+    69,
+    0,
+    0
+   ],
+   [
+    47,
+    47,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7487179487179487,
+   "fraction_samples_with_dissent": 0.6307692307692307,
+   "mean_js_divergence": 0.0849987119436264,
+   "ensemble_error_rate": 0.29743589743589743,
+   "auroc_disagreement_flags_error": 0.7639063679838913,
+   "auroc_low_confidence_flags_error": 0.7701359174427385
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 1,
+  "strategy": "local_only_mean",
+  "accuracy": 0.6660256410256411,
+  "macro_f1": 0.6290207486545549,
+  "balanced_accuracy": 0.7140038843784995,
+  "mcc": 0.6108433918577085
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 1,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7538461538461538,
+  "balanced_accuracy": 0.7467105263157895,
+  "macro_f1": 0.6893939393939394,
+  "weighted_f1": 0.6644910644910644,
+  "mcc": 0.7019456835015336,
+  "log_loss": 0.5392800433244448,
+  "brier": 0.3372696802840115,
+  "ece": 0.10285589944242216,
+  "mean_confidence": 0.7049798293547234,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6147540983606558,
+    "recall": 0.9868421052631579,
+    "f1": 0.7575757575757576,
+    "support": 152,
+    "false_positive_rate": 0.3949579831932773
+   },
+   "DoS": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 94,
+    "false_positive_rate": 0.006756756756756757
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    150,
+    2,
+    0,
+    0
+   ],
+   [
+    94,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7266025641025641,
+   "fraction_samples_with_dissent": 0.8769230769230769,
+   "mean_js_divergence": 0.15815752371598266,
+   "ensemble_error_rate": 0.24615384615384617,
+   "auroc_disagreement_flags_error": 0.7514526643990931,
+   "auroc_low_confidence_flags_error": 0.723922902494331
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 1,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.7564102564102564,
+  "balanced_accuracy": 0.7534294512877939,
+  "macro_f1": 0.7124400147655962,
+  "weighted_f1": 0.6862556909068536,
+  "mcc": 0.6939354703597641,
+  "log_loss": 0.5263553731143474,
+  "brier": 0.32688552793175385,
+  "ece": 0.09491878549257914,
+  "mean_confidence": 0.6825035810470581,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6212765957446809,
+    "recall": 0.9605263157894737,
+    "f1": 0.7545219638242894,
+    "support": 152,
+    "false_positive_rate": 0.3739495798319328
+   },
+   "DoS": {
+    "precision": 0.45454545454545453,
+    "recall": 0.05319148936170213,
+    "f1": 0.09523809523809523,
+    "support": 94,
+    "false_positive_rate": 0.02027027027027027
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    146,
+    6,
+    0,
+    0
+   ],
+   [
+    89,
+    5,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7298076923076923,
+   "fraction_samples_with_dissent": 0.8769230769230769,
+   "mean_js_divergence": 0.15649259090423584,
+   "ensemble_error_rate": 0.24358974358974358,
+   "auroc_disagreement_flags_error": 0.7465120428189117,
+   "auroc_low_confidence_flags_error": 0.7331668153434434
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 1,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.7589743589743589,
+  "balanced_accuracy": 0.7550741881298992,
+  "macro_f1": 0.7134714512291832,
+  "weighted_f1": 0.68772748530877,
+  "mcc": 0.6992338852896475,
+  "log_loss": 0.630707172715129,
+  "brier": 0.38475652657472414,
+  "ece": 0.12775148420761795,
+  "mean_confidence": 0.8601612448692322,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6228813559322034,
+    "recall": 0.9671052631578947,
+    "f1": 0.7577319587628866,
+    "support": 152,
+    "false_positive_rate": 0.3739495798319328
+   },
+   "DoS": {
+    "precision": 0.5,
+    "recall": 0.05319148936170213,
+    "f1": 0.09615384615384616,
+    "support": 94,
+    "false_positive_rate": 0.016891891891891893
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    147,
+    5,
+    0,
+    0
+   ],
+   [
+    89,
+    5,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7301282051282051,
+   "fraction_samples_with_dissent": 0.8769230769230769,
+   "mean_js_divergence": 0.17326703667640686,
+   "ensemble_error_rate": 0.24102564102564103,
+   "auroc_disagreement_flags_error": 0.7406914893617021,
+   "auroc_low_confidence_flags_error": 0.64796578493387
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 1,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.7564102564102564,
+  "balanced_accuracy": 0.7534294512877939,
+  "macro_f1": 0.7124400147655962,
+  "weighted_f1": 0.6862556909068536,
+  "mcc": 0.6939354703597641,
+  "log_loss": 0.49633771725572073,
+  "brier": 0.31818033200241164,
+  "ece": 0.08892692877696112,
+  "mean_confidence": 0.7356719374656677,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6212765957446809,
+    "recall": 0.9605263157894737,
+    "f1": 0.7545219638242894,
+    "support": 152,
+    "false_positive_rate": 0.3739495798319328
+   },
+   "DoS": {
+    "precision": 0.45454545454545453,
+    "recall": 0.05319148936170213,
+    "f1": 0.09523809523809523,
+    "support": 94,
+    "false_positive_rate": 0.02027027027027027
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    146,
+    6,
+    0,
+    0
+   ],
+   [
+    89,
+    5,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7298076923076923,
+   "fraction_samples_with_dissent": 0.8769230769230769,
+   "mean_js_divergence": 0.15468676388263702,
+   "ensemble_error_rate": 0.24358974358974358,
+   "auroc_disagreement_flags_error": 0.7465477252453167,
+   "auroc_low_confidence_flags_error": 0.7346297948260482
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 1,
+  "strategy": "local_only_mean",
+  "accuracy": 0.38461538461538464,
+  "macro_f1": 0.27313562621524645,
+  "balanced_accuracy": 0.403817889137738,
+  "mcc": 0.20773705647107013
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 1,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.38974358974358975,
+  "balanced_accuracy": 0.25,
+  "macro_f1": 0.14022140221402213,
+  "weighted_f1": 0.21860157063109092,
+  "mcc": 0.0,
+  "log_loss": 0.9968921634093395,
+  "brier": 0.5854538555671562,
+  "ece": 0.1279750566642015,
+  "mean_confidence": 0.45209088832130506,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.38974358974358975,
+    "recall": 1.0,
+    "f1": 0.5608856088560885,
+    "support": 152,
+    "false_positive_rate": 1.0
+   },
+   "DoS": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 94,
+    "false_positive_rate": 0.0
+   },
+   "Normal Traffic": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    152,
+    0,
+    0,
+    0
+   ],
+   [
+    94,
+    0,
+    0,
+    0
+   ],
+   [
+    48,
+    0,
+    0,
+    0
+   ],
+   [
+    96,
+    0,
+    0,
+    0
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 0.6307692307692307,
+   "macro_f1": 0.2578616352201258,
+   "mcc": 0.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 1.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.3314102564102564,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.33743835624575036,
+   "ensemble_error_rate": 0.6102564102564103,
+   "auroc_disagreement_flags_error": 0.6583370190181337,
+   "auroc_low_confidence_flags_error": 0.7944493586908448
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 1,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.6564102564102564,
+  "balanced_accuracy": 0.7440859462486002,
+  "macro_f1": 0.7274801587301587,
+  "weighted_f1": 0.6542287342287342,
+  "mcc": 0.5550951268291214,
+  "log_loss": 0.9991314401993385,
+  "brier": 0.5813083309401371,
+  "ece": 0.2588661938905716,
+  "mean_confidence": 0.39754408597946167,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6022727272727273,
+    "recall": 0.34868421052631576,
+    "f1": 0.44166666666666665,
+    "support": 152,
+    "false_positive_rate": 0.14705882352941177
+   },
+   "DoS": {
+    "precision": 0.37341772151898733,
+    "recall": 0.6276595744680851,
+    "f1": 0.46825396825396826,
+    "support": 94,
+    "false_positive_rate": 0.3344594594594595
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    53,
+    99,
+    0,
+    0
+   ],
+   [
+    35,
+    59,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.4358974358974359,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.3299044072628021,
+   "ensemble_error_rate": 0.3435897435897436,
+   "auroc_disagreement_flags_error": 0.36625466417910446,
+   "auroc_low_confidence_flags_error": 0.38427005597014924
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 1,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.43333333333333335,
+  "balanced_accuracy": 0.4926511758118701,
+  "macro_f1": 0.4588226088770909,
+  "weighted_f1": 0.4069656133179844,
+  "mcc": 0.2455100196841846,
+  "log_loss": 0.9712658756436445,
+  "brier": 0.6073079961240004,
+  "ece": 0.158180979734812,
+  "mean_confidence": 0.5788687467575073,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6046511627906976,
+    "recall": 0.5131578947368421,
+    "f1": 0.5551601423487544,
+    "support": 152,
+    "false_positive_rate": 0.21428571428571427
+   },
+   "DoS": {
+    "precision": 0.20187793427230047,
+    "recall": 0.4574468085106383,
+    "f1": 0.28013029315960913,
+    "support": 94,
+    "false_positive_rate": 0.5743243243243243
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    78,
+    74,
+    0,
+    0
+   ],
+   [
+    51,
+    43,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    96,
+    0,
+    0
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 0.7538461538461538,
+   "macro_f1": 0.6122448979591837,
+   "mcc": 0.5504923043100894
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.4012820512820513,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.3533349335193634,
+   "ensemble_error_rate": 0.5666666666666667,
+   "auroc_disagreement_flags_error": 0.7435808187635546,
+   "auroc_low_confidence_flags_error": 0.7235668960346998
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 1,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.6564102564102564,
+  "balanced_accuracy": 0.7440859462486002,
+  "macro_f1": 0.7274801587301587,
+  "weighted_f1": 0.6542287342287342,
+  "mcc": 0.5550951268291214,
+  "log_loss": 0.8881269632241665,
+  "brier": 0.5315966717821875,
+  "ece": 0.19808984291859164,
+  "mean_confidence": 0.4602671265602112,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6022727272727273,
+    "recall": 0.34868421052631576,
+    "f1": 0.44166666666666665,
+    "support": 152,
+    "false_positive_rate": 0.14705882352941177
+   },
+   "DoS": {
+    "precision": 0.37341772151898733,
+    "recall": 0.6276595744680851,
+    "f1": 0.46825396825396826,
+    "support": 94,
+    "false_positive_rate": 0.3344594594594595
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    53,
+    99,
+    0,
+    0
+   ],
+   [
+    35,
+    59,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.4358974358974359,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.3297624886035919,
+   "ensemble_error_rate": 0.3435897435897436,
+   "auroc_disagreement_flags_error": 0.365117770522388,
+   "auroc_low_confidence_flags_error": 0.3921408582089552
+  }
+ },
+ {
+  "partition": "centralised",
+  "seed": 2,
+  "strategy": "n/a",
+  "n_samples": 390,
+  "accuracy": 0.7307692307692307,
+  "balanced_accuracy": 0.7501749720044792,
+  "macro_f1": 0.7390434624477178,
+  "weighted_f1": 0.7039228577690116,
+  "mcc": 0.6271412284019025,
+  "log_loss": 0.45369482395263055,
+  "brier": 0.3101499243769701,
+  "ece": 0.033150359911796386,
+  "mean_confidence": 0.7561475038528442,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6180904522613065,
+    "recall": 0.8092105263157895,
+    "f1": 0.7008547008547008,
+    "support": 152,
+    "false_positive_rate": 0.31932773109243695
+   },
+   "DoS": {
+    "precision": 0.3829787234042553,
+    "recall": 0.19148936170212766,
+    "f1": 0.2553191489361702,
+    "support": 94,
+    "false_positive_rate": 0.09797297297297297
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    123,
+    29,
+    0,
+    0
+   ],
+   [
+    76,
+    18,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 1.0,
+   "fraction_samples_with_dissent": 0.0,
+   "mean_js_divergence": 0.0,
+   "ensemble_error_rate": 0.2692307692307692,
+   "auroc_disagreement_flags_error": 0.5,
+   "auroc_low_confidence_flags_error": 0.7863157894736842
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 2,
+  "strategy": "local_only_mean",
+  "accuracy": 0.7115384615384615,
+  "macro_f1": 0.7476329069121983,
+  "balanced_accuracy": 0.7502712066069429,
+  "mcc": 0.5960933556415349
+ },
+ {
+  "partition": "iid",
+  "seed": 2,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7435897435897436,
+  "balanced_accuracy": 0.7482502799552072,
+  "macro_f1": 0.717993396918562,
+  "weighted_f1": 0.6885640649397069,
+  "mcc": 0.662337753327335,
+  "log_loss": 0.4535501524896115,
+  "brier": 0.30249798119286153,
+  "ece": 0.03314940935916283,
+  "mean_confidence": 0.7435766978418901,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6160714285714286,
+    "recall": 0.9078947368421053,
+    "f1": 0.7340425531914894,
+    "support": 152,
+    "false_positive_rate": 0.36134453781512604
+   },
+   "DoS": {
+    "precision": 0.36363636363636365,
+    "recall": 0.0851063829787234,
+    "f1": 0.13793103448275862,
+    "support": 94,
+    "false_positive_rate": 0.0472972972972973
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    138,
+    14,
+    0,
+    0
+   ],
+   [
+    86,
+    8,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8057692307692308,
+   "fraction_samples_with_dissent": 0.5923076923076923,
+   "mean_js_divergence": 0.030507620005829586,
+   "ensemble_error_rate": 0.2564102564102564,
+   "auroc_disagreement_flags_error": 0.7620344827586206,
+   "auroc_low_confidence_flags_error": 0.7833103448275862
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 2,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.7435897435897436,
+  "balanced_accuracy": 0.7482502799552072,
+  "macro_f1": 0.717993396918562,
+  "weighted_f1": 0.6885640649397069,
+  "mcc": 0.662337753327335,
+  "log_loss": 0.45356350711618476,
+  "brier": 0.30251091201771885,
+  "ece": 0.033158614390935655,
+  "mean_confidence": 0.7435787320137024,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6160714285714286,
+    "recall": 0.9078947368421053,
+    "f1": 0.7340425531914894,
+    "support": 152,
+    "false_positive_rate": 0.36134453781512604
+   },
+   "DoS": {
+    "precision": 0.36363636363636365,
+    "recall": 0.0851063829787234,
+    "f1": 0.13793103448275862,
+    "support": 94,
+    "false_positive_rate": 0.0472972972972973
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    138,
+    14,
+    0,
+    0
+   ],
+   [
+    86,
+    8,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8057692307692308,
+   "fraction_samples_with_dissent": 0.5923076923076923,
+   "mean_js_divergence": 0.030507342889904976,
+   "ensemble_error_rate": 0.2564102564102564,
+   "auroc_disagreement_flags_error": 0.7620344827586207,
+   "auroc_low_confidence_flags_error": 0.7831724137931034
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 2,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.7538461538461538,
+  "balanced_accuracy": 0.7619330907054871,
+  "macro_f1": 0.7439500390320062,
+  "weighted_f1": 0.7141335895434257,
+  "mcc": 0.6698363555192552,
+  "log_loss": 0.4688906716517149,
+  "brier": 0.31496598915395385,
+  "ece": 0.08061477755888916,
+  "mean_confidence": 0.7658713459968567,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6308411214953271,
+    "recall": 0.8881578947368421,
+    "f1": 0.7377049180327869,
+    "support": 152,
+    "false_positive_rate": 0.3319327731092437
+   },
+   "DoS": {
+    "precision": 0.46875,
+    "recall": 0.1595744680851064,
+    "f1": 0.23809523809523808,
+    "support": 94,
+    "false_positive_rate": 0.057432432432432436
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    135,
+    17,
+    0,
+    0
+   ],
+   [
+    79,
+    15,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8141025641025641,
+   "fraction_samples_with_dissent": 0.5923076923076923,
+   "mean_js_divergence": 0.03192731738090515,
+   "ensemble_error_rate": 0.24615384615384617,
+   "auroc_disagreement_flags_error": 0.7444727891156463,
+   "auroc_low_confidence_flags_error": 0.748547335600907
+  }
+ },
+ {
+  "partition": "iid",
+  "seed": 2,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.7512820512820513,
+  "balanced_accuracy": 0.7562290033594625,
+  "macro_f1": 0.7312050825692207,
+  "weighted_f1": 0.7021794900678358,
+  "mcc": 0.6714922980038609,
+  "log_loss": 0.45871429869379754,
+  "brier": 0.30771288493952276,
+  "ece": 0.051481407422285824,
+  "mean_confidence": 0.7532534599304199,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6244343891402715,
+    "recall": 0.9078947368421053,
+    "f1": 0.739946380697051,
+    "support": 152,
+    "false_positive_rate": 0.3487394957983193
+   },
+   "DoS": {
+    "precision": 0.44,
+    "recall": 0.11702127659574468,
+    "f1": 0.18487394957983194,
+    "support": 94,
+    "false_positive_rate": 0.0472972972972973
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    138,
+    14,
+    0,
+    0
+   ],
+   [
+    83,
+    11,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8115384615384615,
+   "fraction_samples_with_dissent": 0.5923076923076923,
+   "mean_js_divergence": 0.030524253845214844,
+   "ensemble_error_rate": 0.24871794871794872,
+   "auroc_disagreement_flags_error": 0.749551388058126,
+   "auroc_low_confidence_flags_error": 0.7572569578832553
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 2,
+  "strategy": "local_only_mean",
+  "accuracy": 0.7086538461538461,
+  "macro_f1": 0.727221604794463,
+  "balanced_accuracy": 0.7482940229563271,
+  "mcc": 0.6144099632398521
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 2,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7512820512820513,
+  "balanced_accuracy": 0.7491251399776035,
+  "macro_f1": 0.7063861203396087,
+  "weighted_f1": 0.6796505475575243,
+  "mcc": 0.6858297187891308,
+  "log_loss": 0.4584466026147839,
+  "brier": 0.30561947113787363,
+  "ece": 0.027846328717774316,
+  "mean_confidence": 0.7562335776086233,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6170212765957447,
+    "recall": 0.9539473684210527,
+    "f1": 0.7493540051679587,
+    "support": 152,
+    "false_positive_rate": 0.37815126050420167
+   },
+   "DoS": {
+    "precision": 0.36363636363636365,
+    "recall": 0.0425531914893617,
+    "f1": 0.0761904761904762,
+    "support": 94,
+    "false_positive_rate": 0.02364864864864865
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    145,
+    7,
+    0,
+    0
+   ],
+   [
+    90,
+    4,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7990384615384616,
+   "fraction_samples_with_dissent": 0.6076923076923076,
+   "mean_js_divergence": 0.06158237683975852,
+   "ensemble_error_rate": 0.24871794871794872,
+   "auroc_disagreement_flags_error": 0.746384715527251,
+   "auroc_low_confidence_flags_error": 0.7661236409697054
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 2,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.7564102564102564,
+  "balanced_accuracy": 0.7513997760358343,
+  "macro_f1": 0.7041097971689751,
+  "weighted_f1": 0.6785979798058499,
+  "mcc": 0.6990447267480325,
+  "log_loss": 0.4695726304768752,
+  "brier": 0.3107170272063175,
+  "ece": 0.07201045247224662,
+  "mean_confidence": 0.7554731369018555,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6192468619246861,
+    "recall": 0.9736842105263158,
+    "f1": 0.7570332480818415,
+    "support": 152,
+    "false_positive_rate": 0.38235294117647056
+   },
+   "DoS": {
+    "precision": 0.42857142857142855,
+    "recall": 0.031914893617021274,
+    "f1": 0.0594059405940594,
+    "support": 94,
+    "false_positive_rate": 0.013513513513513514
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    148,
+    4,
+    0,
+    0
+   ],
+   [
+    91,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7990384615384616,
+   "fraction_samples_with_dissent": 0.6076923076923076,
+   "mean_js_divergence": 0.06028100103139877,
+   "ensemble_error_rate": 0.24358974358974358,
+   "auroc_disagreement_flags_error": 0.736842105263158,
+   "auroc_low_confidence_flags_error": 0.7409099018733274
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 2,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.7589743589743589,
+  "balanced_accuracy": 0.7581187010078387,
+  "macro_f1": 0.7248453117563065,
+  "weighted_f1": 0.6981271433627454,
+  "mcc": 0.6921661710055694,
+  "log_loss": 0.4945675754489807,
+  "brier": 0.3305512441329034,
+  "ece": 0.08628266255060832,
+  "mean_confidence": 0.8018742203712463,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6260869565217392,
+    "recall": 0.9473684210526315,
+    "f1": 0.7539267015706806,
+    "support": 152,
+    "false_positive_rate": 0.36134453781512604
+   },
+   "DoS": {
+    "precision": 0.5,
+    "recall": 0.0851063829787234,
+    "f1": 0.14545454545454545,
+    "support": 94,
+    "false_positive_rate": 0.02702702702702703
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    144,
+    8,
+    0,
+    0
+   ],
+   [
+    86,
+    8,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.8035256410256411,
+   "fraction_samples_with_dissent": 0.6076923076923076,
+   "mean_js_divergence": 0.06238818168640137,
+   "ensemble_error_rate": 0.24102564102564103,
+   "auroc_disagreement_flags_error": 0.7304125934445084,
+   "auroc_low_confidence_flags_error": 0.7280046003450259
+  }
+ },
+ {
+  "partition": "dirichlet_a1.0",
+  "seed": 2,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.7589743589743589,
+  "balanced_accuracy": 0.7530445128779395,
+  "macro_f1": 0.7050510204081633,
+  "weighted_f1": 0.6799769754055468,
+  "mcc": 0.704503123385645,
+  "log_loss": 0.4737460971356202,
+  "brier": 0.3170676684330106,
+  "ece": 0.07048774514442836,
+  "mean_confidence": 0.7780479788780212,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6208333333333333,
+    "recall": 0.9802631578947368,
+    "f1": 0.7602040816326531,
+    "support": 152,
+    "false_positive_rate": 0.38235294117647056
+   },
+   "DoS": {
+    "precision": 0.5,
+    "recall": 0.031914893617021274,
+    "f1": 0.06,
+    "support": 94,
+    "false_positive_rate": 0.010135135135135136
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    149,
+    3,
+    0,
+    0
+   ],
+   [
+    91,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.7990384615384616,
+   "fraction_samples_with_dissent": 0.6076923076923076,
+   "mean_js_divergence": 0.05998627468943596,
+   "ensemble_error_rate": 0.24102564102564103,
+   "auroc_disagreement_flags_error": 0.7323174238067856,
+   "auroc_low_confidence_flags_error": 0.734186313973548
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 2,
+  "strategy": "local_only_mean",
+  "accuracy": 0.639102564102564,
+  "macro_f1": 0.6207468212046108,
+  "balanced_accuracy": 0.6902908034714446,
+  "mcc": 0.5877093313421375
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 2,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7589743589743589,
+  "balanced_accuracy": 0.7510148376259799,
+  "macro_f1": 0.695864898989899,
+  "weighted_f1": 0.6714808339808339,
+  "mcc": 0.7102585347272593,
+  "log_loss": 0.5396391929851777,
+  "brier": 0.32099838700014677,
+  "ece": 0.07132719500221539,
+  "mean_confidence": 0.7108542654187711,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6188524590163934,
+    "recall": 0.993421052631579,
+    "f1": 0.7626262626262627,
+    "support": 152,
+    "false_positive_rate": 0.3907563025210084
+   },
+   "DoS": {
+    "precision": 0.5,
+    "recall": 0.010638297872340425,
+    "f1": 0.020833333333333332,
+    "support": 94,
+    "false_positive_rate": 0.0033783783783783786
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    151,
+    1,
+    0,
+    0
+   ],
+   [
+    93,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.6560897435897436,
+   "fraction_samples_with_dissent": 0.7538461538461538,
+   "mean_js_divergence": 0.18579056014708958,
+   "ensemble_error_rate": 0.24102564102564103,
+   "auroc_disagreement_flags_error": 0.7521204715353651,
+   "auroc_low_confidence_flags_error": 0.7345457159286946
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 2,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.7307692307692307,
+  "balanced_accuracy": 0.7572788353863382,
+  "macro_f1": 0.7527519862161386,
+  "weighted_f1": 0.7152911030770703,
+  "mcc": 0.6229123672067847,
+  "log_loss": 0.598511698631904,
+  "brier": 0.34228260350011136,
+  "ece": 0.11479267814220528,
+  "mean_confidence": 0.6185916662216187,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6270270270270271,
+    "recall": 0.7631578947368421,
+    "f1": 0.6884272997032641,
+    "support": 152,
+    "false_positive_rate": 0.28991596638655465
+   },
+   "DoS": {
+    "precision": 0.4098360655737705,
+    "recall": 0.26595744680851063,
+    "f1": 0.3225806451612903,
+    "support": 94,
+    "false_positive_rate": 0.12162162162162163
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    116,
+    36,
+    0,
+    0
+   ],
+   [
+    69,
+    25,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.680448717948718,
+   "fraction_samples_with_dissent": 0.7538461538461538,
+   "mean_js_divergence": 0.18678835034370422,
+   "ensemble_error_rate": 0.2692307692307692,
+   "auroc_disagreement_flags_error": 0.7702923976608187,
+   "auroc_low_confidence_flags_error": 0.7644110275689222
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 2,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.7333333333333333,
+  "balanced_accuracy": 0.7690719484882419,
+  "macro_f1": 0.76881370635437,
+  "weighted_f1": 0.7284753849490349,
+  "mcc": 0.625008827842897,
+  "log_loss": 0.5181128883638825,
+  "brier": 0.3482244639226397,
+  "ece": 0.10704673261214524,
+  "mean_confidence": 0.7719033360481262,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6445783132530121,
+    "recall": 0.7039473684210527,
+    "f1": 0.6729559748427673,
+    "support": 152,
+    "false_positive_rate": 0.24789915966386555
+   },
+   "DoS": {
+    "precision": 0.4375,
+    "recall": 0.3723404255319149,
+    "f1": 0.40229885057471265,
+    "support": 94,
+    "false_positive_rate": 0.15202702702702703
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    107,
+    45,
+    0,
+    0
+   ],
+   [
+    59,
+    35,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.6852564102564103,
+   "fraction_samples_with_dissent": 0.7538461538461538,
+   "mean_js_divergence": 0.19366350769996643,
+   "ensemble_error_rate": 0.26666666666666666,
+   "auroc_disagreement_flags_error": 0.7749462076385154,
+   "auroc_low_confidence_flags_error": 0.7263649811726736
+  }
+ },
+ {
+  "partition": "dirichlet_a0.5",
+  "seed": 2,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.7282051282051282,
+  "balanced_accuracy": 0.7556340985442329,
+  "macro_f1": 0.7512591575091575,
+  "weighted_f1": 0.7132713440405748,
+  "mcc": 0.6190268399690926,
+  "log_loss": 0.4965421265994127,
+  "brier": 0.3176722143035541,
+  "ece": 0.046888748651895774,
+  "mean_confidence": 0.6988564729690552,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.625,
+    "recall": 0.756578947368421,
+    "f1": 0.6845238095238095,
+    "support": 152,
+    "false_positive_rate": 0.28991596638655465
+   },
+   "DoS": {
+    "precision": 0.4032258064516129,
+    "recall": 0.26595744680851063,
+    "f1": 0.32051282051282054,
+    "support": 94,
+    "false_positive_rate": 0.125
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    115,
+    37,
+    0,
+    0
+   ],
+   [
+    69,
+    25,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.6807692307692308,
+   "fraction_samples_with_dissent": 0.7538461538461538,
+   "mean_js_divergence": 0.1835392415523529,
+   "ensemble_error_rate": 0.2717948717948718,
+   "auroc_disagreement_flags_error": 0.7731198511825671,
+   "auroc_low_confidence_flags_error": 0.7676720701567898
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 2,
+  "strategy": "local_only_mean",
+  "accuracy": 0.4503205128205128,
+  "macro_f1": 0.3235083010718659,
+  "balanced_accuracy": 0.4364764137737962,
+  "mcc": 0.2683638115963936
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 2,
+  "strategy": "weighted",
+  "n_samples": 390,
+  "accuracy": 0.7512820512820513,
+  "balanced_accuracy": 0.7450657894736842,
+  "macro_f1": 0.684761441090555,
+  "weighted_f1": 0.6594781913963998,
+  "mcc": 0.6987488122719882,
+  "log_loss": 0.8287850661693079,
+  "brier": 0.4814152567229384,
+  "ece": 0.2781207754979061,
+  "mean_confidence": 0.4783972412627738,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6131687242798354,
+    "recall": 0.9802631578947368,
+    "f1": 0.7544303797468355,
+    "support": 152,
+    "false_positive_rate": 0.3949579831932773
+   },
+   "DoS": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 94,
+    "false_positive_rate": 0.0
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 0.9696969696969697,
+    "recall": 1.0,
+    "f1": 0.9846153846153847,
+    "support": 96,
+    "false_positive_rate": 0.01020408163265306
+   }
+  },
+  "confusion_matrix": [
+   [
+    149,
+    0,
+    0,
+    3
+   ],
+   [
+    94,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 0.9923076923076923,
+   "macro_f1": 0.9928268050967438,
+   "mcc": 0.9855933232578195
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.47115384615384615,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.3268371260261853,
+   "ensemble_error_rate": 0.24871794871794872,
+   "auroc_disagreement_flags_error": 0.35621547447310087,
+   "auroc_low_confidence_flags_error": 0.3454487878681257
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 2,
+  "strategy": "uniform",
+  "n_samples": 390,
+  "accuracy": 0.735897435897436,
+  "balanced_accuracy": 0.7494050951847704,
+  "macro_f1": 0.7312211771693924,
+  "weighted_f1": 0.6984110858130701,
+  "mcc": 0.6400333130469723,
+  "log_loss": 0.8372460809273597,
+  "brier": 0.484289363197486,
+  "ece": 0.2690381407737732,
+  "mean_confidence": 0.4668593108654022,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6172248803827751,
+    "recall": 0.8486842105263158,
+    "f1": 0.7146814404432132,
+    "support": 152,
+    "false_positive_rate": 0.33613445378151263
+   },
+   "DoS": {
+    "precision": 0.3888888888888889,
+    "recall": 0.14893617021276595,
+    "f1": 0.2153846153846154,
+    "support": 94,
+    "false_positive_rate": 0.07432432432432433
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 0.9896907216494846,
+    "recall": 1.0,
+    "f1": 0.9948186528497409,
+    "support": 96,
+    "false_positive_rate": 0.003401360544217687
+   }
+  },
+  "confusion_matrix": [
+   [
+    129,
+    22,
+    0,
+    1
+   ],
+   [
+    80,
+    14,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 0.9974358974358974,
+   "macro_f1": 0.9975939976573135,
+   "mcc": 0.9951521289195657
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.48012820512820514,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.3196278214454651,
+   "ensemble_error_rate": 0.2641025641025641,
+   "auroc_disagreement_flags_error": 0.30665403741416053,
+   "auroc_low_confidence_flags_error": 0.4277933764081053
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 2,
+  "strategy": "median",
+  "n_samples": 390,
+  "accuracy": 0.7256410256410256,
+  "balanced_accuracy": 0.7489151735722285,
+  "macro_f1": 0.7404909790002958,
+  "weighted_f1": 0.7036825700179737,
+  "mcc": 0.6175180923178706,
+  "log_loss": 0.6529274402902676,
+  "brier": 0.4057023981899847,
+  "ece": 0.11975165009498598,
+  "mean_confidence": 0.7217952013015747,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.616580310880829,
+    "recall": 0.7828947368421053,
+    "f1": 0.6898550724637681,
+    "support": 152,
+    "false_positive_rate": 0.31092436974789917
+   },
+   "DoS": {
+    "precision": 0.37735849056603776,
+    "recall": 0.2127659574468085,
+    "f1": 0.272108843537415,
+    "support": 94,
+    "false_positive_rate": 0.11148648648648649
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 96,
+    "false_positive_rate": 0.0
+   }
+  },
+  "confusion_matrix": [
+   [
+    119,
+    33,
+    0,
+    0
+   ],
+   [
+    74,
+    20,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "mcc": 1.0
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.4846153846153846,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.3381471335887909,
+   "ensemble_error_rate": 0.2743589743589744,
+   "auroc_disagreement_flags_error": 0.2997589247382847,
+   "auroc_low_confidence_flags_error": 0.5701595059608335
+  }
+ },
+ {
+  "partition": "dirichlet_a0.1",
+  "seed": 2,
+  "strategy": "trimmed_mean",
+  "n_samples": 390,
+  "accuracy": 0.735897435897436,
+  "balanced_accuracy": 0.7494050951847704,
+  "macro_f1": 0.7312211771693924,
+  "weighted_f1": 0.6984110858130701,
+  "mcc": 0.6400333130469723,
+  "log_loss": 0.641992993805653,
+  "brier": 0.3958277117424667,
+  "ece": 0.16782832138049295,
+  "mean_confidence": 0.5869553089141846,
+  "per_class": {
+   "DDoS": {
+    "precision": 0.6172248803827751,
+    "recall": 0.8486842105263158,
+    "f1": 0.7146814404432132,
+    "support": 152,
+    "false_positive_rate": 0.33613445378151263
+   },
+   "DoS": {
+    "precision": 0.3888888888888889,
+    "recall": 0.14893617021276595,
+    "f1": 0.2153846153846154,
+    "support": 94,
+    "false_positive_rate": 0.07432432432432433
+   },
+   "Normal Traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 48,
+    "false_positive_rate": 0.0
+   },
+   "Port Scanning": {
+    "precision": 0.9896907216494846,
+    "recall": 1.0,
+    "f1": 0.9948186528497409,
+    "support": 96,
+    "false_positive_rate": 0.003401360544217687
+   }
+  },
+  "confusion_matrix": [
+   [
+    129,
+    22,
+    0,
+    1
+   ],
+   [
+    80,
+    14,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    48,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    96
+   ]
+  ],
+  "classes": [
+   "DDoS",
+   "DoS",
+   "Normal Traffic",
+   "Port Scanning"
+  ],
+  "family_3class": {
+   "accuracy": 0.9974358974358974,
+   "macro_f1": 0.9975939976573135,
+   "mcc": 0.9951521289195657
+  },
+  "attack_detection": {
+   "attack_recall": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "disagreement": {
+   "mean_client_agreement": 0.48012820512820514,
+   "fraction_samples_with_dissent": 1.0,
+   "mean_js_divergence": 0.31756988167762756,
+   "ensemble_error_rate": 0.2641025641025641,
+   "auroc_disagreement_flags_error": 0.307499746287338,
+   "auroc_low_confidence_flags_error": 0.5612462365955144
+  }
+ }
+]

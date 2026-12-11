@@ -1,6 +1,6 @@
-# 🛡️ FedXAI-IDS Demo Server
+# 🛡️ TrustMesh Demo Server
 
-A lightweight HTTP server that generates various network traffic patterns for testing and validating the FedXAI-IDS (Federated XGBoost Intrusion Detection System).
+A lightweight HTTP server that generates various network traffic patterns for testing and validating TrustMesh (a federated, explainable AI-powered cybersecurity and threat intelligence platform).
 
 ## 📋 Overview
 
@@ -215,7 +215,7 @@ cd demo_server
 ### Generate Sustained Load
 
 ```bash
-jmeter -n -t fedxai_test_plan.jmx -l results.jtl -j jmeter.log
+jmeter -n -t trustmesh_test_plan.jmx -l results.jtl -j jmeter.log
 ```
 
 ### Generate HTML Report
@@ -278,7 +278,7 @@ Demo Server (Flask)
 
 ## 📈 Monitoring Integration
 
-The demo server integrates with FedXAI-IDS through:
+The demo server integrates with TrustMesh through:
 
 1. **Network Sniffer** - Captures traffic from demo server
 2. **IDS Backend** - Processes features and predicts attack type
@@ -348,7 +348,7 @@ curl "http://127.0.0.1:5000/api/demo/port-scan?ports=80,443,3306,5432,27017"
 
 ## 📚 Documentation
 
-- [FedXAI-IDS Main README](../README.md)
+- [TrustMesh Main README](../README.md)
 - [Backend API Documentation](../backend/README.md)
 - [Network Sniffer Guide](../network_agent/README.md)
 
@@ -362,10 +362,10 @@ Found a bug or want to add more traffic patterns?
 
 ## 📄 License
 
-Same as FedXAI-IDS project
+Same as the TrustMesh project
 
 ---
 
 **Happy Testing!** 🚀
 
-For questions or issues, refer to the main FedXAI-IDS documentation.
+For questions or issues, refer to the main TrustMesh documentation.

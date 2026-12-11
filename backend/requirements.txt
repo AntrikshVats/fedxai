@@ -1,3 +1,4 @@
+# Requires Python >= 3.11 (numpy 2.3). Tested with Python 3.12.7 on macOS.
 numpy==2.3.0
 pandas==2.3.0
 scikit-learn==1.6.1
@@ -9,7 +10,8 @@ shap==0.51.0
 joblib==1.5.1
 scipy==1.15.3
 tqdm==4.67.3
-fastapi
-uvicorn
-python-multipart
-scapy
+fastapi==0.166.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+scapy==2.8.0
+requests==2.32.3
